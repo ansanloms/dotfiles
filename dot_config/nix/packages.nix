@@ -52,7 +52,7 @@ pkgs: with pkgs; [
   deno
   gcc
   go
-  nodejs
+  nodejs_26
   python3
   rustup
 
