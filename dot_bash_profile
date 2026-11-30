@@ -7,6 +7,9 @@ export COLORTERM=truecolor
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
+# Redocly CLI の telemetry を既定で送らない (設定ファイルの telemetry: off の書き漏れに依らない)。
+export REDOCLY_TELEMETRY=off
+
 if [ -f /etc/bashrc ]; then
   source /etc/bashrc
 fi
