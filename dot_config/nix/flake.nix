@@ -12,6 +12,10 @@
 
     # llm-agents: Claude Code を含む AI コーディングエージェント群を配布する flake (numtide、毎日自動更新)。
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    # agent-skills: Agent Skills の取得元をまとめた sub-flake (相対パスの input、Nix 2.26 以降)。
+    # 取得元は推移的な input としてこの flake.lock に固定される。repo の追加はここを触らず agent-skills/flake.nix に書く。
+    agent-skills.url = "path:./agent-skills";
   };
 
   # outputs: inputs を受け取り、この flake が提供するものを定義する。
@@ -20,6 +24,7 @@
       nixpkgs,
       nixpkgs-stable,
       llm-agents,
+      agent-skills,
       ...
     }:
     let
@@ -60,15 +65,15 @@
           # nixpkgs 未収録の Moddable SDK CLI ツール (mcconfig 等) を callPackage で注入する。
           (final: prev: { moddable-sdk = final.callPackage ./moddable-sdk.nix { }; })
 
-          # Claude Code の skill の導入 (claude-skill: packages.nix で skill 1 件を宣言する関数) と、
-          # ~/.claude/skills への同期 (claude-skills-sync) を注入する。取得元は claude-skills/lock.json。
+          # Agent Skills の導入 (agent-skill: packages.nix で skill 1 件を宣言する関数) と、
+          # ~/.claude/skills への同期 (agent-skills-sync) を注入する。取得元は agent-skills/flake.nix の input。
           (
             final: prev:
             let
-              skills = final.callPackage ./claude-skills.nix { };
+              skills = final.callPackage ./agent-skills.nix { sources = agent-skills.sources; };
             in
             {
-              inherit (skills) claude-skill claude-skills-sync;
+              inherit (skills) agent-skill agent-skills-sync;
             }
           )
 

@@ -102,20 +102,20 @@ pkgs: with pkgs; [
   postgresql
 
   # AI エージェント
+  agent-skills-sync
   claude-code
-  claude-skills-sync
   claude-statusline
 
-  # Agent Skills (取得元の rev は claude-skills/lock.json。配置は claude-skills-sync)
-  (claude-skill "ansanloms/skills" "adr")
-  (claude-skill "ansanloms/skills" "github-actions")
-  (claude-skill "ansanloms/skills" "infra-architecture")
-  (claude-skill "ansanloms/skills" "ja-tech-proofread")
-  (claude-skill "ansanloms/skills" "nvim-remote")
-  (claude-skill "ansanloms/skills" "worktree")
-  (claude-skill "mizchi/skills" "empirical-prompt-tuning")
-  (claude-skill "mizchi/skills" "retrospective-codify")
-  (claude-skill "nanaism/yomiyasu" "skills/yomiyasu")
+  # Agent Skills (取得元は agent-skills/flake.nix の input。配置は agent-skills-sync)
+  (agent-skill "ansanloms-skills" "adr")
+  (agent-skill "ansanloms-skills" "github-actions")
+  (agent-skill "ansanloms-skills" "infra-architecture")
+  (agent-skill "ansanloms-skills" "ja-tech-proofread")
+  (agent-skill "ansanloms-skills" "nvim-remote")
+  (agent-skill "ansanloms-skills" "worktree")
+  (agent-skill "mizchi-skills" "empirical-prompt-tuning")
+  (agent-skill "mizchi-skills" "retrospective-codify")
+  (agent-skill "yomiyasu" "skills/yomiyasu")
 
   # 組み込み
   moddable-sdk
