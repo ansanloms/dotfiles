@@ -80,15 +80,12 @@ nix profile add ~/.config/nix#default --impure
 ### 5. Agent Skills を導入する
 
 ```sh
-(cd ~/.apm && apm lifecycle trust)
-apm install -g
+agent-skills-sync
 ```
 
-lifecycle の失敗は `apm install -g` の出力にも終了コードにも現れないため、依存を持つ skill の `node_modules` が出来たことを確認する。
+skill は `~/.claude/skills/<name>` へコピーで配置する。入れる skill は `dot_config/nix/packages.nix` の `(agent-skill "<input 名>" "<path>")` の行で 1 件ずつ宣言する。取得元は `dot_config/nix/flake.nix` の `skills-*` の input で、rev と hash は `dot_config/nix/flake.lock` に持つ。skill の実行時の依存 (`node_modules` など) は nix では入れず、skill が自分で用意する。skill が `.gitignore` に挙げたファイルは同期で消さない。
 
-```sh
-ls ~/.claude/skills/ja-tech-proofread/scripts/node_modules
-```
+配置した skill のディレクトリには `.nix-managed` という空ファイルを置く。この印は同期元 (`~/.nix-profile/share/agent-skills`) から無くなった skill を掃除するときに、消してよいディレクトリを見分けるためのものである。`packages.nix` から外した skill は、印があるので次の同期で消える。同期元に無い名前のディレクトリは、印が無ければ触れない (`review-loop` や `synced` など)。同期元にある skill と同名のディレクトリは、印が無くても上書きする。同名の symlink を置いた場合は、リンク先のディレクトリを上書きする。
 
 ## フォント
 
@@ -118,29 +115,43 @@ git pull --ff-only
 just upgrade
 ```
 
-`just upgrade` は `chezmoi apply`、`nix profile upgrade --all --impure`、`apm install -g` を順に実行する。`git pull` は実行しないので、リモートの変更は事前に手動で取り込む。引数は `chezmoi apply` へ渡すので、`just upgrade --force` は `chezmoi apply --force` となり、上書きの確認なしで適用する。flake input の手動更新と `nix profile remove` は `just upgrade` の対象外で、次の個別コマンドを使う。
+`just upgrade` は `chezmoi apply`、`nix profile upgrade --all --impure`、`agent-skills-sync` を順に実行する。`git pull` は実行しないので、リモートの変更は事前に手動で取り込む。引数は `chezmoi apply` へ渡すので、`just upgrade --force` は `chezmoi apply --force` となり、上書きの確認なしで適用する。flake input の手動更新と `nix profile remove` は `just upgrade` の対象外で、次の個別コマンドを使う。
 
 ```sh
 # chezmoi 管理分の差分確認と適用
 chezmoi diff
 chezmoi apply
 
-# パッケージ定義 (packages.nix / *.nix / flake.lock) の変更を反映。先に chezmoi apply で届ける
+# パッケージ定義 (packages.nix / *.nix / flake.lock) の変更を反映し、skill を配置する。先に chezmoi apply で届ける
 chezmoi apply
 nix profile upgrade --all --impure
+agent-skills-sync
 
-# flake input (nixpkgs / llm-agents) を更新 (リポジトリ直下が cwd の前提)
+# flake input (nixpkgs / llm-agents / skill の取得元) を更新 (リポジトリ直下が cwd の前提)。手元へ反映するには、続けて上の chezmoi apply から agent-skills-sync までを実行する
 nix flake update --flake path:dot_config/nix
 chezmoi apply
 
 # プロファイルから削除 (登録名は `nix profile list` の Name 列で確認)
 nix profile remove <name>
-
-# dot_apm/apm.lock.yaml が変わるコミットを pull したとき
-chezmoi apply
-apm install -g
 ```
 
-skill の実体はリポジトリに無いため、pull だけでは更新されない。`flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock --flake path:dot_config/nix` (または `nix flake update`) を実行して `flake.lock` を更新してから `chezmoi apply` する。
+skill は `nix profile upgrade` で `~/.nix-profile/share/agent-skills` に入り、`agent-skills-sync` を実行すると `~/.claude/skills` へ配置される。skill の取得元は全て `nix-flake-update` が毎日上げて `flake.lock` に反映するので、pull したあとは `just upgrade` で足りる。`dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
 
 先に `nix profile upgrade` すると nix が `~/.config/nix` 側に lock を書き、source と食い違う。
+
+### skill の管理
+
+skill を足す・外すときは `packages.nix` の `agent-skill` の行を足す・消す。取り出し元のディレクトリに `SKILL.md` が無いと `nix build` が失敗する。
+
+repo を足すときは、`dot_config/nix/flake.nix` に `skills-<名前>` の input を 1 行足し、`nix flake lock path:dot_config/nix` を実行して `flake.lock` に載せてから、`packages.nix` に行を足す。input に無い名前を `packages.nix` に書くと、input の追加を促すメッセージで評価が失敗する。
+
+```sh
+# repo を足したあと、flake.lock へ載せる (リポジトリ直下が cwd の前提)
+nix flake lock path:dot_config/nix
+```
+
+apm から移行する既存環境では、`~/.apm` が残る。chezmoi は配布をやめたファイルを消さないので、手動で削除する。
+
+```sh
+rm -rf ~/.apm
+```

@@ -129,7 +129,58 @@
       "inputs": {
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-stable": "nixpkgs-stable"
+        "nixpkgs-stable": "nixpkgs-stable",
+        "skills-ansanloms": "skills-ansanloms",
+        "skills-mizchi": "skills-mizchi",
+        "skills-yomiyasu": "skills-yomiyasu"
+      }
+    },
+    "skills-ansanloms": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795599817,
+        "narHash": "sha256-ocOHBaGj6dQ22WGJNV2n9/KATWXw2LAhD/cjZm110/4=",
+        "owner": "ansanloms",
+        "repo": "skills",
+        "rev": "62696571c1aea48aa5479aa885195289072cd2eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ansanloms",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
+    "skills-mizchi": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795611718,
+        "narHash": "sha256-0upXkq0txxcpp1sCVOJiC6nBgdUkCAcSWl5tgkV6Iw8=",
+        "owner": "mizchi",
+        "repo": "skills",
+        "rev": "672a5b282ab736e8cd7468094918b439f82f3918",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mizchi",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
+    "skills-yomiyasu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795594822,
+        "narHash": "sha256-fFMFGMrXDIhUTHnzn/wFU3rRw2mFw2diGf2lT9iXxiw=",
+        "owner": "nanaism",
+        "repo": "yomiyasu",
+        "rev": "3979c750b5e1fe9892bd47bb354f0fb51d534ff2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nanaism",
+        "repo": "yomiyasu",
+        "type": "github"
       }
     },
     "systems": {

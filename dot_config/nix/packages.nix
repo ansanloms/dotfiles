@@ -102,9 +102,21 @@ pkgs: with pkgs; [
   postgresql
 
   # AI エージェント
+  agent-skills-sync
   apm-cli
   claude-code
   claude-statusline
+
+  # Agent Skills (取得元は flake.nix の skills-* の input。配置は agent-skills-sync)
+  (agent-skill "skills-ansanloms" "adr")
+  (agent-skill "skills-ansanloms" "github-actions")
+  (agent-skill "skills-ansanloms" "infra-architecture")
+  (agent-skill "skills-ansanloms" "ja-tech-proofread")
+  (agent-skill "skills-ansanloms" "nvim-remote")
+  (agent-skill "skills-ansanloms" "worktree")
+  (agent-skill "skills-mizchi" "empirical-prompt-tuning")
+  (agent-skill "skills-mizchi" "retrospective-codify")
+  (agent-skill "skills-yomiyasu" "skills/yomiyasu")
 
   # 組み込み
   moddable-sdk
