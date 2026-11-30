@@ -4,10 +4,11 @@
 #
 # 2 つを出す。
 # - agent-skill: flake.nix の input 名と path から skill 1 件の derivation を返す関数。出力は $out/share/agent-skills/<name>/。
-# - agent-skills-sync: profile (~/.nix-profile/share/agent-skills) から ~/.claude/skills へ同期するプログラム。
+# - agent-skills-sync: profile (~/.nix-profile/share/agent-skills) から ~/.claude/skills へ同期するプログラム。本体は agent-skills/agent-skills-sync.sh。
 #
-# store への symlink にしないのは、ja-tech-proofread が scripts/.cache/ へ辞書キャッシュを書くため。
+# store への symlink にしないのは、skill が scripts/ 配下へ実行時にファイル (辞書キャッシュ・node_modules など) を書くため。
 # 同期は skill 単位のコピーで行い、`.nix-managed` を持つディレクトリだけを管理対象として扱う。
+# 実行時の依存は nix では入れない。skill が自分で用意する。
 {
   lib,
   sources,
@@ -16,8 +17,6 @@
   rsync,
   coreutils,
   findutils,
-  importNpmLock,
-  nodejs_26,
 }:
 
 let
@@ -27,15 +26,6 @@ let
     sources.${input}
       or (throw "agent-skills: ${input} が flake.nix の input に無い (使えるもの: ${lib.concatStringsSep ", " (builtins.attrNames sources)})。dot_config/nix/flake.nix の input に足し、nix flake lock path:dot_config/nix を実行する");
 
-  # 実行時依存 (node_modules) を要する skill の判定。次の条件で判定する:
-  # 取り出し元に scripts/package-lock.json があり、scripts/package.json の dependencies が空でない。
-  # devDependencies だけの skill は対象外。判定は評価時に行う。
-  needsNodeModules =
-    src:
-    builtins.pathExists "${src}/scripts/package-lock.json"
-    && builtins.pathExists "${src}/scripts/package.json"
-    && (builtins.fromJSON (builtins.readFile "${src}/scripts/package.json")).dependencies or { } != { };
-
   # skill 1 件の derivation。取り出し元に SKILL.md が無ければ失敗する (上流の改名・削除を build gate で止める)。
   # skill 名は path の basename。別 repo の同名 skill は buildEnv で衝突して失敗する。
   agent-skill =
@@ -43,20 +33,6 @@ let
     let
       name = baseNameOf path;
       src = "${fetchSource input}/${path}";
-
-      # 該当 skill の node_modules。textlint などを `npx --no --prefix` で呼ぶため実体が要る。
-      # importNpmLock は package-lock.json の resolved / integrity から依存を取得する (npmDepsHash 不要)。
-      # devDependencies は入れない。
-      nodeModules = importNpmLock.buildNodeModules {
-        npmRoot = "${src}/scripts";
-        nodejs = nodejs_26;
-        derivationArgs = {
-          npmInstallFlags = "--omit=dev";
-          # 上流の skill は scripts/.npmrc で install スクリプトを無効にしている。
-          # npm install は hook が --ignore-scripts を付けるが npm rebuild は付かないため、ここで合わせる。
-          npmRebuildFlags = "--ignore-scripts";
-        };
-      };
     in
     runCommand "agent-skill-${name}" { } ''
       if [ ! -f ${src}/SKILL.md ]; then
@@ -67,67 +43,9 @@ let
       cp -a ${src} $out/share/agent-skills/${name}
       chmod -R u+w $out/share/agent-skills/${name}
       : > $out/share/agent-skills/${name}/.nix-managed
-
-      ${lib.optionalString (needsNodeModules src) ''
-        # node_modules は実体でコピーする。.bin の相対 symlink は cp -a で保たれる。
-        cp -a ${nodeModules}/node_modules $out/share/agent-skills/${name}/scripts/node_modules
-        chmod -R u+w $out/share/agent-skills/${name}/scripts/node_modules
-        # npm の管理ファイルで実行時に読まれず、store パスの参照が残るため出力へ持ち込まない。
-        rm -f $out/share/agent-skills/${name}/scripts/node_modules/.package-lock.json
-
-        # patchShebangs が書いた store のインタプリタ (node・bash など) を指す shebang を env に戻す。
-        # 配置先 (~/.claude/skills) のコピーは、profile を上げてから次に agent-skills-sync を実行するまで古い store パスを指したままになる。
-        # その間に GC されると実行できなくなるため戻す。戻した結果、スクリプトは PATH の先頭のインタプリタで動く (`npx --prefix` で呼ぶ運用と同じ)。
-        # 対象は実体ファイルだけ (symlink は辿らない)。
-        # 引数つきは `env -S` で渡す。`/nix/store/<hash-name>/bin/<interp>` の形に当てはまらないものはビルドを止めて知らせる。
-        # インタプリタが env の場合は、先頭の store パスだけを /usr/bin/env に戻す。
-        # `env -S /nix/store/<hash-name>/bin/<interp2> ...` は <interp2> を直接指す形に戻し、env を二重にしない。
-        # 戻した後の先頭行に /nix/store/ が残るものもビルドを止める。
-        shebang_re='^#!/nix/store/[^/[:space:]]+/bin/([^/[:space:]]+)([[:space:]]+(.*))?$'
-        env_s_re='^-S[[:space:]]+/nix/store/[^/[:space:]]+/bin/([^/[:space:]]+)([[:space:]]+(.*))?$'
-        find $out/share/agent-skills/${name} -path '*/scripts/node_modules/*' -type f -print0 |
-          while IFS= read -r -d "" f; do
-            if [ "$(head -c 12 "$f" | tr -d '\0')" = "#!/nix/store" ]; then
-              line="$(head -n 1 "$f")"
-              if [[ "$line" =~ $shebang_re ]]; then
-                interp="''${BASH_REMATCH[1]}"
-                args="''${BASH_REMATCH[3]}"
-                if [ "$interp" = env ] && [[ "$args" =~ $env_s_re ]]; then
-                  interp="''${BASH_REMATCH[1]}"
-                  args="''${BASH_REMATCH[3]}"
-                  if [ -n "$args" ]; then
-                    new="#!/usr/bin/env -S $interp $args"
-                  else
-                    new="#!/usr/bin/env $interp"
-                  fi
-                elif [ "$interp" = env ]; then
-                  if [ -n "$args" ]; then
-                    new="#!/usr/bin/env $args"
-                  else
-                    new="#!/usr/bin/env"
-                  fi
-                elif [ -n "$args" ]; then
-                  new="#!/usr/bin/env -S $interp $args"
-                else
-                  new="#!/usr/bin/env $interp"
-                fi
-                if [[ "$new" == *"/nix/store/"* ]]; then
-                  echo "store パスが残る shebang: $f: $line" >&2
-                  exit 1
-                fi
-                tmp="$(mktemp)"
-                { printf '%s\n' "$new"; tail -n +2 "$f"; } > "$tmp"
-                cat "$tmp" > "$f"
-                rm -f "$tmp"
-              else
-                echo "想定外の store shebang: $f: $line" >&2
-                exit 1
-              fi
-            fi
-          done
-      ''}
     '';
 
+  # shebang と errexit nounset pipefail は writeShellApplication が付け、ビルド時に shellcheck を通す。
   agent-skills-sync = writeShellApplication {
     name = "agent-skills-sync";
     runtimeInputs = [
@@ -135,41 +53,7 @@ let
       coreutils
       findutils
     ];
-    text = ''
-      src_root="''${AGENT_SKILLS_SRC:-$HOME/.nix-profile/share/agent-skills}"
-      dest="''${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"
-
-      # 同期元が無い状態で掃除が走ると、配置済みの skill を全部消してしまう。何も変えずに止める。
-      if [ ! -d "$src_root" ]; then
-        echo "エラー: 同期元が無い: $src_root (nix profile upgrade --all --impure を先に実行する)" >&2
-        exit 1
-      fi
-
-      mkdir -p -- "$dest"
-
-      # 同期元の各 skill は store への symlink になりうる。末尾 / を付けて中身を同期する。
-      # --checksum: store のファイルは mtime が固定で、サイズと mtime の比較では同サイズの変更を取りこぼす。
-      # --chmod=u+w: store の読み取り専用 mode を引き継ぐと、辞書キャッシュを書けない。
-      # --exclude=/scripts/.cache/: 実行時に作られる辞書キャッシュを同期で消さない。
-      for src in "$src_root"/*/; do
-        [ -d "$src" ] || continue
-        name="$(basename -- "$src")"
-        if [ -L "$dest/$name" ]; then
-          echo "警告: $dest/$name は symlink のため同期しない" >&2
-          continue
-        fi
-        rsync -a --checksum --delete --chmod=u+w --exclude=/scripts/.cache/ -- "$src" "$dest/$name/"
-      done
-
-      # 同期元に無くなった skill の掃除。配置先の直下のディレクトリ (symlink は辿らない) のうち、
-      # .nix-managed を持つものだけが対象。印の無いディレクトリには触れない。
-      while IFS= read -r -d "" dir; do
-        name="$(basename -- "$dir")"
-        if [ -f "$dir/.nix-managed" ] && [ ! -e "$src_root/$name" ]; then
-          rm -rf -- "''${dest:?}/''${name:?}"
-        fi
-      done < <(find "$dest" -mindepth 1 -maxdepth 1 -type d -print0)
-    '';
+    text = builtins.readFile ./agent-skills/agent-skills-sync.sh;
   };
 in
 {

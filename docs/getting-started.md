@@ -83,7 +83,7 @@ nix profile add ~/.config/nix#default --impure
 agent-skills-sync
 ```
 
-skill は `~/.claude/skills/<name>` へコピーで配置する。入れる skill は `dot_config/nix/packages.nix` の `(agent-skill "<input 名>" "<path>")` の行で 1 件ずつ宣言する。取得元は `dot_config/nix/flake.nix` の `skills-*` の input で、rev と hash は `dot_config/nix/flake.lock` に持つ。`scripts/package-lock.json` があり、`scripts/package.json` の `dependencies` を持つ skill の `node_modules` は nix で組み立てて同梱する。現在は `ja-tech-proofread` が該当する。
+skill は `~/.claude/skills/<name>` へコピーで配置する。入れる skill は `dot_config/nix/packages.nix` の `(agent-skill "<input 名>" "<path>")` の行で 1 件ずつ宣言する。取得元は `dot_config/nix/flake.nix` の `skills-*` の input で、rev と hash は `dot_config/nix/flake.lock` に持つ。skill の実行時の依存 (`node_modules` など) は nix では入れず、skill が自分で用意する。skill が `.gitignore` に挙げたファイルは同期で消さない。
 
 配置した skill のディレクトリには `.nix-managed` という空ファイルを置く。この印は同期元 (`~/.nix-profile/share/agent-skills`) から無くなった skill を掃除するときに、消してよいディレクトリを見分けるためのものである。`packages.nix` から外した skill は、印があるので次の同期で消える。同期元に無い名前のディレクトリは、印が無ければ触れない (`review-loop` や `synced` など)。同期元にある skill と同名のディレクトリは、印が無くても上書きする。配置先が symlink のときは同期を飛ばして警告する。
 
