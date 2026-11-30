@@ -149,9 +149,3 @@ repo を足すときは、`dot_config/nix/flake.nix` に `skills-<名前>` の i
 # repo を足したあと、flake.lock へ載せる (リポジトリ直下が cwd の前提)
 nix flake lock path:dot_config/nix
 ```
-
-apm から移行する既存環境では、chezmoi が配っていた `~/.apm/apm.yml` と `~/.apm/apm.lock.yaml` が残る。chezmoi は配布をやめたファイルを消さない。残したまま `apm install -g` を実行すると、nix で配置した skill を apm が上書きするので、この 2 つを手動で削除する。`apm-cli` 自体は `packages.nix` に残してあり、`~/.apm` の他のファイルは消さなくてよい。
-
-```sh
-rm -f ~/.apm/apm.yml ~/.apm/apm.lock.yaml
-```
