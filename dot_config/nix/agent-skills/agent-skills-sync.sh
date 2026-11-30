@@ -21,10 +21,6 @@ mkdir -p -- "$dest"
 for src in "$src_root"/*/; do
   [ -d "$src" ] || continue
   name="$(basename -- "$src")"
-  if [ -L "$dest/$name" ]; then
-    echo "警告: $dest/$name は symlink のため同期しない" >&2
-    continue
-  fi
   rsync -a --checksum --delete-after --chmod=u+w --filter=':- .gitignore' -- "$src" "$dest/$name/"
 done
 
