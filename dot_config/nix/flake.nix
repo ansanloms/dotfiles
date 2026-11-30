@@ -12,6 +12,21 @@
 
     # llm-agents: Claude Code を含む AI コーディングエージェント群を配布する flake (numtide、毎日自動更新)。
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    # skill の取得元。自分のリポジトリは既定ブランチに追従し、CI の flake 更新で上がる。
+    skills-ansanloms = {
+      url = "github:ansanloms/skills";
+      flake = false;
+    };
+    # 他人のリポジトリは rev で固定する。上げるときは差分を読んでから rev を書き換える。
+    skills-mizchi = {
+      url = "github:mizchi/skills/672a5b282ab736e8cd7468094918b439f82f3918";
+      flake = false;
+    };
+    skills-yomiyasu = {
+      url = "github:nanaism/yomiyasu/3979c750b5e1fe9892bd47bb354f0fb51d534ff2";
+      flake = false;
+    };
   };
 
   # outputs: inputs を受け取り、この flake が提供するものを定義する。
@@ -20,6 +35,9 @@
       nixpkgs,
       nixpkgs-stable,
       llm-agents,
+      skills-ansanloms,
+      skills-mizchi,
+      skills-yomiyasu,
       ...
     }:
     let
@@ -59,6 +77,13 @@
 
           # nixpkgs 未収録の Moddable SDK CLI ツール (mcconfig 等) を callPackage で注入する。
           (final: prev: { moddable-sdk = final.callPackage ./moddable-sdk.nix { }; })
+
+          # Claude Code の skill を flake input から束ね、~/.claude/skills へ同期する claude-skills-sync を含む。
+          (final: prev: {
+            claude-skills = final.callPackage ./claude-skills.nix {
+              inherit skills-ansanloms skills-mizchi skills-yomiyasu;
+            };
+          })
 
           # unstable で build が壊れているパッケージは stable から取る。
           # - git-remote-codecommit: 依存の awscli v1 が botocore / s3transfer のバージョン不一致で落ちる

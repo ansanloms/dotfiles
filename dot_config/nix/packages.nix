@@ -102,8 +102,8 @@ pkgs: with pkgs; [
   postgresql
 
   # AI エージェント
-  apm-cli
   claude-code
+  claude-skills
   claude-statusline
 
   # 組み込み
