@@ -106,16 +106,16 @@ pkgs: with pkgs; [
   claude-code
   claude-statusline
 
-  # Agent Skills (取得元は agent-skills/flake.nix の input。配置は agent-skills-sync)
-  (agent-skill "ansanloms-skills" "adr")
-  (agent-skill "ansanloms-skills" "github-actions")
-  (agent-skill "ansanloms-skills" "infra-architecture")
-  (agent-skill "ansanloms-skills" "ja-tech-proofread")
-  (agent-skill "ansanloms-skills" "nvim-remote")
-  (agent-skill "ansanloms-skills" "worktree")
-  (agent-skill "mizchi-skills" "empirical-prompt-tuning")
-  (agent-skill "mizchi-skills" "retrospective-codify")
-  (agent-skill "yomiyasu" "skills/yomiyasu")
+  # Agent Skills (取得元は flake.nix の skills-* の input。配置は agent-skills-sync)
+  (agent-skill "skills-ansanloms" "adr")
+  (agent-skill "skills-ansanloms" "github-actions")
+  (agent-skill "skills-ansanloms" "infra-architecture")
+  (agent-skill "skills-ansanloms" "ja-tech-proofread")
+  (agent-skill "skills-ansanloms" "nvim-remote")
+  (agent-skill "skills-ansanloms" "worktree")
+  (agent-skill "skills-mizchi" "empirical-prompt-tuning")
+  (agent-skill "skills-mizchi" "retrospective-codify")
+  (agent-skill "skills-yomiyasu" "skills/yomiyasu")
 
   # 組み込み
   moddable-sdk

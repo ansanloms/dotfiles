@@ -83,7 +83,7 @@ nix profile add ~/.config/nix#default --impure
 agent-skills-sync
 ```
 
-skill は `~/.claude/skills/<name>` へコピーで配置する。入れる skill は `dot_config/nix/packages.nix` の `(agent-skill "<input 名>" "<path>")` の行で 1 件ずつ宣言する。取得元は `dot_config/nix/agent-skills/flake.nix` の input で、rev と hash は `dot_config/nix/flake.lock` に持つ。`scripts/package-lock.json` があり、`scripts/package.json` の `dependencies` を持つ skill の `node_modules` は nix で組み立てて同梱する。現在は `ja-tech-proofread` が該当する。
+skill は `~/.claude/skills/<name>` へコピーで配置する。入れる skill は `dot_config/nix/packages.nix` の `(agent-skill "<input 名>" "<path>")` の行で 1 件ずつ宣言する。取得元は `dot_config/nix/flake.nix` の `skills-*` の input で、rev と hash は `dot_config/nix/flake.lock` に持つ。`scripts/package-lock.json` があり、`scripts/package.json` の `dependencies` を持つ skill の `node_modules` は nix で組み立てて同梱する。現在は `ja-tech-proofread` が該当する。
 
 配置した skill のディレクトリには `.nix-managed` という空ファイルを置く。この印は同期元 (`~/.nix-profile/share/agent-skills`) から無くなった skill を掃除するときに、消してよいディレクトリを見分けるためのものである。`packages.nix` から外した skill は、印があるので次の同期で消える。同期元に無い名前のディレクトリは、印が無ければ触れない (`review-loop` や `synced` など)。同期元にある skill と同名のディレクトリは、印が無くても上書きする。配置先が symlink のときは同期を飛ばして警告する。
 
@@ -135,7 +135,7 @@ chezmoi apply
 nix profile remove <name>
 ```
 
-skill は `nix profile upgrade` で `~/.nix-profile/share/agent-skills` に入り、`agent-skills-sync` を実行すると `~/.claude/skills` へ配置される。`ansanloms/skills` の更新は `nix-flake-update` が `flake.lock` を上げて届くので、pull したあとは `just upgrade` で足りる。メインの `dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。skill の取得元 (`agent-skills/flake.nix`) を変えたときは「skill の管理」節の手順に従う。
+skill は `nix profile upgrade` で `~/.nix-profile/share/agent-skills` に入り、`agent-skills-sync` を実行すると `~/.claude/skills` へ配置される。skill の取得元は全て `nix-flake-update` が毎日上げて `flake.lock` に反映するので、pull したあとは `just upgrade` で足りる。`dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
 
 先に `nix profile upgrade` すると nix が `~/.config/nix` 側に lock を書き、source と食い違う。
 
@@ -143,16 +143,12 @@ skill は `nix profile upgrade` で `~/.nix-profile/share/agent-skills` に入�
 
 skill を足す・外すときは `packages.nix` の `agent-skill` の行を足す・消す。取り出し元のディレクトリに `SKILL.md` が無いと `nix build` が失敗する。
 
-repo を足すときは、`dot_config/nix/agent-skills/flake.nix` に input を 1 行足し、`nix flake update --flake path:dot_config/nix agent-skills` を実行して `flake.lock` に固定してから、`packages.nix` に行を足す。メインの `flake.nix` は触らない。input に無い名前を `packages.nix` に書くと、input の追加を促すメッセージで評価が失敗する。他人の repo は URL に rev を書く (`github:<owner>/<repo>/<rev>`)。書かないと `nix-flake-update` の毎日の更新で既定ブランチの HEAD に追従する。
+repo を足すときは、`dot_config/nix/flake.nix` に `skills-<名前>` の input を 1 行足し、`nix flake lock path:dot_config/nix` を実行して `flake.lock` に載せてから、`packages.nix` に行を足す。input に無い名前を `packages.nix` に書くと、input の追加を促すメッセージで評価が失敗する。
 
 ```sh
-# repo を足したあと、flake.lock へ固定する (リポジトリ直下が cwd の前提)
-nix flake update --flake path:dot_config/nix agent-skills
+# repo を足したあと、flake.lock へ載せる (リポジトリ直下が cwd の前提)
+nix flake lock path:dot_config/nix
 ```
-
-固定した repo を上げるときは、上流の差分を読んでから `agent-skills/flake.nix` の URL の rev を書き換え、同じ `nix flake update --flake path:dot_config/nix agent-skills` を実行する。`nix flake lock path:dot_config/nix` では `agent-skills/flake.nix` の編集が `flake.lock` に反映されない。`packages.nix` が使っている input の URL が `github:<owner>/<repo>/<rev>` (rev は 40 桁) の形なら、rev を書き換えたまま実行し忘れると評価が失敗する。それ以外の書き方の input は検査されず、`flake.lock` の古い rev が使われ続ける。`nix flake update` のほうは rev を書いていない input (`ansanloms-skills`) も既定ブランチの HEAD へ上げる。
-
-`agent-skills/` の中で単独に `nix flake lock` を実行しない。lock はメインの `flake.lock` が持つので、`agent-skills/flake.lock` を作っても使われず、食い違いのもとになる。
 
 apm から移行する既存環境では、`~/.apm` が残る。chezmoi は配布をやめたファイルを消さないので、手動で削除する。
 
