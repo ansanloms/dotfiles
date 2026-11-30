@@ -149,9 +149,3 @@ repo を足すときは、`dot_config/nix/flake.nix` に `skills-<名前>` の i
 # repo を足したあと、flake.lock へ載せる (リポジトリ直下が cwd の前提)
 nix flake lock path:dot_config/nix
 ```
-
-apm から移行する既存環境では、`~/.apm` が残る。chezmoi は配布をやめたファイルを消さないので、手動で削除する。
-
-```sh
-rm -rf ~/.apm
-```
