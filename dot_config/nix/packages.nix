@@ -103,6 +103,7 @@ pkgs: with pkgs; [
 
   # AI エージェント
   agent-skills-sync
+  apm-cli
   claude-code
   claude-statusline
 
