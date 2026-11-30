@@ -1,6 +1,6 @@
 name: nix flake update
 
-# flake input (nixpkgs / llm-agents / skill の取得元) を更新し、ビルド検証のうえ
+# flake input (nixpkgs / llm-agents) を更新し、ビルド検証のうえ
 # 直接 main へコミットする。適用 (nix profile upgrade --all --impure) はローカルで行う。
 
 on:

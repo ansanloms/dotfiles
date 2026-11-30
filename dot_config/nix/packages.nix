@@ -103,8 +103,19 @@ pkgs: with pkgs; [
 
   # AI エージェント
   claude-code
-  claude-skills
+  claude-skills-sync
   claude-statusline
+
+  # Agent Skills (取得元の rev は claude-skills/lock.json。配置は claude-skills-sync)
+  (claude-skill "ansanloms/skills" "adr")
+  (claude-skill "ansanloms/skills" "github-actions")
+  (claude-skill "ansanloms/skills" "infra-architecture")
+  (claude-skill "ansanloms/skills" "ja-tech-proofread")
+  (claude-skill "ansanloms/skills" "nvim-remote")
+  (claude-skill "ansanloms/skills" "worktree")
+  (claude-skill "mizchi/skills" "empirical-prompt-tuning")
+  (claude-skill "mizchi/skills" "retrospective-codify")
+  (claude-skill "nanaism/yomiyasu" "skills/yomiyasu")
 
   # 組み込み
   moddable-sdk

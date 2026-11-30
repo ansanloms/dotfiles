@@ -1,0 +1,16 @@
+{
+  "ansanloms/skills": {
+    "narHash": "sha256-ocOHBaGj6dQ22WGJNV2n9/KATWXw2LAhD/cjZm110/4=",
+    "rev": "62696571c1aea48aa5479aa885195289072cd2eb"
+  },
+  "mizchi/skills": {
+    "narHash": "sha256-0upXkq0txxcpp1sCVOJiC6nBgdUkCAcSWl5tgkV6Iw8=",
+    "pinned": true,
+    "rev": "672a5b282ab736e8cd7468094918b439f82f3918"
+  },
+  "nanaism/yomiyasu": {
+    "narHash": "sha256-fFMFGMrXDIhUTHnzn/wFU3rRw2mFw2diGf2lT9iXxiw=",
+    "pinned": true,
+    "rev": "3979c750b5e1fe9892bd47bb354f0fb51d534ff2"
+  }
+}

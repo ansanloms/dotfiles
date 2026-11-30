@@ -83,9 +83,9 @@ nix profile add ~/.config/nix#default --impure
 claude-skills-sync
 ```
 
-skill は `~/.claude/skills/<name>` へコピーで配置する。取得元は `dot_config/nix/flake.nix` の input (`skills-*`) で、どの skill を取り出すかの一覧は `dot_config/nix/claude-skills.nix` の `skills` に書いてある。`scripts/package-lock.json` があり、`scripts/package.json` の `dependencies` を持つ skill の `node_modules` は nix で組み立てて同梱する。現在は `ja-tech-proofread` が該当する。
+skill は `~/.claude/skills/<name>` へコピーで配置する。入れる skill は `dot_config/nix/packages.nix` の `(claude-skill "<owner>/<repo>" "<path>")` の行で 1 件ずつ宣言し、取得元の rev と hash は `dot_config/nix/claude-skills/lock.json` に持つ。`scripts/package-lock.json` があり、`scripts/package.json` の `dependencies` を持つ skill の `node_modules` は nix で組み立てて同梱する。現在は `ja-tech-proofread` が該当する。
 
-配置した skill のディレクトリには `.nix-managed` という空ファイルを置く。この印は、束から無くなった skill を掃除するときに、消してよいディレクトリを見分けるためのものである。一覧から外した skill は、印があるので次の同期で消える。束に無い名前のディレクトリは、印が無ければ触れない (`review-loop` や `synced` など)。束にある skill と同名のディレクトリは、印が無くても上書きする。配置先が symlink のときは同期を飛ばして警告する。
+配置した skill のディレクトリには `.nix-managed` という空ファイルを置く。この印は同期元 (`~/.nix-profile/share/claude-skills`) から無くなった skill を掃除するときに、消してよいディレクトリを見分けるためのものである。`packages.nix` から外した skill は、印があるので次の同期で消える。同期元に無い名前のディレクトリは、印が無ければ触れない (`review-loop` や `synced` など)。同期元にある skill と同名のディレクトリは、印が無くても上書きする。配置先が symlink のときは同期を飛ばして警告する。
 
 ## フォント
 
@@ -127,7 +127,7 @@ chezmoi apply
 nix profile upgrade --all --impure
 claude-skills-sync
 
-# flake input (nixpkgs / llm-agents / skill の取得元) を更新 (リポジトリ直下が cwd の前提)。手元へ反映するには、続けて上の chezmoi apply から claude-skills-sync までを実行する
+# flake input (nixpkgs / llm-agents) を更新 (リポジトリ直下が cwd の前提)。手元へ反映するには、続けて上の chezmoi apply から claude-skills-sync までを実行する
 nix flake update --flake path:dot_config/nix
 chezmoi apply
 
@@ -135,20 +135,26 @@ chezmoi apply
 nix profile remove <name>
 ```
 
-skill の束は `nix profile upgrade` で入る `claude-skills` に含まれ、`claude-skills-sync` を実行すると `~/.claude/skills` へ配置される。`ansanloms/skills` の更新は `flake.lock` の更新で届くので、pull したあとは `just upgrade` で足りる。`flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
+skill は `nix profile upgrade` で `~/.nix-profile/share/claude-skills` に入り、`claude-skills-sync` を実行すると `~/.claude/skills` へ配置される。`ansanloms/skills` の更新は `nix-bump` が `lock.json` を上げて届くので、pull したあとは `just upgrade` で足りる。`flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
 
 先に `nix profile upgrade` すると nix が `~/.config/nix` 側に lock を書き、source と食い違う。
 
 ### skill の管理
 
-他人の skill (`mizchi/skills`、`nanaism/yomiyasu`) は `flake.nix` の URL に rev を書いて固定している。`nix flake update` では上がらない。上げるときは上流の差分を読んでから rev を書き換え、`flake.lock` を更新する。
+skill を足す・外すときは `packages.nix` の `claude-skill` の行を足す・消す。取り出し元のディレクトリに `SKILL.md` が無いと `nix build` が失敗する。
+
+repo を足すときは、先に `upgrade.sh <owner>/<repo>` で `lock.json` へ登録してから、`packages.nix` に行を足す。lock に無い repo を `packages.nix` に書くと、登録を促すメッセージで評価が失敗する。`upgrade.sh <owner>/<repo>` で登録すると `"pinned": true` が付く。`pinned` の repo は引数なしの `upgrade.sh` (`nix-bump` が毎日実行する) では上がらない。自分の repo のように自動で追従させたいものは、`lock.json` のその repo から `"pinned": true` を消す。
 
 ```sh
-# flake.nix の rev を書き換えたあと (リポジトリ直下が cwd の前提)
-nix flake lock path:dot_config/nix
+# repo を lock へ登録する (リポジトリ直下が cwd の前提)
+dot_config/nix/claude-skills/upgrade.sh <owner>/<repo>
 ```
 
-skill を足す・外すときは `claude-skills.nix` の `skills` を編集する。取り出し元のディレクトリに `SKILL.md` が無いと `nix build` が失敗する。
+固定した repo を上げるときは、上流の差分を読んでから `upgrade.sh <owner>/<repo>` を実行する。rev を省くと既定ブランチの HEAD へ上がる。`pinned` の印は保たれる。
+
+```sh
+dot_config/nix/claude-skills/upgrade.sh <owner>/<repo> [<rev>]
+```
 
 apm から移行する既存環境では、`~/.apm` が残る。chezmoi は配布をやめたファイルを消さないので、手動で削除する。
 
