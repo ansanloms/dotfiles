@@ -93,11 +93,14 @@
           # - git-remote-codecommit: 依存の awscli v1 が botocore / s3transfer のバージョン不一致で落ちる
           # - psd-tools: checkPhase のテストが落ちる (stable 版も同じテストで落ちるため doCheck = false)
           # - sheldon: libgit2-sys が system libgit2 を見つけられず落ちる
+          # - hadolint: 依存の spdx / language-docker が GHC 9.12 同梱の Cabal-syntax を受け付けず configure で落ちる
+          #   (NixOS/nixpkgs#594855、修正 NixOS/nixpkgs#596044 が nixos-unstable に届いたら外す)
           # unstable 側で直ったらその項目を外す。pkgsStable を参照する項目が全て外れたら nixpkgs-stable input も削除する。
           # 外してよいかは、該当行を外して nix build が通るかで確認する。
           (final: prev: {
             git-remote-codecommit = pkgsStable.git-remote-codecommit;
             sheldon = pkgsStable.sheldon;
+            hadolint = pkgsStable.hadolint;
             pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
               (python-final: python-prev: {
                 psd-tools = python-prev.psd-tools.overridePythonAttrs (_: {
