@@ -106,6 +106,7 @@ pkgs: with pkgs; [
   apm-cli
   claude-code
   claude-statusline
+  discord-cli
 
   # Agent Skills (取得元は flake.nix の skills-* の input。配置は agent-skills-sync)
   (agent-skill "skills-ansanloms" "adr")
