@@ -13,6 +13,13 @@
     # llm-agents: Claude Code を含む AI コーディングエージェント群を配布する flake (numtide、毎日自動更新)。
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    # discord-cli: 自前の Discord CLI (discord コマンド)。版はタグで固定し、上げるときは url のタグを書き換えて lock を更新する。
+    # nixpkgs は follows で揃える。
+    discord-cli = {
+      url = "github:ansanloms/discord-cli/0.0.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Agent Skills の取得元。名前が skills- で始まる input を、下の overlay が集めて skills-ansanloms の nix/agent-skills.nix に渡す。
     # repo を足すときは、ここに 1 行足して `nix flake lock path:dot_config/nix` を実行する。
     skills-ansanloms = {
@@ -35,6 +42,7 @@
       nixpkgs,
       nixpkgs-stable,
       llm-agents,
+      discord-cli,
       ...
     }:
     let
@@ -49,6 +57,9 @@
           # llm-agents の claude-code (prebuilt) で nixpkgs 版を上書きする。
           # upstream は overlays 出力を廃止し packages.<system> のみ公開のため、そこから注入する。
           (final: prev: { inherit (llm-agents.packages.${system}) claude-code; })
+
+          # 自前の discord-cli (Discord REST API を操作する CLI。discord コマンド) を input の packages から注入する。
+          (final: prev: { discord-cli = discord-cli.packages.${system}.default; })
 
           # 自前配布の claude-statusline (Claude Code の statusline レンダラ) を callPackage で注入する。
           (final: prev: { claude-statusline = final.callPackage ./claude-statusline.nix { }; })
