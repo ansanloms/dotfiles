@@ -115,7 +115,6 @@ pkgs: with pkgs; [
   (agent-skill "skills-ansanloms" "nvim-remote")
   (agent-skill "skills-ansanloms" "worktree")
   (agent-skill "skills-mizchi" "empirical-prompt-tuning")
-  (agent-skill "skills-mizchi" "retrospective-codify")
   (agent-skill "skills-yomiyasu" "skills/yomiyasu")
 
   # 組み込み
