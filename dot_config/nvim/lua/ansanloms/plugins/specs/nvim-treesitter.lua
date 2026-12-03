@@ -61,7 +61,6 @@ return {
         "sql",
         "styled",
         "swift",
-        "tmux",
         "toml",
         "tsv",
         "tsx",
