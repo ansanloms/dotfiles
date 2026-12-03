@@ -13,7 +13,7 @@
     # llm-agents: Claude Code を含む AI コーディングエージェント群を配布する flake (numtide、毎日自動更新)。
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # Agent Skills の取得元。名前が skills- で始まる input を、下の overlay が集めて agent-skills.nix に渡す。
+    # Agent Skills の取得元。名前が skills- で始まる input を、下の overlay が集めて skills-ansanloms の nix/agent-skills.nix に渡す。
     # repo を足すときは、ここに 1 行足して `nix flake lock path:dot_config/nix` を実行する。
     skills-ansanloms = {
       url = "github:ansanloms/skills";
@@ -77,10 +77,11 @@
 
           # Agent Skills の導入 (agent-skill: packages.nix で skill 1 件を宣言する関数) と、
           # ~/.claude/skills への同期 (agent-skills-sync) を注入する。取得元は名前が skills- で始まる input。
+          # 仕組み自体 (nix/agent-skills.nix) は skills-ansanloms (ansanloms/skills) から取り込む。
           (
             final: prev:
             let
-              skills = final.callPackage ./agent-skills.nix {
+              skills = final.callPackage "${inputs.skills-ansanloms}/nix/agent-skills.nix" {
                 sources = nixpkgs.lib.filterAttrs (name: _: nixpkgs.lib.hasPrefix "skills-" name) inputs;
               };
             in
