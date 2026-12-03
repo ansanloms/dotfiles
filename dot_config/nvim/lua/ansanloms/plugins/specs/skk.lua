@@ -220,6 +220,7 @@ return {
       keepState = true,
       showCandidatesCount = 2,
       registerConvertResult = true,
+      completionRankFile = vim.fs.joinpath(vim.fn.stdpath("data"), "skkelua", "rank"),
       completion = { enabled = true },
       indicator = {
         enabled = true,
