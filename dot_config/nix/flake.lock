@@ -36,16 +36,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796306431,
-        "narHash": "sha256-Lcn8SpPbGeOvHcpVaII5AMzk6bzd1gQBTqP35p3EmkA=",
+        "lastModified": 1796309889,
+        "narHash": "sha256-5ML9dyBVGdvcqXAtZ2w09jGZXW7yDD+MBZyokL6PDJw=",
         "owner": "ansanloms",
         "repo": "discord-cli",
-        "rev": "8d7e90d449d06bfa4d7ff137d46aa8ccaaa2794f",
+        "rev": "8bbe20f81f00a3d6ba897cb38a70f0f7c8c4a26d",
         "type": "github"
       },
       "original": {
         "owner": "ansanloms",
-        "ref": "0.0.1",
+        "ref": "0.0.2",
         "repo": "discord-cli",
         "type": "github"
       }

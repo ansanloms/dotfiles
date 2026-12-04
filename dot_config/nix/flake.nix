@@ -16,7 +16,7 @@
     # discord-cli: 自前の Discord CLI (discord コマンド)。版はタグで固定し、上げるときは url のタグを書き換えて lock を更新する。
     # nixpkgs は follows で揃える。
     discord-cli = {
-      url = "github:ansanloms/discord-cli/0.0.1";
+      url = "github:ansanloms/discord-cli/0.0.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
