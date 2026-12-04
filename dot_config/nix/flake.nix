@@ -80,6 +80,10 @@
           # nixpkgs 未収録の quint-language-server (Quint の言語サーバ) を callPackage で注入する。
           (final: prev: { quint-language-server = final.callPackage ./quint-language-server.nix { }; })
 
+          # nixpkgs の mw (markwhen の CLI) は 2023-08-04 のソースで現行記法を解釈しないため、
+          # 上流 HEAD を自前でビルドする derivation で差し替える。
+          (final: prev: { mw = final.callPackage ./mw.nix { }; })
+
           # nixpkgs 未収録の sonarqube-cli (sonar コマンド) を callPackage で注入する。
           (final: prev: { sonarqube-cli = final.callPackage ./sonarqube-cli.nix { }; })
 
