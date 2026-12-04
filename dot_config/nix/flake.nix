@@ -8,7 +8,7 @@
 
     # nixpkgs-stable: unstable で build が壊れているパッケージの退避先。対象と理由は overlay 側のコメントを参照。
     # unstable 側で直ったらその項目を overlay から外し、overlay で pkgsStable を参照する項目が全て外れたらこの input も削除する。
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # llm-agents: Claude Code を含む AI コーディングエージェント群を配布する flake (numtide、毎日自動更新)。
     llm-agents.url = "github:numtide/llm-agents.nix";
