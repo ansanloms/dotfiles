@@ -4,5 +4,8 @@
   "private": true,
   "dependencies": {
     "@informalsystems/quint-language-server": "0.21.0"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
   }
 }
