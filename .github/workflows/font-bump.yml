@@ -22,7 +22,7 @@ jobs:
       # chezmoi は nix shell --inputs-from で dot_config/nix の flake.lock が固定する nixpkgs から引くため、
       # upstream nix を入れる。flakes / nix-command は既定で無効のため extra_nix_config で有効化する。
       - name: Install Nix
-        uses: cachix/install-nix-action@v31.11.5
+        uses: cachix/install-nix-action@v32.1.0
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
