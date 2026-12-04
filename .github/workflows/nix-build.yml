@@ -1,0 +1,35 @@
+name: nix build
+
+# dot_config/nix の変更が build を壊さないかを PR で検査する。
+# Dependabot による flake.lock の更新 PR も対象に含む。
+
+on:
+  pull_request:
+    paths:
+      - dot_config/nix/**
+      - .github/workflows/nix-build.yml
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # push しないので資格情報を残さない。
+          persist-credentials: false
+
+      # upstream nix を使う。flakes / nix-command は既定で無効のため
+      # extra_nix_config で有効化する。
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32.1.0
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Verify build
+        run: nix build ./dot_config/nix#packages.x86_64-linux.default --impure --no-link --print-build-logs

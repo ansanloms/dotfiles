@@ -6,3 +6,15 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+  - package-ecosystem: "nix"
+    directory: "/dot_config/nix"
+    schedule:
+      interval: "weekly"
+    # input は 7 つある。既定の上限 (5 本) だと初回に出し切れない。
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+      # 自分のリポジトリには待機期間を掛けない。
+      exclude:
+        - "discord-cli"
+        - "skills-ansanloms"
