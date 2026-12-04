@@ -134,6 +134,7 @@ pkgs: with pkgs; [
   google-chrome
   md2html
   mkvtoolnix
+  mw # markwhen の CLI
   python3Packages.psd-tools
 
   # フォント
