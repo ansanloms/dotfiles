@@ -15,10 +15,17 @@ buildNpmPackage {
 
   src = ./quint-language-server;
 
+  # package.json の overrides で tar を 8 系に固定している。
+  # tar 7 系には修正が backport されない advisory があるため。
+  # @informalsystems/quint の apalache 取得処理は tar 7 のストリーム用法
+  # (pipeline(..., tar.extract(...))) で書かれており、tar 8 では動かない可能性がある。
+  # language server 自体は tar を使わない。
+  # 上流の quint が tar 8 以上を要求するようになったら override を外す。
+
   # package-lock.json から得た npm 依存 FOD のハッシュ。
   # lockfile が変わったときは `quint-language-server/upgrade.sh <現在の version>` で
   # npmDepsHash を再取得する (引数を省くと最新版へ上がる)。
-  npmDepsHash = "sha256-o65VPhBsWjVZTBGgWOEHZzukh2kKrcN6TObxfIZMloA=";
+  npmDepsHash = "sha256-mfT12MmJx7DHxd1FajoJIz/E0cDOxklnfemPCcry/5Y=";
 
   # ビルド済みの純 JS でビルドスクリプトを持たない。build phase を無効化する
   # (省略すると npmBuildHook が build script 不在でハードエラーになる)。
