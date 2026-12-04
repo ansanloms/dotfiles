@@ -14,6 +14,7 @@ pkgs: with pkgs; [
   zsh
 
   # CLI ユーティリティ
+  diffutils
   eza
   fzf
   gnutar
