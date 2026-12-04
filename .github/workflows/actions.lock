@@ -9,10 +9,10 @@ workflows:
     '.github/workflows/just-fmt.yml':
         - 'actions/checkout@v7.0.1'
         - 'extractions/setup-just@v4.0.0'
-    '.github/workflows/nix-bump.yml':
+    '.github/workflows/nix-build.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/install-nix-action@v32.1.0'
-    '.github/workflows/nix-flake-update.yml':
+    '.github/workflows/nix-bump.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/install-nix-action@v32.1.0'
     '.github/workflows/verify-lockfile.yml':
