@@ -79,11 +79,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796228076,
-        "narHash": "sha256-VmjLkxjpC5WDZUTiiKrlcMi6GQfKtS0uhcdm311QVrY=",
+        "lastModified": 1796383335,
+        "narHash": "sha256-BKUyURWq3cfBdaL4L/A/iYy6rEbAyzCabeNND4WYFEQ=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "d029fc76ac85d2ac50c66975edbc2bda5a76f36c",
+        "rev": "b4395da61243d9e08fbcbca904c1907e5f12142d",
         "type": "github"
       },
       "original": {
@@ -154,11 +154,11 @@
     "skills-ansanloms": {
       "flake": false,
       "locked": {
-        "lastModified": 1796275372,
-        "narHash": "sha256-1fuY9Aj1XaAN9IYwJvnhcbSuOTgmNOGbZo0+C78IIVE=",
+        "lastModified": 1796307634,
+        "narHash": "sha256-BH54IIkYqqs5Q9U2P1K7mtliqXbaB2yllntcC5Kvb30=",
         "owner": "ansanloms",
         "repo": "skills",
-        "rev": "bdb64463f32216d3a5f535a6f04834eaa23c22de",
+        "rev": "f0c77abb840eb78b6056aa39ece92e5dd2e4ddb5",
         "type": "github"
       },
       "original": {
@@ -170,11 +170,11 @@
     "skills-mizchi": {
       "flake": false,
       "locked": {
-        "lastModified": 1796230503,
-        "narHash": "sha256-YFNs0HtlG9h7TdlWkTMsDB2vU5kYcLLt+5JZnb/hgyI=",
+        "lastModified": 1796326896,
+        "narHash": "sha256-MjI/z+E+Luur2lY94SFge4EOMyFbRezdxK/Ed6JKwcA=",
         "owner": "mizchi",
         "repo": "skills",
-        "rev": "f9a3069b86a7813c9f39a878667fc811c65b93f1",
+        "rev": "fe0655eef133d71839251aecf8fd13ca6a9eeb80",
         "type": "github"
       },
       "original": {
