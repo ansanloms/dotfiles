@@ -10,6 +10,7 @@
 {
   lib,
   buildNpmPackage,
+  importNpmLock,
   nodejs,
   makeWrapper,
   git,
@@ -21,10 +22,10 @@ buildNpmPackage {
 
   src = ./backlog-bee-cli;
 
-  # package-lock.json から得た npm 依存 FOD のハッシュ。
-  # lockfile が変わった (dependabot 等) ときは `backlog-bee-cli/upgrade.sh <現在の version>` で
-  # npmDepsHash を再取得する (引数を省くと最新版へ上がる)。
-  npmDepsHash = "sha256-j3oU6Rsp65sE36AEZGV+8MVW43M6qGvsMx1S+Rl/cAg=";
+  # npm 依存は importNpmLock が package-lock.json の integrity から取得する。
+  # npmDepsHash を持たないので、lockfile だけが変わっても (dependabot 等) そのままビルドできる。
+  npmDeps = importNpmLock { npmRoot = ./backlog-bee-cli; };
+  npmConfigHook = importNpmLock.npmConfigHook;
 
   # 本体は unbuild でビルド済みの純 JS でビルドスクリプトを持たない。build phase を無効化する
   # (省略すると npmBuildHook が build script 不在でハードエラーになる)。

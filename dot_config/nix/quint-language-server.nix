@@ -5,6 +5,7 @@
 {
   lib,
   buildNpmPackage,
+  importNpmLock,
   nodejs,
   makeWrapper,
 }:
@@ -22,10 +23,10 @@ buildNpmPackage {
   # language server 自体は tar を使わない。
   # 上流の quint が tar 8 以上を要求するようになったら override を外す。
 
-  # package-lock.json から得た npm 依存 FOD のハッシュ。
-  # lockfile が変わったときは `quint-language-server/upgrade.sh <現在の version>` で
-  # npmDepsHash を再取得する (引数を省くと最新版へ上がる)。
-  npmDepsHash = "sha256-mfT12MmJx7DHxd1FajoJIz/E0cDOxklnfemPCcry/5Y=";
+  # npm 依存は importNpmLock が package-lock.json の integrity から取得する。
+  # npmDepsHash を持たないので、lockfile だけが変わっても (dependabot 等) そのままビルドできる。
+  npmDeps = importNpmLock { npmRoot = ./quint-language-server; };
+  npmConfigHook = importNpmLock.npmConfigHook;
 
   # ビルド済みの純 JS でビルドスクリプトを持たない。build phase を無効化する
   # (省略すると npmBuildHook が build script 不在でハードエラーになる)。
