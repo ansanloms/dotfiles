@@ -1,0 +1,21 @@
+# Claude Code Remote Control をディレクトリ単位で常駐させるテンプレート unit。
+# インスタンス名は `systemd-escape --path <ディレクトリ>` で作る。%f がそのディレクトリの絶対パスに戻る。
+# 手順は docs/setup/claude-remote-control.md を参照。
+[Unit]
+Description=Claude Code Remote Control (%f)
+
+[Service]
+Type=simple
+WorkingDirectory=%f
+# ログインシェル (sh -l) 経由にするのは、/etc/profile 経由で /etc/profile.d/nix.sh を読ませ、nix profile の PATH を通すため。
+# systemd の user manager の PATH には nix profile が入らない。
+# zsh -lc は使わない。nix の PATH を設定する /etc/zshrc は対話シェルでしか読まれないため。
+# $$ は systemd の変数展開を避けるエスケープで、sh には ${PWD##*/} (ディレクトリ名) が渡る。
+# 表示名は <ホスト名>/<repo 名> になる。
+ExecStart=/bin/sh -lc 'exec claude remote-control --name "%l/$${PWD##*/}"'
+# ネットワーク断による終了と異常終了を拾うため、常に再起動する。
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

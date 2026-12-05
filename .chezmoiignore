@@ -53,3 +53,8 @@ register-fonts.ps1
 {{ if ne .chezmoi.os "linux" }}
 .config/nix
 {{ end }}
+
+# systemd user unit は linux のみ。
+{{ if ne .chezmoi.os "linux" }}
+.config/systemd
+{{ end }}
