@@ -1,3 +1,9 @@
-# direct: はシェルを介さず直接起動する指定。
-# ~ は wsl.exe 自身が解釈する (WSL 側のホームへ移動)。
-command = direct:wsl.exe --cd ~
+# WSL の Arch Linux を開くプロファイル。
+# profile-command は Windows のコマンドラインをそのまま書く (direct: / shell: は使えない)。
+profile-command = archlinux: wsl.exe -d archlinux
+profile-name = archlinux: Arch Linux
+# home は wsl.exe のプロファイルでは Linux 側のホーム (--cd ~) になる。
+profile-working-directory = archlinux: home
+
+# 新しいタブ・ウィンドウで開くプロファイル。
+default-profile = archlinux
