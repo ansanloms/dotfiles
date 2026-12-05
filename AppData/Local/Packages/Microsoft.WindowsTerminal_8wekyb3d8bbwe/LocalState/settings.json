@@ -363,11 +363,11 @@
                 "source": "Windows.Terminal.PowershellCore"
             },
             {
-                "commandline": "C:\\WINDOWS\\system32\\wsl.exe -d Ubuntu",
+                "commandline": "C:\\WINDOWS\\system32\\wsl.exe -d archlinux",
                 "guid": "{143fb84e-55c4-4f67-83b0-e75022282ac3}",
                 "hidden": false,
                 "icon": "ms-appx:///ProfileIcons/{9acb9455-ca41-5af7-950f-6bca1bc9722f}.png",
-                "name": "Ubuntu",
+                "name": "Arch Linux",
                 "pathTranslationStyle": "wsl",
                 "startingDirectory": "~"
             },

@@ -1,7 +1,7 @@
 [terminal]
 shell = { program = "C:\\WINDOWS\\system32\\wsl.exe", args = [
   "--distribution",
-  "Ubuntu",
+  "archlinux",
   "--cd",
   "~",
 ] }
