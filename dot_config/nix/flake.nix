@@ -13,7 +13,7 @@
     # llm-agents: Claude Code を含む AI コーディングエージェント群を配布する flake (numtide、毎日自動更新)。
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # discord-cli: 自前の Discord CLI (discord コマンド)。版はタグで固定し、上げるときは url のタグを書き換えて lock を更新する。
+    # discord-cli: 自前の Discord CLI (discord コマンド)。版はタグで固定する。新しいタグが出ると、Dependabot が url のタグと lock を上げる PR を出す。
     # nixpkgs は follows で揃える。
     discord-cli = {
       url = "github:ansanloms/discord-cli/0.0.2";
