@@ -92,6 +92,7 @@ pkgs: with pkgs; [
   aws-login-select # リポジトリ内の shell スクリプト (fzf で AWS profile を選んで aws login)
   cloudflared
   google-cloud-sdk
+  gwscli # Google Workspace の公式 CLI (nixpkgs の gws とは別物)
   ssm-session-manager-plugin
 
   # ネットワーク / 証明書

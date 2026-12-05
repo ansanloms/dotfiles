@@ -87,6 +87,10 @@
           # nixpkgs 未収録の sonarqube-cli (sonar コマンド) を callPackage で注入する。
           (final: prev: { sonarqube-cli = final.callPackage ./sonarqube-cli.nix { }; })
 
+          # nixpkgs 未収録の gwscli (Google Workspace の公式 CLI) を callPackage で注入する。
+          # nixpkgs の `gws` は別物 (コミュニティ管理の googleworkspace/cli)。
+          (final: prev: { gwscli = final.callPackage ./gwscli.nix { }; })
+
           # nixpkgs 未収録の Moddable SDK CLI ツール (mcconfig 等) を callPackage で注入する。
           (final: prev: { moddable-sdk = final.callPackage ./moddable-sdk.nix { }; })
 
@@ -120,6 +124,7 @@
             "claude"
             "claude-code"
             "google-chrome"
+            "gwscli"
           ];
       };
     in
