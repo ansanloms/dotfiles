@@ -1,16 +1,10 @@
-# WSL の Arch Linux を開くプロファイル。
-# profile-command は Windows のコマンドラインをそのまま書く (direct: / shell: は使えない)。
-profile-command = archlinux: wsl.exe -d archlinux
-profile-name = archlinux: Arch Linux
-# home は wsl.exe のプロファイルでは Linux 側のホーム (--cd ~) になる。
-profile-working-directory = archlinux: home
+# 新しいタブ・ウィンドウで開くプロファイル。noctty が検出した WSL のプロファイルをそのまま使う。
+default-profile = wsl:archlinux
+# 開始位置をホームにする。wsl.exe の起動では Linux 側のホーム (--cd ~) になる。
+working-directory = home
 
-# 新しいタブ・ウィンドウで開くプロファイル。
-default-profile = archlinux
-
-# 検出済みプロファイルのうち、自前の定義と重なるものと使わないものを一覧から外す。
-# 検出そのものを止める設定は無い。PowerShell 7 と Command Prompt は検出分をそのまま使う。
-# wsl は検出済みの WSL プロファイル全て (wsl-default と wsl:<ディストリ>) を指す。
-profile-hidden = wsl
+# 使わない検出済みプロファイルを一覧から外す。検出そのものを止める設定は無い。
+# wsl-default (既定のディストリ) は wsl:archlinux と同じものを開くので外す。
+profile-hidden = wsl-default
 profile-hidden = powershell.exe
 profile-hidden = git-bash
