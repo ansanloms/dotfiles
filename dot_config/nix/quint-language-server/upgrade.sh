@@ -4,8 +4,7 @@
 # 処理内容:
 #   1. package.json の依存バージョンを反映
 #   2. package-lock.json を再生成
-#   3. npmDepsHash を取得
-#   4. quint-language-server.nix の version / npmDepsHash を反映
+#   3. quint-language-server.nix の version を反映
 #
 # git add / nix profile upgrade は行わない。完了後に git diff で確認し、手動で反映すること。
 #
@@ -17,12 +16,11 @@ set -euo pipefail
 PKG="@informalsystems/quint-language-server"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 pkg_json_path="$script_dir/package.json"
-lock_path="$script_dir/package-lock.json"
 nix_path="$script_dir/../quint-language-server.nix"
 
 # nix ファイル内の最初の `<key> = "...";` の値を置換する。
 # value は sed の置換文字列に埋め込むため、`/` `&` `\` をエスケープする
-# （SRI hash の base64 は `/` を含みうる）。
+# （値に `/` 等が含まれても壊れないようにするため）。
 set_nix_string() {
   local file="$1" key="$2" raw="$3" value
   value="$(printf '%s' "$raw" | sed -e 's/[\/&\\]/\\&/g')"
@@ -57,15 +55,8 @@ cat "$tmp" >"$pkg_json_path"
 echo "lockfile を再生成中..."
 npm install --prefix "$script_dir" --package-lock-only --omit=dev
 
-# 3. npmDepsHash を取得
-# ビルドで使う flake.lock の nixpkgs と同じ prefetch-npm-deps を使うため、--inputs-from で固定する。
-echo "npmDepsHash を取得中..."
-hash="$(nix run --inputs-from "$script_dir/.." nixpkgs#prefetch-npm-deps -- "$lock_path")"
-echo "npmDepsHash: ${hash}"
-
-# 4. quint-language-server.nix へ反映
+# 3. quint-language-server.nix へ反映
 set_nix_string "$nix_path" version "$version"
-set_nix_string "$nix_path" npmDepsHash "$hash"
 
 echo
 echo "更新完了。git diff で確認し、問題なければ反映:"
