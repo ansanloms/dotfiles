@@ -5,5 +5,19 @@ profile-name = archlinux: Arch Linux
 # home は wsl.exe のプロファイルでは Linux 側のホーム (--cd ~) になる。
 profile-working-directory = archlinux: home
 
+# PowerShell 7 と Command Prompt を開くプロファイル。
+# id に pwsh / cmd は使えない (検出済みプロファイルの参照名として予約済み)。
+profile-command = ps7: pwsh.exe -NoLogo
+profile-name = ps7: PowerShell
+profile-command = cmdexe: cmd.exe
+profile-name = cmdexe: Command Prompt
+
 # 新しいタブ・ウィンドウで開くプロファイル。
 default-profile = archlinux
+
+# 検出済みプロファイルのうち、自前の定義と重なるものと使わないものを一覧から外す。
+# wsl は検出済みの WSL プロファイル全て (wsl-default と wsl:<ディストリ>) を指す。
+profile-hidden = wsl
+profile-hidden = pwsh.exe
+profile-hidden = cmd.exe
+profile-hidden = git-bash
