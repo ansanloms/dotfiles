@@ -11,7 +11,7 @@ WorkingDirectory=%f
 # systemd の user manager の PATH には nix profile が入らない。
 # zsh -lc は使わない。nix の PATH を設定する /etc/zshrc は対話シェルでしか読まれないため。
 # $$ は systemd の変数展開を避けるエスケープで、sh には ${PWD##*/} (ディレクトリ名) が渡る。
-# 表示名は <ホスト名>/<repo 名> になる。
+# 表示名は <ホスト名>/<ディレクトリ名> になる。
 ExecStart=/bin/sh -lc 'exec claude remote-control --name "%l/$${PWD##*/}"'
 # ネットワーク断による終了と異常終了を拾うため、常に再起動する。
 Restart=always
