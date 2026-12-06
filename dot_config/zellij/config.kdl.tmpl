@@ -30,6 +30,8 @@ keybinds {
     bind "Esc" { SwitchToMode "Normal"; }
     bind "p" { SwitchToMode "Pane"; }
     bind "t" { SwitchToMode "Tab"; }
+    // Session モードは既定のキーのまま使う (w: session-manager と inbox、n: 次に手のかかるペインへ移動)。
+    bind "o" { SwitchToMode "Session"; }
     bind "s" { SwitchToMode "Scroll"; }
     bind "q" { Quit; }
     // 入れ子セッションとの行き来。入れ子 (guest) の中で "]" を押すと親 (host) に戻り、
