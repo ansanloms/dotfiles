@@ -1,0 +1,5 @@
+{
+  "name": "img-view",
+  "version": "0.1.0",
+  "description": "Show a PNG image in a zellij floating pane with /img <path>"
+}
