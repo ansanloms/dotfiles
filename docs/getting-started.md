@@ -7,7 +7,7 @@ Windows 端末そのものの整備 (アプリの導入・WSL の作成・Window
 ## 方針
 
 - リポジトリは Linux 側のファイルシステムに置き、`~/dev/<service>/<owner>/<repo>` の構成で clone する (例: `~/dev/github.com/ansanloms/dotfiles`)。
-- 設定は [chezmoi](https://www.chezmoi.io/) で配り、コマンド類は Nix flake (`nix profile`) で入れる。コマンド類は原則すべて Nix で入れる。
+- 設定は [chezmoi](https://www.chezmoi.io/) で配り、コマンド類は原則すべて Nix flake (`nix profile`) で入れる。
 
 ## 導入手順
 

@@ -62,7 +62,7 @@ ssh -T git@github.com
 
 `ssh-add -l` が Windows 側で登録した鍵を返せば橋渡しは動いている。`Could not open a connection to your authentication agent` が出る場合は、まず Windows 側で `Get-Service ssh-agent` が `Running` であること、PowerShell から `ssh-add -l` が鍵を返すことを確認する。WSL 側の daemon を作り直すときは `wsl2-ssh-agent -stop` で止めてシェルを開き直す。`wsl2-ssh-agent --verbose --foreground` で前景起動すると中継の過程がログに出る。
 
-WSL 内に ssh-agent を立てる構成は採らない。WSL インスタンスは最後の端末を閉じると停止するため、WSL 側の agent に載せた鍵は端末を閉じるごとに消える。
+WSL 内に ssh-agent を立てる構成は採らない。理由は [windows.md](windows.md) の「OpenSSH Authentication Agent」に書いてある。
 
 ## 次の手順
 
