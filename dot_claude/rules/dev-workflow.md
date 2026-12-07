@@ -71,7 +71,7 @@
 
 ## レビュー
 
-implementer の完了報告後、`review-loop` skill の手順でラウンドを回す。skill には `ledger` (作業ファイル)、`repo`、`base`、`branch` と、正本 `git config branch.<branch>.review` への `load`・`store` を渡す (供給の形は skill の「受け取り」節)。
+implementer の完了報告後、`review-loop` skill の手順でラウンドを回す。skill には `ledger` (作業ファイル)、`repo`、`base`、`branch` と、正本 `git config branch.<branch>.review` への `load`・`store` を渡す。供給の形は skill の「受け取り」節に従う。
 
 - MUST: 各ラウンドは (1) メインループ自身による計画との突合と (2) code-review-runner 経由の `/code-review` の 2 段で行う。
   - `/code-review` を Skill ツールで直接起動しない。理由: オーケストレータが Fable を継承する。
