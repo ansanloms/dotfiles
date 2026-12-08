@@ -124,16 +124,20 @@
           builtins.elem (nixpkgs.lib.getName pkg) [
             "android-sdk-build-tools"
             "android-sdk-cmdline-tools"
+            "android-sdk-emulator"
             "android-sdk-platform-tools"
             "android-sdk-platforms"
+            "android-sdk-system-image-36-google_apis-x86_64"
             "build-tools"
             "claude"
             "claude-code"
             "cmdline-tools"
+            "emulator"
             "google-chrome"
             "gwscli"
             "platform-tools"
             "platforms"
+            "system-image-36-google_apis-x86_64"
           ];
       };
     in
