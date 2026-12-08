@@ -18,7 +18,7 @@
 
 buildNpmPackage {
   pname = "backlog-bee-cli";
-  version = "1.2.0";
+  version = "1.2.1";
 
   src = ./backlog-bee-cli;
 
