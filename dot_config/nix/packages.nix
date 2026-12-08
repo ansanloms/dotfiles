@@ -72,6 +72,7 @@ with pkgs;
   betterleaks
   devcontainer
   hadolint
+  ktlint
   quint
   quint-language-server
   shellcheck
