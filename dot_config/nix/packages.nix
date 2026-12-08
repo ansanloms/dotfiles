@@ -137,6 +137,10 @@ with pkgs;
     platformVersions = [ "36" ];
     buildToolsVersions = [ "36.0.0" ];
     includeCmake = false;
+    includeEmulator = true;
+    includeSystemImages = true;
+    systemImageTypes = [ "google_apis" ];
+    abiVersions = [ "x86_64" ];
   }).androidsdk
 ]
 ++ [
