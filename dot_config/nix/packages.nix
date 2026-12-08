@@ -1,7 +1,9 @@
 # 導入するパッケージの一覧。
 # flake.nix から `import ./packages.nix pkgs` で読み込まれ、buildEnv の paths になる。
 # 用途別の群に分けて並べる。群内はアルファベット順。新しいパッケージは該当する群へ入れ、該当が無ければ群を足す。
-pkgs: with pkgs; [
+pkgs:
+with pkgs;
+[
   # shell / 基盤
   curl
   glibcLocales
@@ -53,6 +55,8 @@ pkgs: with pkgs; [
   deno
   gcc
   go
+  (gradle_9.override { java = jdk17; })
+  jdk17
   nodejs_26
   python3
   rustup
@@ -123,7 +127,17 @@ pkgs: with pkgs; [
   # 組み込み
   moddable-sdk
   platformio-core
-
+]
+# Android (x86_64 のみ: Google の配布物が x86_64 の ELF。版は app 側の AGP の要件に合わせる。nix store は書き込めず、AGP は足りない部品を自動で入れられない)
+++ lib.optionals stdenv.hostPlatform.isx86_64 [
+  (androidenv.composeAndroidPackages {
+    toolsVersion = null;
+    platformVersions = [ "36" ];
+    buildToolsVersions = [ "36.0.0" ];
+    includeCmake = false;
+  }).androidsdk
+]
+++ [
   # ディスク / ISO イメージ
   dosfstools
   libisoburn # xorriso
