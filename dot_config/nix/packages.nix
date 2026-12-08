@@ -84,6 +84,7 @@ with pkgs;
   docker-compose-language-service
   docker-language-server
   efm-langserver
+  kotlin-lsp
   lua-language-server
   phpactor
   tombi

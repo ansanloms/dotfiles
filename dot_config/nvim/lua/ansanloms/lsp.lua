@@ -174,6 +174,16 @@ vim.lsp.config("quint", {
   root_markers = { ".git" },
 })
 
+-- kotlin_lsp: nvim-lspconfig の定義は cmd が intellij-server なので、nix パッケージの kotlin-lsp に差し替える。
+-- 整形は efm の ktlint に任せるため、サーバ側の整形機能は無効にする。
+vim.lsp.config("kotlin_lsp", {
+  cmd = { "kotlin-lsp", "--stdio" },
+  on_attach = function(client)
+    client.server_capabilities.documentFormattingProvider = false
+    client.server_capabilities.documentRangeFormattingProvider = false
+  end,
+})
+
 vim.lsp.enable({
   "vtsls",
   "vue_ls",
@@ -186,6 +196,7 @@ vim.lsp.enable({
   "actionlint",
   "rust_analyzer",
   "quint",
+  "kotlin_lsp",
 })
 
 -- eslint と jsonls は nvim-lspconfig の cmd が関数で、実行ファイルが無いと起動のたびにエラーが出る。

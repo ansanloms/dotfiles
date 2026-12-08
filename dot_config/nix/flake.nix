@@ -94,6 +94,9 @@
           # nixpkgs 未収録の Moddable SDK CLI ツール (mcconfig 等) を callPackage で注入する。
           (final: prev: { moddable-sdk = final.callPackage ./moddable-sdk.nix { }; })
 
+          # nixpkgs 未収録の JetBrains 公式 Kotlin LSP (kotlin-lsp) を callPackage で注入する。
+          (final: prev: { kotlin-lsp = final.callPackage ./kotlin-lsp.nix { }; })
+
           # Agent Skills の導入 (agent-skill: packages.nix で skill 1 件を宣言する関数) と、
           # ~/.claude/skills への同期 (agent-skills-sync) を注入する。取得元は名前が skills- で始まる input。
           # 仕組み自体 (nix/agent-skills.nix) は skills-ansanloms (ansanloms/skills) から取り込む。
