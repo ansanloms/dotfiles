@@ -7,6 +7,11 @@ if [ -f "$HOME/.nix-profile/lib/locale/locale-archive" ]; then
   export LOCALE_ARCHIVE="$HOME/.nix-profile/lib/locale/locale-archive"
 fi
 
+# Android SDK (packages.nix の androidenv)。Gradle は ANDROID_HOME で SDK を探す。
+if [ -d "$HOME/.nix-profile/libexec/android-sdk" ]; then
+  export ANDROID_HOME="$HOME/.nix-profile/libexec/android-sdk"
+fi
+
 export LESSCHARSET=utf-8
 export TERM=xterm-256color
 export COLORTERM=truecolor

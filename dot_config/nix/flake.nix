@@ -118,13 +118,22 @@
             hadolint = pkgsStable.hadolint;
           })
         ];
+        config.android_sdk.accept_license = true;
         config.allowUnfreePredicate =
           pkg:
           builtins.elem (nixpkgs.lib.getName pkg) [
+            "android-sdk-build-tools"
+            "android-sdk-cmdline-tools"
+            "android-sdk-platform-tools"
+            "android-sdk-platforms"
+            "build-tools"
             "claude"
             "claude-code"
+            "cmdline-tools"
             "google-chrome"
             "gwscli"
+            "platform-tools"
+            "platforms"
           ];
       };
     in
