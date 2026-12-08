@@ -127,6 +127,7 @@ vim.lsp.config("efm", {
   filetypes = {
     "php",
     "nix",
+    "kotlin",
   },
   settings = {
     rootMarkers = { ".git/" },
@@ -157,6 +158,21 @@ vim.lsp.config("efm", {
           -- nixfmt: 整形(stdin を受けて整形結果を stdout に出力)
           formatCommand = "nixfmt",
           formatStdin = true,
+        },
+      },
+      kotlin = {
+        {
+          -- ktlint: stdin を受けて lint(違反は stderr に出る)
+          lintCommand = [[ktlint --stdin --stdin-path "${INPUT}" --log-level=none 2>&1]],
+          lintStdin = true,
+          lintFormats = { "<stdin>:%l:%c: %m" },
+          lintIgnoreExitCode = true,
+          -- ktlint --format: stdin を受けて整形結果を stdout に出力。
+          -- 自動修正できない違反が残ると非 0 で終わるため、終了コードを無視する。
+          -- 違反は stderr に出るので、整形結果に混ざらないよう捨てる。
+          formatCommand = [[ktlint --format --stdin --stdin-path "${INPUT}" --log-level=none 2>/dev/null]],
+          formatStdin = true,
+          formatIgnoreExitCode = true,
         },
       },
     }
