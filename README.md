@@ -10,3 +10,4 @@
 - [WSL (Arch Linux) のセットアップ](docs/setup/wsl-archlinux.md): ディストリビューションの導入と WSL 固有の手順
 - [Ubuntu のセットアップ](docs/setup/ubuntu.md): 環境を問わない共通の初期設定
 - [Claude Code Remote Control の常駐](docs/setup/claude-remote-control.md): サーバで Remote Control を常駐させ、外出先から新しいセッションを始める
+- [devcontainer からホスト側で open する](docs/setup/host-open.md): コンテナの `open` を WSL 側の受け口に渡し、Windows の既定ハンドラで開く

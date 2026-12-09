@@ -73,6 +73,12 @@
           # リポジトリ内の shell スクリプト aws-login-select (fzf で AWS profile を選んで aws login) を callPackage で注入する。
           (final: prev: { aws-login-select = final.callPackage ./aws-login-select.nix { }; })
 
+          # リポジトリ内の shell スクリプト host-open (バイナリ名は open。WSL では直接、devcontainer では FIFO 経由で Windows 側の既定ハンドラで開く。どちらでもなく xdg-open がある環境では xdg-open に渡す) を callPackage で注入する。
+          (final: prev: { host-open = final.callPackage ./open.nix { }; })
+
+          # リポジトリ内の shell スクリプト host-open-listen (open が FIFO に書いた対象を Windows 側の既定ハンドラで開く) を callPackage で注入する。
+          (final: prev: { host-open-listen = final.callPackage ./host-open-listen.nix { }; })
+
           # nixpkgs 未収録の backlog-bee-cli (Backlog CLI の bee コマンド) を callPackage で注入する。
           # nixpkgs の `bee` は別物 (ethersphere/bee) のため attribute 名を分けている。
           (final: prev: { backlog-bee-cli = final.callPackage ./backlog-bee-cli.nix { }; })
