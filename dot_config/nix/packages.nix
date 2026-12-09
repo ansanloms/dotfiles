@@ -7,6 +7,8 @@ with pkgs;
   # shell / 基盤
   curl
   glibcLocales
+  host-open # リポジトリ内の shell スクリプト (バイナリ名は open。Windows 側の既定ハンドラで開く)
+  host-open-listen # リポジトリ内の shell スクリプト (devcontainer の open を受ける WSL 側の受け口)
   less
   openssh
   sheldon

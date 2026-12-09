@@ -1,0 +1,15 @@
+# devcontainer の open が FIFO に書いた対象を受け取り、Windows 側の既定ハンドラで開く常駐 unit。
+# 手順は docs/setup/host-open.md を参照。
+[Unit]
+Description=host-open listener (FIFO to Windows default handler)
+
+[Service]
+Type=simple
+# ログインシェル (sh -l) 経由にするのは、/etc/profile 経由で nix profile の PATH を通すため。
+# systemd の user manager の PATH には nix profile が入らない。
+ExecStart=/bin/sh -lc 'exec host-open-listen'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
