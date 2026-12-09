@@ -96,6 +96,7 @@ with pkgs;
   # クラウド / インフラ
   awscli2
   aws-login-select # リポジトリ内の shell スクリプト (fzf で AWS profile を選んで aws login)
+  cf # Cloudflare の CLI (Cloud Foundry の cloudfoundry-cli とは別物)
   cloudflared
   google-cloud-sdk
   gwscli # Google Workspace の公式 CLI (nixpkgs の gws とは別物)
