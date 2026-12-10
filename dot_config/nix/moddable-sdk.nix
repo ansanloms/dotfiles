@@ -39,8 +39,8 @@
 }:
 
 let
-  version = "10.1.1";
-  rev = "61c84af99c4f6b4ee191862fa1d07cb284caaf50";
+  version = "10.5.0";
+  rev = "5ecb509b60e88d3313044f8f2c725e4d14c06b88";
 
   # ラップする CLI ツール。実体が存在するものだけ $out/bin に出す (install で存在チェック)。
   cliTools = [
@@ -103,7 +103,7 @@ stdenv.mkDerivation {
     owner = "Moddable-OpenSource";
     repo = "moddable";
     inherit rev;
-    hash = "sha256-zROpcnivuSyE32OVSC4BczB4lSrobCBYu39ULcpNhtI=";
+    hash = "sha256-SCXNo0s6azgSPQoF7PQjCHlV8ts27NsXM6J3kxzadm4=";
   };
 
   nativeBuildInputs = [
