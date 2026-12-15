@@ -96,6 +96,10 @@
   "agentPushNotifEnabled": true,
   "voiceEnabled": true,
   "remoteControlAtStartup": true,
+  "attribution": {
+    "pr": "",
+    "sessionUrl": false
+  },
   "feedbackSurveyRate": 0,
   "feedbackDrafts": "off"
 }
