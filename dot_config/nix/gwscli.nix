@@ -21,7 +21,7 @@
 }:
 
 let
-  version = "0-unstable-2026-11-20";
+  version = "0-unstable-2026-12-15";
 
   # nix の system -> 配布物の platform。
   targets = {
@@ -31,8 +31,8 @@ let
 
   # system 別の hash (dot_config/nix/gwscli/upgrade.sh が書き換える)。
   hashes = {
-    "x86_64-linux" = "sha256-RDpJBcUh3xhISAX+bnicAqv3lDW0rI/qMhnrOjEVsdU=";
-    "aarch64-linux" = "sha256-vNcEIQEwomllSaZsjfh5mzfOLqi5aNXWOc6BM5xUKYU=";
+    "x86_64-linux" = "sha256-f1Ph42dUeLXsVRxBcds+t1a8qaPNaLFAw8oUxDTdZgQ=";
+    "aarch64-linux" = "sha256-0PwgTx1U11aipz+5S5oQa4m80NeOTRDbOmvaqQYgxV8=";
   };
 
   system = stdenv.hostPlatform.system;
