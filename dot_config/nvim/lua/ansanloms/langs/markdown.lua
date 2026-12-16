@@ -50,15 +50,18 @@ do
   local css_option = vim.fn.filereadable(css) == 1 and (" --css=" .. css) or ""
 
   -- 生成した HTML を OS 既定のブラウザで開くコマンド。open-browser.vim には依存しない。
-  -- WSL では Windows 側プログラムに Linux パスを直接渡せないため wslpath で変換する。
+  -- PATH 上に open があればそれを優先する。nix で配る自前コマンド (dot_config/nix/open/open.sh) で、
+  -- WSL・devcontainer・xdg の振り分けはそちらが持つ。
+  -- open が無い環境向けのフォールバックのうち、WSL では Windows 側プログラムに Linux パスを
+  -- 直接渡せないため wslpath で変換する。
   -- quickrun は exec を quickrun#expand() に通し & や $ を展開トリガとして解釈するため、
   -- シェルに渡したい & と $ はバックスラッシュでエスケープしておく (%s は quickrun の
   -- プレースホルダとして展開させるためエスケープしない)。
   local function browser_command(path)
-    if vim.fn.has("wsl") == 1 then
-      return 'rundll32.exe url.dll,FileProtocolHandler "\\$(wslpath -w ' .. path .. ')"'
-    elseif vim.fn.has("mac") == 1 then
+    if vim.fn.executable("open") == 1 then
       return "open " .. path
+    elseif vim.fn.has("wsl") == 1 then
+      return 'rundll32.exe url.dll,FileProtocolHandler "\\$(wslpath -w ' .. path .. ')"'
     end
     return "xdg-open " .. path
   end
