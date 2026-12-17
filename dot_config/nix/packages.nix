@@ -80,7 +80,6 @@ with pkgs;
   shellcheck
   sonar-scanner-cli
   sonarqube-cli
-  tlaplus
   zizmor
 
   # LSP サーバ
