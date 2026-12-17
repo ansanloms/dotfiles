@@ -170,11 +170,11 @@
     "skills-mizchi": {
       "flake": false,
       "locked": {
-        "lastModified": 1796326896,
-        "narHash": "sha256-MjI/z+E+Luur2lY94SFge4EOMyFbRezdxK/Ed6JKwcA=",
+        "lastModified": 1797227954,
+        "narHash": "sha256-PwExo4qMcoOQPcARU6XKIDgKeUnzUwazOuaA5A0R5oI=",
         "owner": "mizchi",
         "repo": "skills",
-        "rev": "fe0655eef133d71839251aecf8fd13ca6a9eeb80",
+        "rev": "62dcb81cb7060911d31385031334d2f5a9c9a900",
         "type": "github"
       },
       "original": {
