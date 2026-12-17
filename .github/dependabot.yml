@@ -12,3 +12,6 @@ updates:
       interval: "weekly"
     # input は 7 つある。既定の上限 (5 本) だと初回に出し切れない。
     open-pull-requests-limit: 10
+    # 待機期間を掛けない。0 にしないと既定の 3 日が掛かる。
+    cooldown:
+      default-days: 0
