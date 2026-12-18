@@ -12,7 +12,7 @@ Android の Termux に dotfiles を導入する手順。他の OS 向けの導�
 シェルと CLI の中核だけを入れる。
 
 ```sh
-pkg install git gh chezmoi zsh sheldon starship neovim tree-sitter zellij tmux ripgrep fzf eza jq just curl openssh unzip less
+pkg install git gh chezmoi zsh sheldon starship neovim tree-sitter zellij tmux ripgrep fzf eza jq just curl openssh unzip less termux-api
 ```
 
 `packages.nix` のうち、自作の nix パッケージ (`git-worktree-select`・`agent-skills-sync` 等) と Agent Skills は Termux では入らない。
