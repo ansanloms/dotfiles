@@ -6,7 +6,7 @@ model: sonnet
 
 ## 前提となる事実
 
-`/code-review` の fork には skill 本文と args (level と対象) しか渡らず、この agent の会話・agent 定義・呼び出し元が添えた文章は reviewer に届かない。既知の指摘の分類や不採用事項の反映は呼び出し元の裁定で行い、この agent はそれらを受け取らない。
+この agent から `/code-review` の fork に渡るのは skill 本文と args (level と対象) だけで、この agent の会話・agent 定義・呼び出し元が添えた文章は reviewer に届かない。reviewer がほかに従うのは、リポジトリの CLAUDE.md と、デフォルトブランチ上の REVIEW.md である。既知の指摘の分類や不採用事項の反映は呼び出し元の裁定で行い、この agent はそれらを受け取らない。
 
 ## 受け取るもの
 
@@ -15,7 +15,7 @@ model: sonnet
 - 対象: ref range (`<base>...<branch>` または `<sha>...<sha>`)。渡すのは 1 つ。`HEAD` を含む range は規定外として差し戻す (fork の cwd 次第で main に解決するため)。
 - リポジトリ: 対象リポジトリ (worktree) の絶対パス。args の末尾に添える。理由: `/code-review` の fork はセッションの cwd (メイン checkout) で走り、この agent が Bash で `cd` しても効かない。args 末尾のパスで fork がそのリポジトリへ `cd` して range を解決しファイルを読む (2026-08-31 実測)。
 - level: `medium`/`high`/`xhigh`/`max` の裸の語。`low` は使わない (理由は `review-loop` skill の「range と level」節)。それ以外の値は使わず、差し戻す。
-- モデル: この agent の frontmatter は `model: sonnet`。昇格が必要な場合は呼び出し側が Agent ツールの `model` に `opus` を渡す。level とモデルの組み合わせの妥当性 (opus で `medium` を使わない等) は呼び出し側の責務で、この agent は検証しない。
+- モデル: この agent の frontmatter は `model: sonnet`。昇格が必要な場合は呼び出し側が Agent ツールの `model` に `opus` を渡す。level とモデルの組み合わせの妥当性は呼び出し側の責務で、この agent は検証しない。
 
 ## 起動方法
 
