@@ -2,7 +2,7 @@
 
 この dotfiles を新しい環境へ導入する手順。
 
-Windows 端末そのものの整備 (アプリの導入・WSL の作成・Windows 側での chezmoi の設定) は [setup/windows.md](setup/windows.md)、Arch Linux の共通の初期設定は [setup/archlinux.md](setup/archlinux.md)、Ubuntu の共通の初期設定は [setup/ubuntu.md](setup/ubuntu.md)、WSL 固有の手順は [setup/wsl-archlinux.md](setup/wsl-archlinux.md)、Claude Code Remote Control の常駐は [setup/claude-remote-control.md](setup/claude-remote-control.md)、devcontainer からホスト側で `open` する手順は [setup/host-open.md](setup/host-open.md) にある。
+Windows 端末そのものの整備 (アプリの導入・WSL の作成・Windows 側での chezmoi の設定) は [setup/windows.md](setup/windows.md)、Arch Linux の共通の初期設定は [setup/archlinux.md](setup/archlinux.md)、Ubuntu の共通の初期設定は [setup/ubuntu.md](setup/ubuntu.md)、WSL 固有の手順は [setup/wsl-archlinux.md](setup/wsl-archlinux.md)、Claude Code Remote Control の常駐は [setup/claude-remote-control.md](setup/claude-remote-control.md)、devcontainer からホスト側で `open` する手順は [setup/host-open.md](setup/host-open.md) にある。Android の Termux では Nix を使わないため、手順は [setup/termux.md](setup/termux.md) にある。
 
 ## 方針
 
@@ -96,11 +96,12 @@ agent-skills-sync
 
 導入は chezmoi に任せる。`chezmoi apply` が `.chezmoiexternal.toml` に従って各フォントの zip を取得し、OS ごとのユーザーフォントディレクトリへ展開する。管理者権限は要らない。
 
-| OS      | 展開先                                   | 補足                                                                              |
-| ------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
-| Linux   | `~/.local/share/fonts`                   | fontconfig の既定設定が見るディレクトリ。反映されなければ `fc-cache` を実行する。 |
-| macOS   | `~/Library/Fonts`                        | この repo では未検証。                                                            |
-| Windows | `%LOCALAPPDATA%\Microsoft\Windows\Fonts` | 続けて `run_onchange_after_register-fonts.ps1` が HKCU の Fonts キーへ登録する。  |
+| OS      | 展開先                                   | 補足                                                                                          |
+| ------- | ---------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Linux   | `~/.local/share/fonts`                   | fontconfig の既定設定が見るディレクトリ。反映されなければ `fc-cache` を実行する。             |
+| macOS   | `~/Library/Fonts`                        | この repo では未検証。                                                                        |
+| Windows | `%LOCALAPPDATA%\Microsoft\Windows\Fonts` | 続けて `run_onchange_after_register-fonts.ps1` が HKCU の Fonts キーへ登録する。              |
+| Termux  | `~/.termux/font.ttf`                     | Krypton の Regular のみ。続けて `run_onchange_after_reload-termux-font.sh` が再読み込みする。 |
 
 バージョンはフォントごとに `.chezmoiexternal.toml` の `url` と `checksum.sha256` の 2 箇所で固定している。GitHub Actions の `font-bump` workflow が毎週 latest release を見て 2 箇所を書き換え、展開を検証したうえで main にコミットする。各機では `chezmoi apply --refresh-externals` で取り直す。
 
