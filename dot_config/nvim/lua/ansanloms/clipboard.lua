@@ -1,22 +1,4 @@
--- @see https://github.com/neovim/neovim/discussions/28010#discussioncomment-9877494
-local function paste()
-  return {
-    vim.fn.split(vim.fn.getreg(""), "\n"),
-    vim.fn.getregtype(""),
-  }
-end
-
-vim.g.clipboard = {
-  name = "OSC 52",
-  copy = {
-    ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-    ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
-  },
-  paste = {
-    ["+"] = paste,
-    ["*"] = paste,
-  },
-}
+vim.g.clipboard = "osc52"
 
 -- @todo https://github.com/neovim/neovim/issues/2325
 -- VimEnter 後に設定することで shada 復元時の OSC 52 copy 発火を防ぐ。
