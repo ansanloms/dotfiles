@@ -92,12 +92,12 @@ store='git -C /path/to/worktree config branch.feature/x.review "$(cat {file})"'
 
 ### 1. range と level
 
-| round   | range                          | level              |
-| ------- | ------------------------------ | ------------------ |
-| r1      | `<base>...<branch>`            | 計画に書いた level |
-| r2 以降 | `<last-reviewed>...<HEAD SHA>` | `medium` 固定      |
+| round   | range                          | level              | モデル             |
+| ------- | ------------------------------ | ------------------ | ------------------ |
+| r1      | `<base>...<branch>`            | 計画に書いた level | 計画に書いたモデル |
+| r2 以降 | `<last-reviewed>...<HEAD SHA>` | `medium` 固定      | 計画に書いたモデル |
 
-r1 で網羅性を取り、r2 以降は確信の高い指摘だけを増分に対して取る。r2 以降を `high` 以上にしない (r1 がそうでも同じ)。
+r1 で網羅性を取り、r2 以降は確信の高い指摘だけを増分に対して取る。r2 以降を `high` 以上にしない (r1 がそうでも同じ)。モデルはラウンドで変えない。昇格して opus にした計画では、r2 以降も opus に `medium` を渡す。
 
 #### 既定と昇格
 
