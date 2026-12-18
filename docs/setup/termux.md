@@ -46,12 +46,6 @@ chsh -s zsh
 
 `chezmoi apply` が Moralerspace Krypton の Regular を `~/.termux/font.ttf` に置く。続けて `run_onchange_after_reload-termux-font.sh` が `termux-reload-settings` を実行する。反映されるのは Termux が前面にあるときだけなので、反映されなければ Termux を前面にして `termux-reload-settings` を実行する。
 
-## クリップボード
-
-Neovim のコピーとペーストは Termux:API (`termux-clipboard-set`・`termux-clipboard-get`) を使う。理由: Termux が OSC 52 の読み取りを実装していない。
-
-パッケージ `termux-api` に加えて、Android アプリの Termux:API を Termux 本体と同じ配布元から入れる。理由: 署名の鍵が違うと動かない。
-
 ## 更新
 
 `just upgrade` は使えない (`[linux]` のレシピが Android では一致しない)。`git pull` の後に `chezmoi apply` を実行する。
