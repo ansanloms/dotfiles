@@ -1,0 +1,8 @@
+#!{{ lookPath "bash" }}
+# .chezmoiexternal.toml hash: {{ include ".chezmoiexternal.toml" | sha256sum }}
+# Termux は起動時と reload 時にしか ~/.termux/font.ttf を読まない。
+set -eu
+
+if command -v termux-reload-settings >/dev/null 2>&1; then
+  termux-reload-settings
+fi

@@ -20,8 +20,8 @@ result
 .config/git/config.personal.*
 .config/git/config.work.*
 
-# bash / zsh 系は darwin と linux のみ。
-{{ if and (ne .chezmoi.os "linux") (ne .chezmoi.os "darwin") }}
+# bash / zsh 系は darwin・linux・android (Termux) のみ。
+{{ if and (ne .chezmoi.os "linux") (ne .chezmoi.os "darwin") (ne .chezmoi.os "android") }}
 .bashrc
 .bash_profile
 .inputrc
@@ -40,6 +40,11 @@ Documents
 .wslconfig
 # フォント登録スクリプト。
 register-fonts.ps1
+{{ end }}
+
+# Termux 専用の配布物。Android 以外では配らない。
+{{ if ne .chezmoi.os "android" }}
+reload-termux-font.sh
 {{ end }}
 
 # alacritty / ghostty の本体 (alacritty.toml / config.ghostty) は全 OS で .config 配下に配る。
