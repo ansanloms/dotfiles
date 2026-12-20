@@ -42,26 +42,12 @@ keybinds clear-defaults=true {
     bind "l" "Right" { MoveFocus "Right"; }
     bind "j" "Down" { MoveFocus "Down"; }
     bind "k" "Up" { MoveFocus "Up"; }
-    bind "Tab" { SwitchFocus; }
-    bind ";" { FocusLastPane; }
     bind "n" { NewPane; SwitchToMode "Locked"; }
-    bind "a" { NewFloatingPane; SwitchToMode "Locked"; }
     bind "d" { NewPane "Down"; SwitchToMode "Locked"; }
     bind "r" { NewPane "Right"; SwitchToMode "Locked"; }
-    bind "s" { NewPane "stacked"; SwitchToMode "Locked"; }
-    bind "Shift s" { ToggleStackListOrientation; SwitchToMode "Locked"; }
     bind "x" { CloseFocus; SwitchToMode "Locked"; }
     bind "f" { ToggleFocusFullscreen; SwitchToMode "Locked"; }
-    bind "Shift f" { ToggleFocusNoUiFullscreen; SwitchToMode "Locked"; }
-    bind "z" { TogglePaneFrames; SwitchToMode "Locked"; }
-    bind "Shift z" { ToggleBars; SwitchToMode "Locked"; }
-    bind "w" { ToggleFloatingPanes; SwitchToMode "Locked"; }
-    bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "Locked"; }
     bind "c" { SwitchToMode "RenamePane"; PaneNameInput 0; }
-    bind "i" { TogglePanePinned; SwitchToMode "Locked"; }
-    bind "u" { MutePane; SwitchToMode "Locked"; }
-    bind "g" { IgnorePaneOutput; SwitchToMode "Locked"; }
-    bind "v" { WatchPane; SwitchToMode "Locked"; }
   }
 
   tab {
@@ -71,10 +57,6 @@ keybinds clear-defaults=true {
     bind "l" "Right" "Down" "j" { GoToNextTab; }
     bind "n" { NewTab; SwitchToMode "Locked"; }
     bind "x" { CloseTab; SwitchToMode "Locked"; }
-    bind "s" { ToggleActiveSyncTab; SwitchToMode "Locked"; }
-    bind "b" { BreakPane; SwitchToMode "Locked"; }
-    bind "]" { BreakPaneRight; SwitchToMode "Locked"; }
-    bind "[" { BreakPaneLeft; SwitchToMode "Locked"; }
     bind "1" { GoToTab 1; SwitchToMode "Locked"; }
     bind "2" { GoToTab 2; SwitchToMode "Locked"; }
     bind "3" { GoToTab 3; SwitchToMode "Locked"; }
@@ -84,10 +66,6 @@ keybinds clear-defaults=true {
     bind "7" { GoToTab 7; SwitchToMode "Locked"; }
     bind "8" { GoToTab 8; SwitchToMode "Locked"; }
     bind "9" { GoToTab 9; SwitchToMode "Locked"; }
-    bind "Tab" { ToggleTab; }
-    bind "Space" { NextSwapLayout; }
-    bind "Shift Space" { PreviousSwapLayout; }
-    bind "u" { MuteTab; SwitchToMode "Locked"; }
   }
 
   scroll {
@@ -101,10 +79,6 @@ keybinds clear-defaults=true {
     bind "Ctrl b" "PageUp" "Left" "h" { PageScrollUp; }
     bind "d" { HalfPageScrollDown; }
     bind "u" { HalfPageScrollUp; }
-    bind "[" { ScrollToPreviousPrompt; }
-    bind "]" { ScrollToNextPrompt; }
-    bind "m" { SelectCommandAtScrollPosition; }
-    bind "c" { CopyLastCommandOutput; SwitchToMode "Locked"; }
   }
 
   search {
@@ -117,12 +91,6 @@ keybinds clear-defaults=true {
     bind "u" { HalfPageScrollUp; }
     bind "n" { Search "down"; }
     bind "p" { Search "up"; }
-    bind "c" { SearchToggleOption "CaseSensitivity"; }
-    bind "w" { SearchToggleOption "Wrap"; }
-    bind "o" { SearchToggleOption "WholeWord"; }
-    bind "[" { ScrollToPreviousPrompt; }
-    bind "]" { ScrollToNextPrompt; }
-    bind "m" { SelectCommandAtScrollPosition; }
   }
 
   entersearch {
@@ -140,33 +108,12 @@ keybinds clear-defaults=true {
     bind "Esc" { UndoRenamePane; SwitchToMode "Pane"; }
   }
 
-  renamesession {
-    bind "Ctrl c" "Enter" { SwitchToMode "Locked"; }
-    bind "Esc" { UndoRenameSession; SwitchToMode "Session"; }
-  }
-
   session {
     bind "o" { SwitchToMode "Normal"; }
     bind "d" { Detach; }
-    bind "i" { ToggleSessionCard; SwitchToMode "Locked"; }
-    bind "r" { SwitchToMode "RenameSession"; SessionNameInput 0; }
-    bind "]" { FocusHostSession; SwitchToMode "Locked"; }
-    bind "[" { FocusGuestSession; SwitchToMode "Locked"; }
-    bind "f" { ToggleHostFullscreen; SwitchToMode "Locked"; }
-    bind "u" { MuteSession; SwitchToMode "Locked"; }
-    bind "Tab" { ToggleSession; SwitchToMode "Locked"; }
-    bind "Left" { GoToPreviousSession; SwitchToMode "Locked"; }
-    bind "Right" { GoToNextSession; SwitchToMode "Locked"; }
     bind "n" { GoToNextAttention; SwitchToMode "Locked"; }
     bind "w" {
       LaunchOrFocusPlugin "session-manager" {
-        floating true
-        move_to_focused_tab true
-      };
-      SwitchToMode "Locked"
-    }
-    bind "c" {
-      LaunchOrFocusPlugin "configuration" {
         floating true
         move_to_focused_tab true
       };
