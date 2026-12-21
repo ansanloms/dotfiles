@@ -24,7 +24,7 @@
 }:
 
 let
-  version = "1.14.0.18819";
+  version = "1.15.0.19232";
 
   # nix の system -> 配布物の target。
   targets = {
@@ -34,8 +34,8 @@ let
 
   # system 別の hash (dot_config/nix/sonarqube-cli/upgrade.sh が書き換える)。
   hashes = {
-    "x86_64-linux" = "sha256-xTtttyryOGVUpnD09tz4S0Sn55fBa60WhL8lRF5kWM0=";
-    "aarch64-linux" = "sha256-ORtTS3j9k1t5MHmt74dM5DC0TPf5R06txwyWcZYzGtA=";
+    "x86_64-linux" = "sha256-fOuuc9Qo4MttY3DknWz7O+SjjEH7jRxd2z2hzPOzwIo=";
+    "aarch64-linux" = "sha256-q3xY9KCJ07PlrB7oMNyxc1mKp6kvDzBAcIipm0pzif8=";
   };
 
   system = stdenv.hostPlatform.system;
