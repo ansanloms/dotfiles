@@ -23,7 +23,7 @@
 
 - PR/ブランチのマージ報告を受けたら、`worktree` skill の「片付け」の手順 (`git worktree remove --force <path>` + `git branch -D <branch>`) をメインの worktree の cwd で実行する。マージ状態や working tree の状態は確認しない (skill の手順どおり)。マージ報告を受けていない worktree は、残骸に見えても削除せず報告に留める。
 - merge 操作のローカル後処理を merge コマンドに任せない (理由と失敗例は skill の「片付け」節)。GitHub なら `--delete-branch` を付けずに merge し、ブランチ削除は上記の手順で行う。
-- `EnterWorktree` で入った worktree を `ExitWorktree` で除去する場合、squash merge 済みならローカルコミットは常に「未マージ」に見えるため、検知による拒否が必ず作動する。確認済みなら最初から `discard_changes: true` で呼んでよい。
+- `EnterWorktree` で入った worktree を `ExitWorktree` で除去する場合、squash merge 済みならローカルコミットは常に「未マージ」に見えるため、検知による拒否が必ず作動する。マージ報告を受けていれば、最初から `discard_changes: true` で呼んでよい。
 
 ## worktree 配置先 (base) の供給
 
