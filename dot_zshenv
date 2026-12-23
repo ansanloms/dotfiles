@@ -18,6 +18,9 @@ export COLORTERM=truecolor
 
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
+# gh は linux では open を既定のブラウザ候補として探さない。
+export GH_BROWSER=open
+
 is-wsl() {
   [[ -f /proc/sys/fs/binfmt_misc/WSLInterop ]]
 }
