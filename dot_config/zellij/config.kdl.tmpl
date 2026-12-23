@@ -25,7 +25,9 @@ ui {
 // 素通しは locked、コマンド受付は normal。操作後は locked に戻る。
 keybinds clear-defaults=true {
   locked {
-    bind "Ctrl space" "Ctrl \\" { SwitchToMode "Normal"; }
+    // "\u{1f}" は kitty keyboard protocol 非対応の端末 (Termux 等) が Ctrl+/ で送るバイト。
+    // zellij はこれを修飾なしの文字として decode するため "Ctrl /" とは一致しない。
+    bind "Ctrl space" "Ctrl \\" "Ctrl /" "\u{1f}" { SwitchToMode "Normal"; }
   }
 
   normal {
@@ -122,7 +124,7 @@ keybinds clear-defaults=true {
   }
 
   shared_except "locked" "renametab" "renamepane" "renamesession" {
-    bind "Ctrl space" "Ctrl \\" { SwitchToMode "Locked"; }
+    bind "Ctrl space" "Ctrl \\" "Ctrl /" "\u{1f}" { SwitchToMode "Locked"; }
   }
   shared_except "locked" "renametab" "renamepane" "renamesession" "entersearch" {
     bind "Esc" "Enter" { SwitchToMode "Locked"; }
@@ -138,5 +140,14 @@ keybinds clear-defaults=true {
   }
   shared_except "session" "locked" "renametab" "renamepane" "renamesession" "entersearch" {
     bind "o" { SwitchToMode "Session"; }
+  }
+}
+
+// Termux は Ctrl を保持したままスワイプを Ctrl 付きホイールで送ることがある。
+// 既定ではペインのリサイズ (ResizeScroll) になるため、スクロールに割り当て直す。
+mousebinds {
+  shared {
+    bind "Ctrl ScrollUp" { Scroll 3; }
+    bind "Ctrl ScrollDown" { Scroll 3; }
   }
 }
