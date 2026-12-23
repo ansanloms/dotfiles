@@ -26,6 +26,7 @@ result
 .bash_profile
 .inputrc
 .bash_aliases
+.shenv
 .zshenv
 .zshrc
 .zprofile
