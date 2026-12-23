@@ -11,6 +11,10 @@ default_shell "zsh"
 scrollback_editor "nvim"
 pane_frames true
 mouse_mode true
+{{- if eq .chezmoi.os "android" }}
+// Termux では Ctrl を押した状態のスワイプがペインのリサイズになるため、Ctrl + ホイールのリサイズを切る。
+mouse_scroll_resize false
+{{- end }}
 osc8_hyperlinks true
 // nvim の OSC 52 ペースト (clipboard.lua) がホスト端末へ届くために要る。
 dangerously_enable_paste_buffer_read true
