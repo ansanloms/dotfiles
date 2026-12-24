@@ -22,7 +22,7 @@ ls -l /etc/resolv.conf
 
 ## ロケール
 
-`ja_JP.UTF-8` が未生成だと、`.bash_profile` が `LC_ALL=ja_JP.UTF-8` を設定するため、bash のログインで setlocale の警告が出る。Ubuntu では `locale-gen` にロケール名を渡して生成する。`/etc/locale.gen` を手で編集する必要は無かった。
+`ja_JP.UTF-8` が未生成だと、`~/.shenv` が `LC_ALL=ja_JP.UTF-8` を設定するため、bash のログインで setlocale の警告が出る。Ubuntu では `locale-gen` にロケール名を渡して生成する。`/etc/locale.gen` を手で編集する必要は無かった。
 
 ```sh
 sudo locale-gen ja_JP.UTF-8 en_US.UTF-8
