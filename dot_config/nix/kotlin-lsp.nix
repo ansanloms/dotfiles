@@ -22,7 +22,7 @@
 }:
 
 let
-  version = "271.4960.0";
+  version = "271.6135.0";
 
   # nix の system -> 配布物のファイル名の接尾辞。
   suffixes = {
@@ -32,8 +32,8 @@ let
 
   # system 別の hash (dot_config/nix/kotlin-lsp/upgrade.sh が書き換える)。
   hashes = {
-    "x86_64-linux" = "sha256-l/exUPLl+pnvaDn5qmwdKmapq8zgSxptW6E3n57l668=";
-    "aarch64-linux" = "sha256-1lghsYIh4rzcxqSC0FZ6wXjD4wR9NJHy/q2fwj5Vu1Y=";
+    "x86_64-linux" = "sha256-4EB7WL2UYi2tbOuHUssUa5cP2qEu5uqNNNNqGx+f0I0=";
+    "aarch64-linux" = "sha256-J1dT8WnEbFltCcquRIWAd7YlpX4WTd6lJzRBt/14M1M=";
   };
 
   system = stdenv.hostPlatform.system;
