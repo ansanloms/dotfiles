@@ -118,6 +118,37 @@
             }
           )
 
+          # nixpkgs の bun が 1.5.0 未満の間だけ 1.5.0 に上書きする (NixOS/nixpkgs#605407 が nixos-unstable に届いたら外す)。
+          # 条件を付けているのは、外し忘れたまま nixpkgs が 1.5.1 以降へ進んだときに 1.5.0 へ固定しないため。
+          (final: prev: {
+            bun =
+              if nixpkgs.lib.versionOlder prev.bun.version "1.5.0" then
+                prev.bun.overrideAttrs (
+                  finalAttrs: prevAttrs: {
+                    version = "1.5.0";
+                    __intentionallyOverridingVersion = true;
+                    passthru = prevAttrs.passthru // {
+                      sources = {
+                        "aarch64-darwin" = final.fetchurl {
+                          url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-darwin-aarch64.zip";
+                          hash = "sha256-8ZTCyXwYzzseVbW+hrzG8x2PthThltomaYbfRAJ+bmc=";
+                        };
+                        "aarch64-linux" = final.fetchurl {
+                          url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-linux-aarch64.zip";
+                          hash = "sha256-JPAjC8twdHz0iSAZeiK6TgV9Z2NjgaOnZLanf3Bi8Vk=";
+                        };
+                        "x86_64-linux" = final.fetchurl {
+                          url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-linux-x64-baseline.zip";
+                          hash = "sha256-leV+7L4V1FcLA1O60Onu4zZWyKTlM67oZ3ga2+LacB0=";
+                        };
+                      };
+                    };
+                  }
+                )
+              else
+                prev.bun;
+          })
+
           # unstable で build が壊れているパッケージは stable から取る。
           # - hadolint: 依存の spdx / language-docker が GHC 9.12 同梱の Cabal-syntax を受け付けず configure で落ちる
           #   (NixOS/nixpkgs#594855、修正 NixOS/nixpkgs#596044 が nixos-unstable に届いたら外す)
