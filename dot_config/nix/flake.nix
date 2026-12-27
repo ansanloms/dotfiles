@@ -149,6 +149,20 @@
                 prev.bun;
           })
 
+          # bun は libstdc++ をリンクしておらず sharp 等のネイティブモジュールの dlopen が失敗するため、NEEDED に足す。
+          # dlopen した .node の依存は bun の RUNPATH だけでは解決されない。足した NEEDED の RUNPATH は、後で走る autoPatchelfHook が入れる。
+          (final: prev: {
+            bun = prev.bun.overrideAttrs (
+              prevAttrs:
+              final.lib.optionalAttrs final.stdenv.hostPlatform.isLinux {
+                buildInputs = (prevAttrs.buildInputs or [ ]) ++ [ final.stdenv.cc.cc.lib ];
+                postFixup = (prevAttrs.postFixup or "") + ''
+                  patchelf --add-needed libstdc++.so.6 $out/bin/bun
+                '';
+              }
+            );
+          })
+
           # unstable で build が壊れているパッケージは stable から取る。
           # - hadolint: 依存の spdx / language-docker が GHC 9.12 同梱の Cabal-syntax を受け付けず configure で落ちる
           #   (NixOS/nixpkgs#594855、修正 NixOS/nixpkgs#596044 が nixos-unstable に届いたら外す)
