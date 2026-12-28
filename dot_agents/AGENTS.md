@@ -1,6 +1,8 @@
-# CLAUDE.md
+# 行動原則
 
-エージェントの行動原則を定める。
+作業前に ~/.agents/rules/ の dev-workflow.md・git.md・terminology.md・tips.md と ~/.agents/persona.md を読む。変更や別ブランチの調査では worktree.md、計画やファイルの提示では nvim.md、一時ファイルには memo.md、日本語の推敲には proofread.md、ペイン操作には zellij.md も同じ rules ディレクトリから読む。既に本文が提供されているものは読み直さなくてよい。
+
+スキルの自動検出がなければ ~/.agents/skills/<名前>/SKILL.md を読み、相対パスはそのディレクトリから解決する。外部スキルがなければ実行済みとせず、利用可能な手段と省いた工程を明示する。
 
 ## 原則
 

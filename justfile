@@ -10,7 +10,12 @@ list:
 upgrade *flags:
     chezmoi apply {{ flags }}
     nix profile upgrade --all --impure
+    just sync-skills
+
+[linux]
+sync-skills:
     agent-skills-sync
+    AGENT_SKILLS_DEST="$HOME/.agents/skills" agent-skills-sync
 
 # nix の 14 日より古い世代と、Docker の 14 日より古い未使用リソースを消す。最後に確認のうえ、未使用の Docker ボリュームを名前付きも含めて期間に関係なく消す。
 [linux]

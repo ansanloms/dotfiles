@@ -79,13 +79,25 @@ nix profile add ~/.config/nix#default --impure
 
 ### 5. Agent Skills を導入する
 
+リポジトリ直下で実行する。
+
 ```sh
-agent-skills-sync
+just sync-skills
 ```
 
-`agent-skill` と `agent-skills-sync` は `skills-ansanloms` の input (ansanloms/skills) の `nix/` ディレクトリにあり、`dot_config/nix/flake.nix` が取り込む。skill は `~/.claude/skills/<name>` へコピーで配置する。入れる skill は `dot_config/nix/packages.nix` の `(agent-skill "<input 名>" "<path>")` の行で 1 件ずつ宣言する。取得元は `dot_config/nix/flake.nix` の `skills-*` の input で、rev と hash は `dot_config/nix/flake.lock` に持つ。skill の実行時の依存 (`node_modules` など) は nix では入れず、skill が自分で用意する。skill が `.gitignore` に挙げたファイルは同期で消さない。
+`agent-skill` と `agent-skills-sync` は `skills-ansanloms` の input (ansanloms/skills) の `nix/` ディレクトリにあり、`dot_config/nix/flake.nix` が取り込む。skill は `~/.claude/skills/<name>` と `~/.agents/skills/<name>` へコピーで配置する。入れる skill は `dot_config/nix/packages.nix` の `(agent-skill "<input 名>" "<path>")` の行で 1 件ずつ宣言する。取得元は `dot_config/nix/flake.nix` の `skills-*` の input で、rev と hash は `dot_config/nix/flake.lock` に持つ。skill の実行時の依存 (`node_modules` など) は nix では入れず、skill が自分で用意する。skill が `.gitignore` に挙げたファイルは同期で消さない。
 
 配置した skill のディレクトリには `.nix-managed` というファイルを置く。中身は `<input 名>:<path>` で、取得元ごとに異なる。この印は同期元 (`~/.nix-profile/share/agent-skills`) から無くなった skill を掃除するときに、消してよいディレクトリを見分けるためのものである。`packages.nix` から外した skill は、印があるので次の同期で消える。同期元に無い名前のディレクトリは、印が無ければ触れない (`review-loop` や `synced` など)。同期元にある skill と同名の symlink と、同名で印の無いディレクトリやファイルは、上書きせずに警告を出して飛ばす。
+
+### コーディングエージェントの共通設定
+
+行動原則・口調・開発手順・review-loop は `dot_agents/` で編集する。`chezmoi apply` で Claude Code と Codex (既定の `~/.codex/AGENTS.md`) に反映し、新しいセッションを開く。ほかのツールには起動時の指示で「`~/.agents/AGENTS.md` を読み、参照先のルールに従う」と指定する。ホームのファイルを読める環境が必要。
+
+Codex では `$review-loop` で手順を指定できる。レビューの level は確認項目の範囲を表す。独立した担当を使えない場合は自己レビューになる。
+
+新規の worktree は Codex では `.codex/worktrees/`、Claude Code では `.claude/worktrees/`、その他のツールでは `.worktrees/` に置く。既存の worktree は移動しない。
+
+Zellij の AI Agent ペインで Codex を使うには、セッションを作る前に `export ZELLIJ_AI_AGENT=codex` を設定する。
 
 ## フォント
 
@@ -116,7 +128,7 @@ git pull --ff-only
 just upgrade
 ```
 
-`just upgrade` は `chezmoi apply`、`nix profile upgrade --all --impure`、`agent-skills-sync` を順に実行する。`git pull` は実行しないので、リモートの変更は事前に手動で取り込む。引数は `chezmoi apply` へ渡すので、`just upgrade --force` は `chezmoi apply --force` となり、上書きの確認なしで適用する。flake input の手動更新と `nix profile remove` は `just upgrade` の対象外で、次の個別コマンドを使う。
+`just upgrade` は `chezmoi apply`、`nix profile upgrade --all --impure`、`just sync-skills` を順に実行する。`git pull` は実行しないので、リモートの変更は事前に手動で取り込む。引数は `chezmoi apply` へ渡すので、`just upgrade --force` は `chezmoi apply --force` となり、上書きの確認なしで適用する。flake input の手動更新と `nix profile remove` は `just upgrade` の対象外で、次の個別コマンドを使う。
 
 ```sh
 # chezmoi 管理分の差分確認と適用
@@ -126,9 +138,9 @@ chezmoi apply
 # パッケージ定義 (packages.nix / *.nix / flake.lock) の変更を反映し、skill を配置する。先に chezmoi apply で届ける
 chezmoi apply
 nix profile upgrade --all --impure
-agent-skills-sync
+just sync-skills
 
-# flake input (nixpkgs / llm-agents / skill の取得元) を更新 (リポジトリ直下が cwd の前提)。手元へ反映するには、続けて上の chezmoi apply から agent-skills-sync までを実行する
+# flake input (nixpkgs / llm-agents / skill の取得元) を更新 (リポジトリ直下が cwd の前提)。手元へ反映するには、続けて上の chezmoi apply から just sync-skills までを実行する
 nix flake update --flake path:dot_config/nix
 chezmoi apply
 
@@ -136,7 +148,7 @@ chezmoi apply
 nix profile remove <name>
 ```
 
-skill は `nix profile upgrade` で `~/.nix-profile/share/agent-skills` に入り、`agent-skills-sync` を実行すると `~/.claude/skills` へ配置される。flake input (skill の取得元を含む) は Dependabot が週次で PR を出して `flake.lock` を上げる。自分のリポジトリ以外の input には 7 日の cooldown が掛かる。PR をマージして pull したあとは `just upgrade` で足りる。待たずに上げたい input があるときは、`nix flake update <input 名> --flake path:dot_config/nix` でその input だけを手元で上げる。input 名を省くと全 input が上がり、cooldown で待たせている input も取り込まれる。`dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
+skill は `nix profile upgrade` で `~/.nix-profile/share/agent-skills` に入り、`just sync-skills` を実行すると `~/.claude/skills` と `~/.agents/skills` へ配置される。flake input (skill の取得元を含む) は Dependabot が週次で PR を出して `flake.lock` を上げる。自分のリポジトリ以外の input には 7 日の cooldown が掛かる。PR をマージして pull したあとは `just upgrade` で足りる。待たずに上げたい input があるときは、`nix flake update <input 名> --flake path:dot_config/nix` でその input だけを手元で上げる。input 名を省くと全 input が上がり、cooldown で待たせている input も取り込まれる。`dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
 
 先に `nix profile upgrade` すると nix が `~/.config/nix` 側に lock を書き、source と食い違う。
 

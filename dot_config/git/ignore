@@ -1,6 +1,11 @@
 # memo
 **/.memo/**/*
 
+**/.worktrees/*
+
+# codex
+**/.codex/worktrees/*
+
 # claude
 **/.claude/settings.local.json
 **/.claude/**/*.local.md
