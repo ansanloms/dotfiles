@@ -22,6 +22,7 @@ with pkgs;
   eza
   fzf
   gnutar
+  htop
   jq
   just
   mdcat
