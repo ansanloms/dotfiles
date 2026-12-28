@@ -105,7 +105,7 @@
           (final: prev: { kotlin-lsp = final.callPackage ./kotlin-lsp.nix { }; })
 
           # Agent Skills の導入 (agent-skill: packages.nix で skill 1 件を宣言する関数) と、
-          # ~/.claude/skills への同期 (agent-skills-sync) を注入する。取得元は名前が skills- で始まる input。
+          # 指定先への同期 (agent-skills-sync) を注入する。取得元は名前が skills- で始まる input。
           # 仕組み自体 (nix/agent-skills.nix) は skills-ansanloms (ansanloms/skills) から取り込む。
           (
             final: prev:
