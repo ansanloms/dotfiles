@@ -18,6 +18,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          # 最後の step が main へ push するので資格情報を残す。
+          persist-credentials: true
 
       # chezmoi は nix shell --inputs-from で dot_config/nix の flake.lock が固定する nixpkgs から引くため、
       # upstream nix を入れる。flakes / nix-command は既定で無効のため extra_nix_config で有効化する。
