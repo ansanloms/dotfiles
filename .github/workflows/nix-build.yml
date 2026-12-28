@@ -25,11 +25,14 @@ jobs:
 
       # upstream nix を使う。flakes / nix-command は既定で無効のため
       # extra_nix_config で有効化する。
+      # llm-agents の codex はソースビルドせず cache.numtide.com から取得する。
       - name: Install Nix
         uses: cachix/install-nix-action@v32.1.1
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
+            extra-substituters = https://cache.numtide.com
+            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
 
       - name: Verify build
         run: nix build ./dot_config/nix#packages.x86_64-linux.default --impure --no-link --print-build-logs

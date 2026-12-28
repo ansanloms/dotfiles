@@ -54,9 +54,10 @@
       pkgs = import nixpkgs {
         inherit system;
         overlays = [
-          # llm-agents の claude-code (prebuilt) で nixpkgs 版を上書きする。
+          # llm-agents の claude-code (prebuilt) と codex で nixpkgs 版を上書きする。
           # upstream は overlays 出力を廃止し packages.<system> のみ公開のため、そこから注入する。
-          (final: prev: { inherit (llm-agents.packages.${system}) claude-code; })
+          # codex はソースビルドの derivation で、ビルド済みの出力は cache.numtide.com から取得する (nix.conf と CI の extra-substituters)。
+          (final: prev: { inherit (llm-agents.packages.${system}) claude-code codex; })
 
           # 自前の discord-cli (Discord REST API を操作する CLI。discord コマンド) を input の packages から注入する。
           (final: prev: { discord-cli = discord-cli.packages.${system}.default; })
