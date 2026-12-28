@@ -97,9 +97,9 @@ Codex では `$review-loop` で手順を指定できる。レビューの level 
 
 新規の worktree は Codex では `.codex/worktrees/`、Claude Code では `.claude/worktrees/`、その他のツールでは `.worktrees/` に置く。既存の worktree は移動しない。
 
-Zellij の左側では Claude Code（AI Agent）と Codex が同時に起動する。初期表示は Claude Code。右上の Neovim からは `Ctrl+Space` → `p` → `h` で左に移動し、`j` で Codex、`k` で Claude Code に切り替える。`l` → `Esc` で Neovim に戻ると、`<Leader>as` と `<Leader>ap` の送信先は同じタブで展開中のエージェントになる。
+Zellij の左側では Claude と Codex がそれぞれセッション一覧を開く。初期表示は Claude。右上の Neovim からは `Ctrl+Space` → `p` → `h` で左に移動し、`j` で Codex、`k` で Claude に切り替える。`Esc` でペイン操作モードを抜ける。
 
-片方だけを起動するには、セッション作成前に `ZELLIJ_AI_AGENT` にコマンドを指定する（例: `export ZELLIJ_AI_AGENT=codex`）。
+Neovim から送信する前に、送信先の一覧からチャットを開いておく。`Ctrl+Space` → `p` → `l` → `Esc` で Neovim に戻ると、`<Leader>as` と `<Leader>ap` の送信先は同じタブで展開中のエージェントになる。
 
 ## フォント
 

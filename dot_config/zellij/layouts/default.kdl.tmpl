@@ -34,24 +34,23 @@ layout {
     pane split_direction="vertical" {
       pane size="30%" stacked=true {
         pane expanded=true {
-          name "AI Agent"
+          name "Claude"
 {{- if eq .chezmoi.os "windows" }}
           command "pwsh"
-          args "-NoLogo" "-NoProfile" "-Command" "if ($Env:ZELLIJ_AI_AGENT) { Invoke-Expression $Env:ZELLIJ_AI_AGENT } else { claude agents --cwd $PWD.Path }"
+          args "-NoLogo" "-NoProfile" "-Command" "claude agents --cwd $PWD.Path"
 {{- else }}
           command "bash"
-          args "-c" "if [ -n \"$ZELLIJ_AI_AGENT\" ]; then exec $ZELLIJ_AI_AGENT; else exec claude agents --cwd \"$PWD\"; fi"
+          args "-c" "exec claude agents --cwd \"$PWD\""
 {{- end }}
         }
-{{- /* Zellij 0.46.1 ではペイン登録前に終了すると空のペインが残るため、指定コマンド使用時は登録を待つ。 */}}
         pane close_on_exit=true {
           name "Codex"
 {{- if eq .chezmoi.os "windows" }}
           command "pwsh"
-          args "-NoLogo" "-NoProfile" "-Command" "if (-not $Env:ZELLIJ_AI_AGENT) { codex } else { for ($i = 0; $i -lt 10; $i++) { if ((zellij action list-panes) -match ('^terminal_' + $Env:ZELLIJ_PANE_ID + ' ')) { break }; Start-Sleep -Milliseconds 100 } }"
+          args "-NoLogo" "-NoProfile" "-Command" "codex agents"
 {{- else }}
           command "bash"
-          args "-c" "if [ -z \"$ZELLIJ_AI_AGENT\" ]; then exec codex; fi; for i in {1..10}; do zellij action list-panes | grep -q \"^terminal_${ZELLIJ_PANE_ID} \" && break; sleep 0.1; done"
+          args "-c" "exec codex agents"
 {{- end }}
         }
       }

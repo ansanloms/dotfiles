@@ -53,7 +53,7 @@ vim.keymap.set("t", "<S-space>", "<space>")
 vim.keymap.set("t", "<C-BS>", "<BS>")
 vim.keymap.set("t", "<C-CR>", "<CR>")
 
--- ai-agent (zellij 経由で AI Agent ペインへ送信)。zellij セッション内でのみ定義。
+-- ai-agent (zellij 経由で 展開中のエージェントのペインへ送信)。zellij セッション内でのみ定義。
 if require("zellij").in_session() then
   local ai_agent = require("ansanloms.ai-agent")
   vim.keymap.set("n", "<Leader>as", function() ai_agent.send_line(true) end,
