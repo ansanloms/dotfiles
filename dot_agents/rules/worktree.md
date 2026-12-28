@@ -25,12 +25,17 @@
 
 `worktree` skill は worktree を置くベースディレクトリ (`<base>`) を呼び出し側から受け取る前提で動く。配置先の決定と、それが `git status` を汚さない保証は呼び出し側 (本ルール) の責務とし、skill は関与しない。
 
-- `<base>` はリポジトリ内の `.worktrees/` とする。`<main>` をメインの worktree (clone 直下) の絶対パスとすると、`<base>` は `<main>/.worktrees` になる。各 worktree は `<base>/<name>` に作られる (`<name>` は skill が決める)。
-- `.worktrees/` はグローバル gitignore (`~/.config/git/ignore` の `**/.worktrees/*`) で除外済みのため、リポジトリ内に置いてもメインの `git status` を汚さない。
+メインの worktree (clone 直下) の絶対パスを `<main>` とする。新規作成時は、作成するツールに応じて `<base>` を選ぶ。既存の worktree は移動しない。
+
+- Codex は `<main>/.codex/worktrees`
+- Claude Code は `<main>/.claude/worktrees`
+- その他は `<main>/.worktrees`
+
+各 worktree は `<base>/<name>` に作る (`<name>` は skill が決める)。いずれの配置先もグローバル gitignore (`~/.config/git/ignore`) で除外する。
 
 ## 実行手順
 
-- 上記「原則」で worktree への隔離が必要と判断した場合、worktree の用意 (作成 + ローカル設定の持ち込み + branch description 設定) は `worktree` skill に委譲する。「worktree 配置先 (base) の供給」で定めた `<base>` = `<main>/.worktrees` を絶対パスで渡す。理由: どの cwd から実行しても所定のディレクトリへ確実に置くため。
+- 上記「原則」で worktree への隔離が必要と判断した場合、worktree の用意 (作成 + ローカル設定の持ち込み + branch description 設定) は `worktree` skill に委譲する。「worktree 配置先 (base) の供給」で定めた `<base>` を絶対パスで渡す。理由: どの cwd から実行しても所定のディレクトリへ確実に置くため。
 - 渡した `<base>` を使った worktree 操作の具体手順 (`git worktree add` の送り方、`.worktreeinclude` によるローカル設定の持ち込み、branch description の書式・確認方法、対話セレクタを使わないこと) は `worktree` skill に従う。
 - branch description は worktree の不変条件として常に設定しておく。書式・確認方法は skill に従う。
   - worktree を新規に用意したときは、着手前に設定する。既存ブランチに description が既にあればそれを使い、無ければその場で設定してから着手する。

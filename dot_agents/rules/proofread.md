@@ -9,7 +9,7 @@
 - このルールによる推敲は yomiyasu を名指しした依頼として扱う。理由: yomiyasu は名前を出して頼まれたときだけ動く。
 - ユーザが一方の skill だけを名指しした場合は、その skill だけを実行する。
 - 対象は変更したファイルを列挙して渡し、ディレクトリ走査はしない。
-- yomiyasu の検査には原文と最終稿を標準入力で渡す (`yomiyasu_check.py run --stdin`。照合は `verify --final -`)。理由: yomiyasu は名前が点で始まるフォルダの中のファイルを読まない。隔離 worktree は `.worktrees/` の下にあるので、パスでは渡せない。
+- yomiyasu の検査には原文と最終稿を標準入力で渡す (`yomiyasu_check.py run --stdin`。照合は `verify --final -`)。理由: yomiyasu は名前が点で始まるフォルダの中のファイルを読まない。隔離 worktree もこの制約を受ける。
   - 検査を終えた最終稿はメインループが対象ファイルへ書き戻す。理由: 続く ja-tech-proofread は同じパスを読む。
   - 検査の記録は `--state-dir` で非汚染領域 (`mktemp -d` で作ったディレクトリ) に置く。理由: `--state-dir` を省くと cwd が属するリポジトリの最上位に `.yomiyasu/` が作られる。メインループの cwd はメイン checkout なので、そこへ書き込むことになる。
   - yomiyasu の最終稿の照合 (`verify`) は yomiyasu の手順の中で済ませ、ja-tech-proofread が本文を変えた後にやり直さない。理由: 照合が確かめるのは、検査した本文と yomiyasu が提出する本文が同じかどうかである。

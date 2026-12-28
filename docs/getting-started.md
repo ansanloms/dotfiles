@@ -93,7 +93,9 @@ just sync-skills
 
 行動原則・口調・開発手順・review-loop は `dot_agents/` で編集する。`chezmoi apply` で Claude Code と Codex (既定の `~/.codex/AGENTS.md`) に反映し、新しいセッションを開く。ほかのツールには起動時の指示で「`~/.agents/AGENTS.md` を読み、参照先のルールに従う」と指定する。ホームのファイルを読める環境が必要。
 
-Codex では `$review-loop` で手順を指定できる。レビューの level は確認項目の範囲を表す。独立した担当を使えない場合は自己レビューになる。既存の worktree は移動せず、新規分は `.worktrees/` に置く。
+Codex では `$review-loop` で手順を指定できる。レビューの level は確認項目の範囲を表す。独立した担当を使えない場合は自己レビューになる。
+
+新規の worktree は Codex では `.codex/worktrees/`、Claude Code では `.claude/worktrees/`、その他のツールでは `.worktrees/` に置く。既存の worktree は移動しない。
 
 Zellij の AI Agent ペインで Codex を使うには、セッションを作る前に `export ZELLIJ_AI_AGENT=codex` を設定する。
 
