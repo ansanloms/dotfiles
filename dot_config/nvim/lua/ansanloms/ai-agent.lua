@@ -7,7 +7,7 @@ local zellij = require("zellij")
 
 local M = {}
 
-local TITLES = { ["AI Agent"] = true, Codex = true }
+local TITLES = { Claude = true, Codex = true }
 
 -- 指定行範囲のテキストを取得する。
 local function lines_text(l1, l2)
@@ -15,7 +15,7 @@ local function lines_text(l1, l2)
   return table.concat(lines, "\n")
 end
 
--- text を AI Agent ペインへ送る。submit=true なら末尾で Enter (CR) を送って確定する。
+-- text を 展開中のエージェントのペインへ送る。submit=true なら末尾で Enter (CR) を送って確定する。
 function M.send(text, submit)
   if not zellij.in_session() then
     vim.notify("ai-agent: not in a zellij session", vim.log.levels.ERROR)
