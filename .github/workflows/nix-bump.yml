@@ -20,11 +20,14 @@ jobs:
 
       # upstream nix を使う (Determinate Nix から移行済み)。flakes / nix-command は
       # 既定で無効のため extra_nix_config で有効化する。
+      # llm-agents の codex はソースビルドせず cache.numtide.com から取得する。
       - name: Install Nix
         uses: cachix/install-nix-action@v32.1.1
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
+            extra-substituters = https://cache.numtide.com
+            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
 
       - name: Bump self-built packages
         # claude-statusline / md2html / sonarqube-cli の upgrade.sh が gh で最新タグや Release 資産を引くため GH_TOKEN が必要。
