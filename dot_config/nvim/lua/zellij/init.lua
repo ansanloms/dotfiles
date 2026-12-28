@@ -41,38 +41,62 @@ function M.action(args)
   return vim.system(cmd, { text = true }):wait()
 end
 
--- list-panes をパースして { id, kind, title } のリストを返す。
--- 出力形式: "PANE_ID  TYPE  TITLE" (1 行目はヘッダ)。
 function M.list_panes()
-  local res = M.action({ "list-panes" })
+  local res = M.action({ "list-panes", "--json", "--all" })
   if res.code ~= 0 then
     return nil, "list-panes failed: " .. (res.stderr or "")
   end
 
-  local panes = {}
-  for line in (res.stdout or ""):gmatch("[^\n]+") do
-    local id, kind, title = line:match("^(%S+)%s+(%S+)%s+(.+)$")
-    if id and id ~= "PANE_ID" then
-      table.insert(panes, { id = id, kind = kind, title = vim.trim(title) })
-    end
+  local ok, panes = pcall(vim.json.decode, res.stdout)
+  if not ok or not vim.islist(panes) then
+    return nil, "invalid list-panes response"
   end
   return panes
 end
 
--- TITLE が title に一致する端末ペインの ID を返す。見つからなければ nil, err。
-function M.find_pane(title)
+function M.find_pane(titles)
   local panes, err = M.list_panes()
   if not panes then
     return nil, err
   end
 
+  local own_id = tonumber(vim.env.ZELLIJ_PANE_ID)
+  local tab_id
   for _, pane in ipairs(panes) do
-    if pane.kind == "terminal" and pane.title == title then
-      return pane.id
+    if type(pane) ~= "table" or type(pane.id) ~= "number" or type(pane.tab_id) ~= "number" then
+      return nil, "invalid pane information"
+    end
+    if pane.is_plugin == false and pane.id == own_id then
+      tab_id = pane.tab_id
     end
   end
+  if not tab_id then
+    return nil, "cannot identify Neovim tab"
+  end
 
-  return nil, ("pane not found: %s"):format(title)
+  -- Zellij 0.46.1 では畳んだペインも展開中と同じ高さを持ち、is_suppressed で区別できる。
+  local target
+  for _, pane in ipairs(panes) do
+    if pane.tab_id == tab_id
+      and pane.id ~= own_id
+      and titles[pane.title]
+      and pane.is_plugin == false
+      and pane.is_floating == false
+      and pane.is_suppressed == false
+      and pane.is_collapsed == false
+      and pane.exited == false
+      and pane.is_held == false
+    then
+      if target then
+        return nil, "multiple visible agent panes"
+      end
+      target = pane
+    end
+  end
+  if not target then
+    return nil, "no visible agent pane"
+  end
+  return target
 end
 
 -- bracketed paste でテキストを投入する (改行を本文として扱う)。

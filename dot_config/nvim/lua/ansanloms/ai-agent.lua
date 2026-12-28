@@ -1,7 +1,4 @@
--- zellij 経由で隣の "AI Agent" ペイン (Claude Code 等) へテキストを送り込む API。
---
--- 横で動かす AI エージェントは固定ではない (layout の $ZELLIJ_AI_AGENT 次第) ため、
--- 特定ツール名ではなくペイン TITLE "AI Agent" を対象とする。
+-- zellij 経由で同じタブの展開中の AI エージェントへテキストを送る。
 -- フォーカスは動かさず --pane-id でペインを直接指定するため、nvim に居たまま送れる。
 -- zellij 低レベル操作は require("zellij") に委譲する。
 -- キーマップ等のバインドはこのモジュールでは行わない (mapping 側で定義する)。
@@ -10,8 +7,7 @@ local zellij = require("zellij")
 
 local M = {}
 
--- 送信先ペインの TITLE。layout の `name "AI Agent"` に対応。
-local TITLE = "AI Agent"
+local TITLES = { ["AI Agent"] = true, Codex = true }
 
 -- 指定行範囲のテキストを取得する。
 local function lines_text(l1, l2)
@@ -31,13 +27,14 @@ function M.send(text, submit)
     return
   end
 
-  local id, err = zellij.find_pane(TITLE)
-  if not id then
+  local pane, err = zellij.find_pane(TITLES)
+  if not pane then
     vim.notify("ai-agent: " .. err, vim.log.levels.ERROR)
     return
   end
 
   -- bracketed paste で一括投入する。途中の改行が誤って送信扱いされるのを防ぐ。
+  local id = "terminal_" .. pane.id
   local res = zellij.paste(id, text)
   if res.code ~= 0 then
     vim.notify("ai-agent: paste failed: " .. (res.stderr or ""), vim.log.levels.ERROR)
@@ -55,7 +52,7 @@ function M.send(text, submit)
 
   local lines = select(2, text:gsub("\n", "\n")) + 1
   vim.notify(
-    ("ai-agent: %s %d line(s) to %s"):format(submit and "sent" or "pasted", lines, TITLE),
+    ("ai-agent: %s %d line(s) to %s"):format(submit and "sent" or "pasted", lines, pane.title),
     vim.log.levels.INFO
   )
 end
