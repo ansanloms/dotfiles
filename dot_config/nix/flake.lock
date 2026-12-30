@@ -154,11 +154,11 @@
     "skills-ansanloms": {
       "flake": false,
       "locked": {
-        "lastModified": 1798378769,
-        "narHash": "sha256-n/gBSazpLRXVEapMU6CXe6IS9BE5FHVW/A2+Q5PCNa0=",
+        "lastModified": 1798605499,
+        "narHash": "sha256-i0ZY7htIRW8emRWXJXEPZToEdl2nbJ7i7HyQ7nL2Xt0=",
         "owner": "ansanloms",
         "repo": "skills",
-        "rev": "13555f097287e7f94a86c1429aa7784b270c258d",
+        "rev": "28e8554eb0079fc079fd4c3eb23680edc1c95d2f",
         "type": "github"
       },
       "original": {
