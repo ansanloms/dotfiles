@@ -20,9 +20,9 @@ buildNpmPackage {
 
   src = ./backlog-bee-cli;
 
-  # npmDepsHash を持たないので、lockfile だけが変わっても (dependabot 等) そのままビルドできる。
+  # npmDepsHash を持たないので、lockfile だけが変わってもそのままビルドできる。
   npmDeps = importNpmLock { npmRoot = ./backlog-bee-cli; };
-  npmConfigHook = importNpmLock.npmConfigHook;
+  inherit (importNpmLock) npmConfigHook;
 
   # 本体は unbuild でビルド済みの純 JS でビルドスクリプトを持たない。build phase を無効化する
   # (省略すると npmBuildHook が build script 不在でハードエラーになる)。
