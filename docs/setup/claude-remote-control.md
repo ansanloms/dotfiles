@@ -40,7 +40,7 @@ loginctl enable-linger "$USER"
 ## 有効化
 
 ```sh
-systemctl --user link ~/dev/github.com/ansanloms/dotfiles/dot_config/systemd/user/claude-rc@.service
+systemctl --user link ~/dev/github.com/ansanloms/dotfiles/config/systemd/user/claude-rc@.service
 systemctl --user enable --now "$(systemd-escape --template claude-rc@.service --path "$HOME/dev")"
 ```
 

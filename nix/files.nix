@@ -11,61 +11,55 @@ let
   linkToRepo = path: config.lib.file.mkOutOfStoreSymlink "${repo}/${path}";
 in
 {
-  home.file =
-    lib.genAttrs
-      [
-        ".bash_aliases"
-        ".bash_profile"
-        ".bashrc"
-        ".inputrc"
-        ".ripgreprc"
-        ".shenv"
-        ".zprofile"
-        ".zshenv"
-        ".zshrc"
+  home.file = {
+    ".bash_aliases".source = ../config/bash/bash_aliases;
+    ".bash_profile".source = ../config/bash/bash_profile;
+    ".bashrc".source = ../config/bash/bashrc;
+    ".inputrc".source = ../config/readline/inputrc;
+    ".ripgreprc".source = ../config/ripgrep/ripgreprc;
+    ".shenv".source = ../config/shell/shenv;
+    ".zprofile".source = ../config/zsh/zprofile;
+    ".zshenv".source = ../config/zsh/zshenv;
+    ".zshrc".source = ../config/zsh/zshrc;
+
+    ".agents/AGENTS.md".source = ../agents/AGENTS.md;
+    ".agents/persona.md".source = ../agents/persona.md;
+    ".agents/rules".source = ../agents/rules;
+
+    ".claude/CLAUDE.md".source = ../agents/AGENTS.md;
+    ".claude/rules".source = ../agents/rules;
+    ".claude/agents".source = ../claude/agents;
+    ".claude/output-styles/persona.md".text = ''
+      ---
+      description: 昭和の職人の常体で、結論から短く答える
+      keep-coding-instructions: true
+      ---
+
+    ''
+    + builtins.readFile ../agents/persona.md;
+    ".claude/settings.json".source = linkToRepo "claude/settings.json";
+
+    ".codex/AGENTS.md".text = lib.concatStringsSep "\n" (
+      map builtins.readFile [
+        ../agents/AGENTS.md
+        ../agents/persona.md
+        ../agents/rules/dev-workflow.md
+        ../agents/rules/git.md
+        ../agents/rules/terminology.md
+        ../agents/rules/tips.md
       ]
-      (name: {
-        source = ../. + "/dot_${lib.removePrefix "." name}";
-      })
-    // {
-      ".agents/AGENTS.md".source = ../dot_agents/AGENTS.md;
-      ".agents/persona.md".source = ../dot_agents/persona.md;
-      ".agents/rules".source = ../dot_agents/rules;
-
-      ".claude/CLAUDE.md".source = ../dot_agents/AGENTS.md;
-      ".claude/rules".source = ../dot_agents/rules;
-      ".claude/agents".source = ../dot_claude/agents;
-      ".claude/output-styles/persona.md".text = ''
-        ---
-        description: 昭和の職人の常体で、結論から短く答える
-        keep-coding-instructions: true
-        ---
-
-      ''
-      + builtins.readFile ../dot_agents/persona.md;
-      ".claude/settings.json".source = linkToRepo "dot_claude/settings.json";
-
-      ".codex/AGENTS.md".text = lib.concatStringsSep "\n" (
-        map builtins.readFile [
-          ../dot_agents/AGENTS.md
-          ../dot_agents/persona.md
-          ../dot_agents/rules/dev-workflow.md
-          ../dot_agents/rules/git.md
-          ../dot_agents/rules/terminology.md
-          ../dot_agents/rules/tips.md
-        ]
-      );
-    };
+    );
+  };
 
   xdg.configFile = {
-    "git/config".source = ../dot_config/git/config;
-    "git/ignore".source = ../dot_config/git/ignore;
-    "just".source = ../dot_config/just;
-    "nix/nix.conf".source = ../dot_config/nix/nix.conf;
-    "nvim".source = linkToRepo "dot_config/nvim";
-    "sheldon".source = ../dot_config/sheldon;
-    "starship.toml".source = ../dot_config/starship.toml;
-    "zellij".source = ../dot_config/zellij;
-    "zsh".source = ../dot_config/zsh;
+    "git/config".source = ../config/git/config;
+    "git/ignore".source = ../config/git/ignore;
+    "just".source = ../config/just;
+    "nix/nix.conf".source = ../config/nix/nix.conf;
+    "nvim".source = linkToRepo "config/nvim";
+    "sheldon".source = ../config/sheldon;
+    "starship.toml".source = ../config/starship.toml;
+    "zellij".source = ../config/zellij;
+    "zsh/prompt.zsh".source = ../config/zsh/prompt.zsh;
   };
 }

@@ -58,12 +58,12 @@ nix run nixpkgs#git -- clone https://github.com/ansanloms/dotfiles.git ~/dev/git
 設定ファイルも home-manager が配る。初回は `~/.config/nix/nix.conf` がまだ無いので、`extra-substituters` が効くようリポジトリの `nix.conf` を直接読ませる。
 
 ```sh
-NIX_USER_CONF_FILES=~/dev/github.com/ansanloms/dotfiles/dot_config/nix/nix.conf nix run home-manager/master -- switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure
+NIX_USER_CONF_FILES=~/dev/github.com/ansanloms/dotfiles/config/nix/nix.conf nix run home-manager/master -- switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure
 ```
 
 chezmoi で設定を配った環境は、展開先に実ファイルが残っているため、次の順で移行する。
 
-1. `~/.config/nvim/lazy-lock.json` をリポジトリの `dot_config/nvim/` へ移す。`~/.config/nvim/lua/` の `work.lua`・`temp.lua` があれば同じく移す。
+1. `~/.config/nvim/lazy-lock.json` をリポジトリの `config/nvim/` へ移す。`~/.config/nvim/lua/` の `work.lua`・`temp.lua` があれば同じく移す。
 2. 次を消す。skill は `.nix-managed` の無い既存ディレクトリがあると同期されず、unit は古いファイルが検索順で優先される。
 
    ```sh
@@ -103,7 +103,7 @@ skill は `~/.claude/skills/<name>` と `~/.agents/skills/<name>` へコピー�
 
 ### コーディングエージェントの共通設定
 
-行動原則・口調・開発手順・review-loop は `dot_agents/` で編集する。`just upgrade` で Claude Code と Codex (既定の `~/.codex/AGENTS.md`) に反映し、新しいセッションを開く。ほかのツールには起動時の指示で「`~/.agents/AGENTS.md` を読み、参照先のルールに従う」と指定する。ホームのファイルを読める環境が必要。
+行動原則・口調・開発手順・review-loop は `agents/` で編集する。`just upgrade` で Claude Code と Codex (既定の `~/.codex/AGENTS.md`) に反映し、新しいセッションを開く。ほかのツールには起動時の指示で「`~/.agents/AGENTS.md` を読み、参照先のルールに従う」と指定する。ホームのファイルを読める環境が必要。
 
 Codex では `$review-loop` で手順を指定できる。
 

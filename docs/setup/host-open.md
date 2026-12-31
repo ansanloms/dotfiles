@@ -18,7 +18,7 @@ dotfiles は適用済みとする。コンテナ側にも nix profile を入れ�
 ## 有効化
 
 ```sh
-systemctl --user enable --now ~/dev/github.com/ansanloms/dotfiles/dot_config/systemd/user/host-open.service
+systemctl --user enable --now ~/dev/github.com/ansanloms/dotfiles/config/systemd/user/host-open.service
 ```
 
 ## devcontainer 側の mount
