@@ -1,0 +1,243 @@
+# 昇格していないシェルから実行する。昇格したシェルから実行すると securityContext の無い
+# resource もすべて昇格したプロセスで適用される。
+$schema: https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+
+metadata:
+  winget:
+    processor:
+      identifier: dscv3
+
+resources:
+- type: Microsoft.WinGet/Package
+  name: Microsoft.WSL
+  properties:
+    id: Microsoft.WSL
+    source: winget
+  metadata:
+    winget:
+      securityContext: elevated
+- type: Microsoft.WinGet/Package
+  name: 7zip.7zip
+  properties:
+    id: 7zip.7zip
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: AmanThanvi.noctty
+  properties:
+    id: AmanThanvi.noctty
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: Git.Git
+  properties:
+    id: Git.Git
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: Google.Chrome
+  properties:
+    id: Google.Chrome
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: Google.GoogleDrive
+  properties:
+    id: Google.GoogleDrive
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: Microsoft.PowerShell
+  properties:
+    id: Microsoft.PowerShell
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: Microsoft.PowerToys
+  properties:
+    id: Microsoft.PowerToys
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: Microsoft.VisualStudioCode
+  properties:
+    id: Microsoft.VisualStudioCode
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: Microsoft.WindowsTerminal
+  properties:
+    id: Microsoft.WindowsTerminal
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: Mozilla.Firefox.DeveloperEdition
+  properties:
+    id: Mozilla.Firefox.DeveloperEdition
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: Neovim.Neovim
+  properties:
+    id: Neovim.Neovim
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: WinDirStat.WinDirStat
+  properties:
+    id: WinDirStat.WinDirStat
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: dorssel.usbipd-win
+  properties:
+    id: dorssel.usbipd-win
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: nathancorvussolis.corvusskk
+  properties:
+    id: nathancorvussolis.corvusskk
+    source: winget
+- type: Microsoft.WinGet/Package
+  name: sharkdp.bat
+  properties:
+    id: sharkdp.bat
+    source: winget
+
+# Microsoft.Windows/OptionalFeatureList は Microsoft Store 版の DSC では動かないのでスクリプトで書く。
+# 適用後に再起動が要る。
+# スクリプトは ASCII だけで書く。昇格した resource のスクリプトに日本語があると、
+# testScript が偽を返しても winget configure test が一致と判定した (winget 1.30.320、DSC 3.2.3)。
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: VirtualMachinePlatform
+  dependsOn:
+  - Microsoft.WSL
+  properties:
+    testScript: |-
+      (Get-CimInstance Win32_OptionalFeature -Filter "Name='VirtualMachinePlatform'").InstallState -eq 1
+    setScript: |-
+      wsl.exe --install --no-distribution | Out-Null
+      if ($LASTEXITCODE -ne 0) { throw "wsl --install --no-distribution failed with exit code $LASTEXITCODE" }
+  metadata:
+    winget:
+      securityContext: elevated
+
+# Microsoft.Windows/Registry と Microsoft.Windows/Service は DSC 3.3.0 以降 winget が見つけられないので
+# スクリプトで書く (microsoft/winget-cli#6770)。
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: DeveloperMode
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock', 'AllowDevelopmentWithoutDevLicense', $null) -eq 1
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock', 'AllowDevelopmentWithoutDevLicense', 1, [Microsoft.Win32.RegistryValueKind]::DWord)
+  metadata:
+    winget:
+      securityContext: elevated
+
+# Sudo の設定。
+# 3 はインラインモード (sudo config --enable normal)。
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: SudoInline
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Sudo', 'Enabled', $null) -eq 3
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Sudo', 'Enabled', 3, [Microsoft.Win32.RegistryValueKind]::DWord)
+  metadata:
+    winget:
+      securityContext: elevated
+
+# UAC の設定。
+# 0 は管理者の昇格を確認なしで通す。
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: UacAdminConsentPrompt
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', 'ConsentPromptBehaviorAdmin', $null) -eq 0
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', 'ConsentPromptBehaviorAdmin', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+  metadata:
+    winget:
+      securityContext: elevated
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: ExplorerShowHiddenFiles
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'Hidden', $null) -eq 1
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'Hidden', 1, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: ExplorerShowFileExtensions
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'HideFileExt', $null) -eq 0
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'HideFileExt', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: ExplorerItemCheckBoxes
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'AutoCheckSelect', $null) -eq 1
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'AutoCheckSelect', 1, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: TaskbarAlignLeft
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'TaskbarAl', $null) -eq 0
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'TaskbarAl', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: TaskbarHideWidgets
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'TaskbarDa', $null) -eq 0
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'TaskbarDa', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: TaskbarHideSearchBox
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search', 'SearchboxTaskbarMode', $null) -eq 0
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search', 'SearchboxTaskbarMode', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: ClockShowSeconds
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'ShowSecondsInSystemClock', $null) -eq 1
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'ShowSecondsInSystemClock', 1, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: StartDisableRecentApps
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'Start_TrackProgs', $null) -eq 0
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'Start_TrackProgs', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: AppsDarkMode
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', 'AppsUseLightTheme', $null) -eq 0
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', 'AppsUseLightTheme', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: SystemDarkMode
+  properties:
+    testScript: |-
+      [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', 'SystemUsesLightTheme', $null) -eq 0
+    setScript: |-
+      [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', 'SystemUsesLightTheme', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
+- type: Microsoft.DSC.Transitional/WindowsPowerShellScript
+  name: SshAgent
+  properties:
+    testScript: |-
+      $s = Get-CimInstance Win32_Service -Filter "Name='ssh-agent'"
+      $s.StartMode -eq 'Auto' -and $s.State -eq 'Running'
+    setScript: |-
+      Set-Service -Name ssh-agent -StartupType Automatic
+      Start-Service -Name ssh-agent
+  metadata:
+    winget:
+      securityContext: elevated
