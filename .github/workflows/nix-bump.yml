@@ -49,6 +49,14 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # PR を通らずに main へ push するので、nix-lint.yml と同じ検査をここでも行う。
+      # nix-lint.yml の同名の step と同じ内容にしておく。
+      - name: Check format and lint
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git ls-files -z '*.nix' | xargs -0 nix shell --inputs-from . nixpkgs#nixfmt -c nixfmt --check
+          nix shell --inputs-from . nixpkgs#statix -c statix check .
+
       # 壊れた変更を main に流さないため build を gate にする。
       - name: Verify build
         if: steps.diff.outputs.changed == 'true'

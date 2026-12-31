@@ -1,0 +1,37 @@
+name: nix lint
+
+on:
+  pull_request:
+    paths:
+      - nix/**
+      - flake.nix
+      - flake.lock
+      - .github/workflows/nix-lint.yml
+
+permissions: {}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # push しないので資格情報を残さない。
+          persist-credentials: false
+
+      # flakes / nix-command は upstream nix の既定で無効のため有効化する。
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32.1.1
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      # nixfmt と statix は flake.lock が固定する nixpkgs から取る。手元 (home-manager) と版を揃えるため。
+      # nix-bump.yml の同名の step と同じ内容にしておく。
+      - name: Check format and lint
+        run: |
+          git ls-files -z '*.nix' | xargs -0 nix shell --inputs-from . nixpkgs#nixfmt -c nixfmt --check
+          nix shell --inputs-from . nixpkgs#statix -c statix check .
