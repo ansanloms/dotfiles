@@ -156,7 +156,7 @@ nix flake update --flake path:dot_config/nix
 chezmoi apply
 ```
 
-skill は `home-manager switch` で `~/.nix-profile/share/agent-skills` に入り、`just sync-skills` を実行すると `~/.claude/skills` と `~/.agents/skills` へ配置される。flake input (skill の取得元を含む) は Dependabot が週次で PR を出して `flake.lock` を上げる。自分のリポジトリ以外の input には 7 日の cooldown が掛かる。PR をマージして pull したあとは `just upgrade` で足りる。待たずに上げたい input があるときは、`nix flake update <input 名> --flake path:dot_config/nix` でその input だけを手元で上げる。input 名を省くと全 input が上がり、cooldown で待たせている input も取り込まれる。`dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
+skill は `home-manager switch` で `~/.nix-profile/share/agent-skills` に入り、`just sync-skills` を実行すると `~/.claude/skills` と `~/.agents/skills` へ配置される。flake input (skill の取得元を含む) は Dependabot が日次で PR を出して `flake.lock` を上げる。PR をマージして pull したあとは `just upgrade` で足りる。待たずに上げたい input があるときは、`nix flake update <input 名> --flake path:dot_config/nix` でその input だけを手元で上げる。input 名を省くと全 input が上がる。`dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
 
 先に `home-manager switch` すると nix が `~/.config/nix` 側に lock を書き、source と食い違う。
 
