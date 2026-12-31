@@ -5,15 +5,11 @@
 	useConfigOnly = true
 [core]
 	autoCRLF = false
-	preloadindex = true
 	editor = nvim
-	fscache = false
 	quotepath = false
 	excludesfile = ~/.config/git/ignore
 [diff]
 	algorithm = histogram
-[color]
-	ui = true
 [merge]
 	ff = false
 [gui]
@@ -23,11 +19,6 @@
 [credential]
 	helper = store --file ~/.config/git/credentials
 	helper = cache --timeout 30000
-[filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
 [push]
 	autoSetupRemote = true
 [init]
