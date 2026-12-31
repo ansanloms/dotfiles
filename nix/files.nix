@@ -29,14 +29,7 @@ in
     ".claude/CLAUDE.md".source = ../agents/AGENTS.md;
     ".claude/rules".source = ../agents/rules;
     ".claude/agents".source = ../claude/agents;
-    ".claude/output-styles/persona.md".text = ''
-      ---
-      description: 昭和の職人の常体で、結論から短く答える
-      keep-coding-instructions: true
-      ---
-
-    ''
-    + builtins.readFile ../agents/persona.md;
+    ".claude/output-styles/persona.md".source = ../agents/persona.md;
     ".claude/settings.json".source = linkToRepo "claude/settings.json";
 
     ".codex/AGENTS.md".text = lib.concatStringsSep "\n" (
