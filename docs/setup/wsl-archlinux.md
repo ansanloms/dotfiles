@@ -52,7 +52,7 @@ sudo -k && sudo true
 
 SSH の秘密鍵は Windows 側の OpenSSH Authentication Agent に持たせる ([windows.md](windows.md))。WSL からは wsl2-ssh-agent で橋渡しする。wsl2-ssh-agent は初回に daemon を起動し、以降のシェルは起動済みの daemon を再利用する。daemon は PowerShell.exe を子プロセスとして起こし、Windows 側の名前付きパイプ `openssh-ssh-agent` へ中継する。
 
-[../getting-started.md](../getting-started.md) の手順 4 (パッケージの導入) まで済ませ、Windows 側で鍵をサービスに登録した後、シェルを開き直して Windows 側の鍵が見えることを確認する。
+[../getting-started.md](../getting-started.md) の手順 3 (設定とパッケージの導入) まで済ませ、Windows 側で鍵をサービスに登録した後、シェルを開き直して Windows 側の鍵が見えることを確認する。
 
 ```bash
 echo "$SSH_AUTH_SOCK"

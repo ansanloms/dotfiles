@@ -127,6 +127,7 @@ with pkgs;
   (agent-skill "skills-ansanloms" "nvim-remote")
   (agent-skill "skills-ansanloms" "worktree")
   (agent-skill "skills-ansanloms" "zellij-pane")
+  (agent-skill "skills-local" "skills/review-loop")
   (agent-skill "skills-mizchi" "empirical-prompt-tuning")
   (agent-skill "skills-yomiyasu" "skills/yomiyasu")
 

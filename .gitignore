@@ -5,13 +5,10 @@ dot_config/git/*credentials*
 dot_config/git/*config.personal*
 dot_config/git/*config.work*
 
-# nvim が target 側に書く・ローカル専用のファイルを追跡しないための安全網。
+# ~/.config/nvim は作業ツリーへの symlink なので、nvim が書くファイル・ローカル専用のファイルを追跡から外す。
 dot_config/nvim/lua/temp.lua
+dot_config/nvim/lua/work.lua
 dot_config/nvim/lazy-lock.json
-
-# os.toml は empty_os.toml.tmpl から生成する。re-add で混入した生成物を追跡しないための安全網。
-dot_config/alacritty/os.toml
-dot_config/alacritty/empty_os.toml
 
 # このリポジトリの project 設定はローカル専用。グローバル設定は dot_claude/。
 /.claude/
