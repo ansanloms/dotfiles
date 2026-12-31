@@ -4,14 +4,14 @@ on:
   pull_request:
     paths:
       - justfile
-      - dot_config/just/**
+      - config/just/**
       - .github/workflows/just-fmt.yml
   push:
     branches:
       - main
     paths:
       - justfile
-      - dot_config/just/**
+      - config/just/**
       - .github/workflows/just-fmt.yml
 
 permissions:
@@ -35,4 +35,4 @@ jobs:
       - name: Check justfile format
         run: |
           just --fmt --check --justfile justfile
-          just --fmt --check --justfile dot_config/just/justfile
+          just --fmt --check --justfile config/just/justfile

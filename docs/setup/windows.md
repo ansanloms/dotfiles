@@ -109,19 +109,19 @@ git clone https://github.com/ansanloms/dotfiles.git "$env:USERPROFILE\dev\github
 
 下の表のとおりコピーする。
 
-| コピー元                                                                                  | コピー先                                                                                   |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json` |
-| `AppData/Roaming/CorvusSKK/config.xml`                                                    | `%APPDATA%\CorvusSKK\config.xml`                                                           |
-| `dot_config/alacritty/alacritty.toml`                                                     | `%APPDATA%\alacritty\alacritty.toml`                                                       |
-| `dot_config/alacritty/windows.toml`                                                       | `%APPDATA%\alacritty\os.toml`                                                              |
-| `dot_config/alacritty/themes/`                                                            | `%APPDATA%\alacritty\themes\`                                                              |
-| `dot_config/ghostty/config.ghostty`                                                       | `%LOCALAPPDATA%\noctty\config.ghostty`                                                     |
-| `dot_config/ghostty/windows.ghostty`                                                      | `%LOCALAPPDATA%\noctty\os.ghostty`                                                         |
-| `Documents/PowerShell/profile.ps1`                                                        | `%USERPROFILE%\Documents\PowerShell\profile.ps1`                                           |
-| `dot_wslconfig`                                                                           | `%USERPROFILE%\.wslconfig`                                                                 |
+| コピー元                                                                                          | コピー先                                                                                   |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `windows/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json` |
+| `windows/AppData/Roaming/CorvusSKK/config.xml`                                                    | `%APPDATA%\CorvusSKK\config.xml`                                                           |
+| `config/alacritty/alacritty.toml`                                                                 | `%APPDATA%\alacritty\alacritty.toml`                                                       |
+| `config/alacritty/windows.toml`                                                                   | `%APPDATA%\alacritty\os.toml`                                                              |
+| `config/alacritty/themes/`                                                                        | `%APPDATA%\alacritty\themes\`                                                              |
+| `config/ghostty/config.ghostty`                                                                   | `%LOCALAPPDATA%\noctty\config.ghostty`                                                     |
+| `config/ghostty/windows.ghostty`                                                                  | `%LOCALAPPDATA%\noctty\os.ghostty`                                                         |
+| `windows/Documents/PowerShell/profile.ps1`                                                        | `%USERPROFILE%\Documents\PowerShell\profile.ps1`                                           |
+| `windows/wslconfig`                                                                               | `%USERPROFILE%\.wslconfig`                                                                 |
 
-フォントは [Moralerspace](https://github.com/yuru7/moralerspace/releases) の HWJPDOC と [Source Han Sans](https://github.com/adobe-fonts/source-han-sans/releases) の JP を取得し、zip 内の `.ttf` / `.otf` ファイルを `%LOCALAPPDATA%\Microsoft\Windows\Fonts` の直下に置いて、リポジトリ直下で `register-fonts.ps1` を実行する。
+フォントは [Moralerspace](https://github.com/yuru7/moralerspace/releases) の HWJPDOC と [Source Han Sans](https://github.com/adobe-fonts/source-han-sans/releases) の JP を取得し、zip 内の `.ttf` / `.otf` ファイルを `%LOCALAPPDATA%\Microsoft\Windows\Fonts` の直下に置いて、リポジトリの `windows/` で `register-fonts.ps1` を実行する。
 
 ```powershell
 .\register-fonts.ps1

@@ -6,8 +6,9 @@ on:
       - nix/**
       - flake.nix
       - flake.lock
-      - dot_*
-      - dot_*/**
+      - config/**
+      - agents/**
+      - claude/**
       - .github/workflows/nix-build.yml
 
 permissions: {}
