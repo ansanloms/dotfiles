@@ -10,13 +10,11 @@ if (-not (Test-Path $regKey)) {
     New-Item -Path $regKey -Force | Out-Null
 }
 
-$fonts = @(Get-ChildItem -Path $fontDir -File | Where-Object { $_.Name -like 'Moralerspace*.ttf' -or $_.Name -like 'SourceHanSansJP*.otf' })
+$fonts = @(Get-ChildItem -Path $fontDir -File | Where-Object { $_.Name -like 'Moralerspace*.ttf' -or $_.Name -like 'SourceHanSans*.ttc' })
 if ($fonts.Count -eq 0) {
-    throw "No Moralerspace*.ttf / SourceHanSansJP*.otf found in $fontDir"
+    throw "No Moralerspace*.ttf / SourceHanSans*.ttc found in $fontDir"
 }
 
-# Registry value name suffix: TrueType for .ttf, OpenType for .otf.
 $fonts | ForEach-Object {
-    $suffix = if ($_.Extension -ieq '.otf') { 'OpenType' } else { 'TrueType' }
-    New-ItemProperty -Path $regKey -Name "$($_.BaseName) ($suffix)" -Value $_.FullName -PropertyType String -Force | Out-Null
+    New-ItemProperty -Path $regKey -Name "$($_.BaseName) (TrueType)" -Value $_.FullName -PropertyType String -Force | Out-Null
 }

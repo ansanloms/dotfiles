@@ -27,14 +27,25 @@ copy config/ghostty/windows.ghostty "$localappdata/noctty/os.ghostty"
 copy windows/Documents/PowerShell/profile.ps1 "$documents/PowerShell/profile.ps1"
 copy windows/wslconfig "$userprofile/.wslconfig"
 
-fonts="$HOME/.local/share/dotfiles/windows-fonts"
+fonts="$HOME/.nix-profile/share/fonts"
 fontdir="$localappdata/Microsoft/Windows/Fonts"
 failed=0
-if [ -d "$fonts" ]; then
+missing=0
+sources=()
+for font in "$fonts"/moralerspace-hwjpdoc/*.ttf "$fonts"/truetype/SourceHanSans.ttc; do
+  # 一致するファイルが無い glob はパターンの文字列のまま残る。
+  if [ -f "$font" ]; then
+    sources+=("$font")
+  else
+    echo "fonts: not found: $font" >&2
+    missing=$((missing + 1))
+  fi
+done
+if [ "${#sources[@]}" -gt 0 ]; then
   mkdir -p "$fontdir"
   copied=0
   skipped=0
-  for font in "$fonts"/*; do
+  for font in "${sources[@]}"; do
     dest="$fontdir/${font##*/}"
     # 使用中のフォントは上書きできないことがあるので、同じサイズなら飛ばす。
     if [ -f "$dest" ] && [ "$(stat -Lc %s "$font")" = "$(stat -c %s "$dest")" ]; then
@@ -53,7 +64,7 @@ if [ -d "$fonts" ]; then
 fi
 
 # register-fonts.ps1 は対象のフォントが無いと失敗する。
-if compgen -G "$fontdir/Moralerspace*.ttf" >/dev/null || compgen -G "$fontdir/SourceHanSansJP*.otf" >/dev/null; then
+if compgen -G "$fontdir/Moralerspace*.ttf" >/dev/null || compgen -G "$fontdir/SourceHanSans*.ttc" >/dev/null; then
   # 実行ポリシーが RemoteSigned だと、UNC パスの未署名スクリプトは拒否される。
   pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "$(wslpath -w "$repo/windows/register-fonts.ps1")"
 else
@@ -62,5 +73,7 @@ fi
 
 if [ "$failed" -gt 0 ]; then
   echo "fonts: close the applications using the failed fonts and run again" >&2
+fi
+if [ "$failed" -gt 0 ] || [ "$missing" -gt 0 ]; then
   exit 1
 fi
