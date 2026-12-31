@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# claude-statusline を指定バージョン（省略時は GitHub の最新リリース）へ更新する。
+# agent-statusline を指定バージョン（省略時は GitHub の最新リリース）へ更新する。
 #
 # 使い方:
-#   nix/claude-statusline/upgrade.sh          # 最新へ
-#   nix/claude-statusline/upgrade.sh 0.1.0    # 指定バージョンへ
+#   nix/agent-statusline/upgrade.sh          # 最新へ
+#   nix/agent-statusline/upgrade.sh 0.2.0    # 指定バージョンへ
 set -euo pipefail
 
-REPO="ansanloms/claude-statusline"
+REPO="ansanloms/agent-statusline"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-nix_path="$script_dir/../claude-statusline.nix"
+nix_path="$script_dir/../agent-statusline.nix"
 
-# nix の system -> Release 資産の target（claude-statusline.nix の targets と同じ）。
+# nix の system -> Release 資産の target（agent-statusline.nix の targets と同じ）。
 declare -A TARGETS=(
   ["x86_64-linux"]="linux-x64"
   ["aarch64-linux"]="linux-arm64"
@@ -57,7 +57,7 @@ for system in "${!TARGETS[@]}"; do
   target="${TARGETS[$system]}"
   echo "${system}: hash を取得中..."
   hashes[$system]="$(nix store prefetch-file --json \
-    "https://github.com/${REPO}/releases/download/${version}/claude-statusline-${target}" | jq -r .hash)"
+    "https://github.com/${REPO}/releases/download/${version}/agent-statusline-${target}" | jq -r .hash)"
   echo "${system}: ${hashes[$system]}"
 done
 

@@ -59,7 +59,7 @@
 
           (final: prev: { discord-cli = discord-cli.packages.${system}.default; })
 
-          (final: prev: { claude-statusline = final.callPackage ./nix/claude-statusline.nix { }; })
+          (final: prev: { agent-statusline = final.callPackage ./nix/agent-statusline.nix { }; })
 
           (final: prev: { md2html = final.callPackage ./nix/md2html.nix { }; })
 

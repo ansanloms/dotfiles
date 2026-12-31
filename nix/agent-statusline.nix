@@ -1,4 +1,4 @@
-# claude-statusline (Claude Code の statusLine レンダラ)。
+# agent-statusline (Claude Code の statusLine レンダラ)。
 #
 # Bun は起動時に /proc/self/exe で自分自身を読み、ファイル末尾の trailer から
 # 埋め込みペイロードの位置を得る。patchelf や strip で書き換えると trailer の
@@ -15,7 +15,7 @@
 }:
 
 let
-  version = "0.1.1";
+  version = "0.2.0";
 
   targets = {
     "x86_64-linux" = "linux-x64";
@@ -23,19 +23,19 @@ let
   };
 
   hashes = {
-    "x86_64-linux" = "sha256-29TWpBJ76Si8j2krR84f3jlch53GW1sjk4QmPKkVDpo=";
-    "aarch64-linux" = "sha256-CJvmO0v2X+8eVI+L+E5hJlw71g8jI0QJIserlU9//sw=";
+    "x86_64-linux" = "sha256-gSgncJ4zR7SnPKxJlDXeuHKU1zLwzWC/bmk09ckbvrU=";
+    "aarch64-linux" = "sha256-awYO/R9HCNhg5R5MFvvMFvx+3UKxYCOcEB+H5YCbuqM=";
   };
 
   system = stdenv.hostPlatform.system;
-  target = targets.${system} or (throw "claude-statusline: unsupported system ${system}");
+  target = targets.${system} or (throw "agent-statusline: unsupported system ${system}");
 in
 stdenv.mkDerivation {
-  pname = "claude-statusline";
+  pname = "agent-statusline";
   inherit version;
 
   src = fetchurl {
-    url = "https://github.com/ansanloms/claude-statusline/releases/download/${version}/claude-statusline-${target}";
+    url = "https://github.com/ansanloms/agent-statusline/releases/download/${version}/agent-statusline-${target}";
     hash = hashes.${system};
   };
 
@@ -45,16 +45,16 @@ stdenv.mkDerivation {
 
   installPhase = ''
     runHook preInstall
-    install -Dm755 $src $out/bin/claude-statusline
+    install -Dm755 $src $out/bin/agent-statusline
     runHook postInstall
   '';
 
   meta = {
     description = "Claude Code statusline renderer";
-    homepage = "https://github.com/ansanloms/claude-statusline";
+    homepage = "https://github.com/ansanloms/agent-statusline";
     license = lib.licenses.mit;
     platforms = lib.attrNames targets;
-    mainProgram = "claude-statusline";
+    mainProgram = "agent-statusline";
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 }
