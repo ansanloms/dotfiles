@@ -9,7 +9,7 @@ cursor-text = #e6eaea
 font-family = Moralerspace Krypton HWJPDOC
 font-size = 9.5
 
-background-opacity = 0.9
+background-opacity = 0.85
 maximize = true
 
 clipboard-read = allow
