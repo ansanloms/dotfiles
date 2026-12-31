@@ -1,4 +1,3 @@
--- SQLの設定
 local augroup_sql = vim.api.nvim_create_augroup("sql-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -10,19 +9,16 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 2
     vim.opt_local.expandtab = true
 
-    -- 折り返さない
     vim.opt_local.wrap = false
   end,
 })
 
--- quickrun - mysql
 if vim.fn.executable("mysql") == 1 then
   local quickrun_config = vim.g.quickrun_config or {}
   quickrun_config["sql"] = {
     type = "sql/mysql",
   }
 
-  -- mysql
   quickrun_config["sql/mysql"] = {
     command = "mysql",
     cmdopt = "--defaults-extra-file=" .. vim.fn.expand("~/.mysql/local.conf"),

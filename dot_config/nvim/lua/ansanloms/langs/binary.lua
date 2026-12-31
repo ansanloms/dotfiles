@@ -1,4 +1,3 @@
--- バイナリファイルの設定
 local augroup_binary = vim.api.nvim_create_augroup("binary-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("BufReadPre", {

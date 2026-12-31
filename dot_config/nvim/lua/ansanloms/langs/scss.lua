@@ -1,4 +1,3 @@
--- SCSSの設定
 local augroup_scss = vim.api.nvim_create_augroup("scss-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

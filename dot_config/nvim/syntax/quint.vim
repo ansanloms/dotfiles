@@ -1,6 +1,4 @@
-" Quint の syntax は上流リポジトリ quint-co/quint のものを使う。
-" lazy.nvim が clone した editor-plugins/vim/quint.vim を source する
-" (plugin spec は lua/ansanloms/plugins/specs/quint.lua)。
+" 上流 quint-co/quint の syntax を使う (plugin spec は lua/ansanloms/plugins/specs/quint.lua)。
 let s:syntax_file = stdpath('data') .. '/lazy/quint/editor-plugins/vim/quint.vim'
 
 if filereadable(s:syntax_file)

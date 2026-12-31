@@ -1,6 +1,3 @@
--- 設定のホットリロード。
--- ansanloms 名前空間のモジュールキャッシュを破棄してから init.lua を再評価し、
--- nvim を再起動せずに設定変更を反映する。
 local function reload()
   for name, _ in pairs(package.loaded) do
     if name:match("^ansanloms") then

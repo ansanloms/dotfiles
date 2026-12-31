@@ -1,10 +1,8 @@
 local utils = require("heirline.utils")
 local conditions = require("heirline.conditions")
 
--- Terafox パレットを取得。
 local palette = require("nightfox.palette").load("terafox")
 
--- 色設定。
 local colors = {
   diag_warn = utils.get_highlight("DiagnosticWarn").fg,
   diag_error = utils.get_highlight("DiagnosticError").fg,
@@ -27,18 +25,12 @@ for color_name, color in pairs(palette) do
 end
 
 local ViMode = {
-  -- get vim current mode, this information will be required by the provider
-  -- and the highlight functions, so we compute it only once per component
-  -- evaluation and store it as a component attribute
   init = function(self)
-    self.mode = vim.fn.mode(1) -- :h mode()
+    self.mode = vim.fn.mode(1)
   end,
 
-  -- Now we define some dictionaries to map the output of mode() to the
-  -- corresponding string and color. We can put these into `static` to compute
-  -- them at initialisation time.
   static = {
-    names = { -- change the strings if you like it vvvvverbose!
+    names = {
       n = "N",
       no = "N?",
       nov = "N?",
@@ -91,25 +83,16 @@ local ViMode = {
     },
   },
 
-  -- We can now access the value of mode() that, by now, would have been
-  -- computed by `init()` and use it to index our strings dictionary.
-  -- note how `static` fields become just regular attributes once the
-  -- component is instantiated.
-  -- To be extra meticulous, we can also add some vim statusline syntax to
-  -- control the padding and make sure our string is always at least 2
-  -- characters long. Plus a nice Icon.
   provider = function(self)
     return " %2(" .. self.names[self.mode] .. "%) "
   end,
 
-  -- Same goes for the highlight. Now the foreground will change according to the current mode.
   hl = function(self)
-    local mode = self.mode:sub(1, 1) -- get only the first mode character
+    local mode = self.mode:sub(1, 1)
     return { fg = self.colors[mode].fg, bg = self.colors[mode].bg }
   end,
 
-  -- Re-evaluate the component only on ModeChanged event!
-  -- Also allows the statusline to be re-evaluated when entering operator-pending mode
+  -- operator-pending モードに入ったときも再描画する。
   update = {
     "ModeChanged",
     pattern = "*:*",
@@ -129,14 +112,13 @@ local Git = {
 
   hl = { fg = "orange" },
 
-  { -- git branch name
+  {
     provider = function(self)
       return "" .. self.status_dict.head
     end,
     hl = { bold = true },
   },
 
-  -- You could handle delimiters, icons and counts similar to Diagnostics
   {
     condition = function(self)
       return self.has_changes
@@ -195,8 +177,6 @@ local FileName = {
   end,
 
   provider = function(self)
-    -- first, trim the pattern relative to the current directory. For other
-    -- options, see :h filename-modifers
     local filename = vim.fn.fnamemodify(self.filename, ":.")
     if filename == "" then
       return "[No Name]"
@@ -257,7 +237,6 @@ local Diagnostics = {
 
   {
     provider = function(self)
-      -- 0 is just another output, we can decide to print it or not!
       return self.errors > 0 and
       (vim.diagnostic.config()["signs"]["text"][vim.diagnostic.severity.ERROR] .. self.errors .. " ")
     end,
@@ -286,10 +265,6 @@ local Diagnostics = {
 }
 
 local Ruler = {
-  -- %l = current line number
-  -- %L = number of lines in the buffer
-  -- %c = column number
-  -- %P = percentage through file of displayed window
   provider = "%7(%l/%3L%):%2c %P",
 }
 
@@ -413,7 +388,6 @@ local TablineBlock = utils.surround({ "", "" }, function(self)
 end, { { provider = " " }, TablineFileIcon, Tabpage, TablineFlags, { provider = " " }, })
 
 local TabPages = {
-  -- only show this component if there"s 2 or more tabpages
   condition = function()
     return #vim.api.nvim_list_tabpages() >= 2
   end,

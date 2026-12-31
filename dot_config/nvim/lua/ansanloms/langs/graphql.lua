@@ -1,4 +1,3 @@
--- GraphQLの設定
 local augroup_graphql = vim.api.nvim_create_augroup("graphql-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

@@ -1,23 +1,11 @@
--- keyboard shortcut:
 vim.keymap.set("n", "K", vim.lsp.buf.hover)
 vim.keymap.set("n", "gf", vim.lsp.buf.format)
---vim.keymap.set("n", "gr", "<cmd>lua vim.lsp.buf.references()<CR>")
---vim.keymap.set("n", "gr", "<cmd>Lspsaga lsp_finder<CR>")
---vim.keymap.set("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>")
 vim.keymap.set("n", "gd", vim.lsp.buf.definition)
---vim.keymap.set("n", "gD", "<cmd>lua vim.lsp.buf.declaration()<CR>")
 vim.keymap.set("n", "gD", "<cmd>Lspsaga peek_definition<CR>")
---vim.keymap.set("n", "gi", "<cmd>lua vim.lsp.buf.implementation()<CR>")
---vim.keymap.set("n", "gt", "<cmd>lua vim.lsp.buf.type_definition()<CR>")
---vim.keymap.set("n", "gn", "<cmd>lua vim.lsp.buf.rename()<CR>")
 vim.keymap.set("n", "gn", "<cmd>Lspsaga rename<CR>")
---vim.keymap.set("n", "ga", "<cmd>lua vim.lsp.buf.code_action()<CR>")
 vim.keymap.set("n", "ga", "<cmd>Lspsaga code_action<CR>")
---vim.keymap.set("n", "ge", "<cmd>lua vim.diagnostic.open_float()<CR>")
 vim.keymap.set("n", "ge", "<cmd>Lspsaga show_line_diagnostics<CR>")
---vim.keymap.set("n", "g]", "<cmd>lua vim.diagnostic.goto_next()<CR>")
 vim.keymap.set("n", "g]", "<cmd>Lspsaga diagnostic_jump_next<CR>")
---vim.keymap.set("n", "g[", "<cmd>lua vim.diagnostic.goto_prev()<CR>")
 vim.keymap.set("n", "g[", "<cmd>Lspsaga diagnostic_jump_prev<CR>")
 
 vim.diagnostic.config({
@@ -150,24 +138,21 @@ vim.lsp.config("efm", {
       },
       nix = {
         {
-          -- statix: アンチパターンを lint(stdin で受け errfmt 形式で出力)
           lintCommand = "statix check --stdin --format=errfmt",
           lintStdin = true,
           lintFormats = { "<stdin>>%l:%c:%t:%n:%m" },
           lintIgnoreExitCode = true,
-          -- nixfmt: 整形(stdin を受けて整形結果を stdout に出力)
           formatCommand = "nixfmt",
           formatStdin = true,
         },
       },
       kotlin = {
         {
-          -- ktlint: stdin を受けて lint(違反は stderr に出る)
+          -- ktlint の違反は stderr に出る。
           lintCommand = [[ktlint --stdin --stdin-path "${INPUT}" --log-level=none 2>&1]],
           lintStdin = true,
           lintFormats = { "<stdin>:%l:%c: %m" },
           lintIgnoreExitCode = true,
-          -- ktlint --format: stdin を受けて整形結果を stdout に出力。
           -- 自動修正できない違反が残ると非 0 で終わるため、終了コードを無視する。
           -- 違反は stderr に出るので、整形結果に混ざらないよう捨てる。
           formatCommand = [[ktlint --format --stdin --stdin-path "${INPUT}" --log-level=none 2>/dev/null]],

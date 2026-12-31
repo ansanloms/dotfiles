@@ -1,4 +1,3 @@
--- TypeScriptの設定
 local augroup_typescript = vim.api.nvim_create_augroup("typescript-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -12,7 +11,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- quickrun - typescript
 if vim.fn.executable("tsc") == 1 then
   local quickrun_config = vim.g.quickrun_config or {}
   quickrun_config["typescript"] = {

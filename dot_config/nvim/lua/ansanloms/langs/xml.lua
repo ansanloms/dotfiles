@@ -1,4 +1,3 @@
--- XMLの設定
 local augroup_xml = vim.api.nvim_create_augroup("xml-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -10,7 +9,6 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 2
     vim.opt_local.expandtab = true
 
-    -- フォーマット指定
     if vim.fn.executable("xmllint") == 1 then
       vim.opt_local.formatprg = "xmllint --format -"
     elseif vim.fn.executable("python") == 1 then
