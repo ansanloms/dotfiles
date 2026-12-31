@@ -4,7 +4,7 @@
 # 上げる手順: `rev` を上流 main のコミットに変え、`hash` と `npmDepsHash` を `lib.fakeHash` にして
 # ビルドし、エラーに出たハッシュで置き換える。`version` の日付も合わせる。
 # 外す条件: nixpkgs の mw が現行記法 (`#` 見出しの section) を解釈する版へ上がったら、
-# このファイルと flake.nix の overlay の mw の項目を削除する。
+# このディレクトリを削除する。
 {
   lib,
   fetchFromGitHub,

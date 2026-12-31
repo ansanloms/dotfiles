@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# backlog-bee-cli を指定バージョン（省略時は npm レジストリの最新）へ更新する。
+# quint-language-server を指定バージョン（省略時は npm レジストリの最新）へ更新する。
 #
 # 使い方:
-#   nix/backlog-bee-cli/upgrade.sh           # 最新へ
-#   nix/backlog-bee-cli/upgrade.sh 1.1.0     # 指定バージョンへ
+#   nix/pkgs/quint-language-server/upgrade.sh           # 最新へ
+#   nix/pkgs/quint-language-server/upgrade.sh 0.21.0     # 指定バージョンへ
 set -euo pipefail
 
-PKG="@nulab/bee"
+PKG="@informalsystems/quint-language-server"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 pkg_json_path="$script_dir/package.json"
-nix_path="$script_dir/../backlog-bee-cli.nix"
+nix_path="$script_dir/default.nix"
 
 # nix ファイル内の最初の `<key> = "...";` の値を置換する。
 # value は sed の置換文字列に埋め込むため、`/` `&` `\` をエスケープする。
@@ -28,10 +28,10 @@ set_nix_string() {
 }
 
 version="${1:-$(npm view "$PKG" version)}"
-# 範囲指定 (^1.1.0 等) や latest を渡すと nix の version にそのまま書き込まれ bee --version と食い違うため、
+# 範囲指定 (^0.21.0 等) や latest を渡すと nix の version にそのまま書き込まれ実際の版と食い違うため、
 # 具体的なバージョン文字列であることを検証する。
 if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-  echo "バージョンの形式が不正: \"${version}\"（期待する形式: 1.1.1 や 1.0.0-rc.3 のような具体的なバージョン文字列）" >&2
+  echo "バージョンの形式が不正: \"${version}\"（期待する形式: 0.20.0 や 1.0.0-rc.3 のような具体的なバージョン文字列）" >&2
   exit 1
 fi
 echo "対象バージョン: ${version}"

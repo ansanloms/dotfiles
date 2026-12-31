@@ -1,21 +1,20 @@
 #!/usr/bin/env bash
-# kotlin-lsp を指定バージョン（省略時は GitHub の最新リリース）へ更新する。
+# gwscli を上流の現行バイナリへ更新する。
 #
-# tar.gz 本体（約 375 MB）は落とさない。
+# 上流は同じ URL を上書きして配り、版付き URL が無い。そのため引数でのバージョン指定はできない。
 #
 # 使い方:
-#   nix/kotlin-lsp/upgrade.sh             # 最新へ
-#   nix/kotlin-lsp/upgrade.sh 271.3588.0  # 指定バージョンへ
+#   nix/pkgs/gwscli/upgrade.sh
 set -euo pipefail
 
-REPO="Kotlin/kotlin-lsp"
+BASE_URL="https://dl.google.com/workspace-cli"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-nix_path="$script_dir/../kotlin-lsp.nix"
+nix_path="$script_dir/default.nix"
 
-# nix の system -> 配布物のファイル名の接尾辞（kotlin-lsp.nix の suffixes と同じ）。
-declare -A SUFFIXES=(
-  ["x86_64-linux"]=""
-  ["aarch64-linux"]="-aarch64"
+# nix の system -> 配布物の platform（default.nix の targets と同じ）。
+declare -A TARGETS=(
+  ["x86_64-linux"]="linux"
+  ["aarch64-linux"]="linux_arm64"
 )
 
 # nix ファイル内の最初の `<key> = "...";` の値を置換する。
@@ -35,7 +34,7 @@ set_nix_string() {
 }
 
 # nix ファイル内の `"<system>" = "sha256-...";` の hash を置換する。
-# suffixes 側の `"<system>" = "..."` に当たらないよう sha256- を前提にする。
+# targets 側の `"<system>" = "..."` に当たらないよう sha256- を前提にする。
 set_nix_system_hash() {
   local file="$1" system="$2" raw="$3" value
   value="$(printf '%s' "$raw" | sed -e 's/[\/&\\]/\\&/g')"
@@ -50,31 +49,31 @@ set_nix_system_hash() {
   fi
 }
 
-if [ -n "${1:-}" ]; then
-  version="$1"
-else
-  tag="$(gh api "repos/${REPO}/releases/latest" --jq .tag_name)"
-  version="${tag#kotlin-lsp/v}"
+declare -A hashes=()
+changed=0
+for system in "${!TARGETS[@]}"; do
+  target="${TARGETS[$system]}"
+  echo "${system}: hash を取得中..."
+  hashes[$system]="$(nix store prefetch-file --json "${BASE_URL}/${target}/gwscli" | jq -r .hash)"
+  echo "${system}: ${hashes[$system]}"
+  if ! grep -qF "\"${system}\" = \"${hashes[$system]}\"" "$nix_path"; then
+    changed=1
+  fi
+done
+
+if [ "$changed" -eq 0 ]; then
+  echo "更新なし"
+  exit 0
 fi
-if [ -z "$version" ] || [[ "$version" == */* ]]; then
-  echo "バージョンを決定できなかった: ${version}" >&2
+
+last_modified="$(curl -fsSI "${BASE_URL}/${TARGETS[x86_64-linux]}/gwscli" |
+  tr -d '\r' | sed -n -E 's/^[Ll][Aa][Ss][Tt]-[Mm][Oo][Dd][Ii][Ff][Ii][Ee][Dd]:[[:space:]]*//p' | head -n 1)"
+if [ -z "$last_modified" ]; then
+  echo "Last-Modified ヘッダを取得できなかった" >&2
   exit 1
 fi
+version="0-unstable-$(date -u -d "$last_modified" +%Y-%m-%d)"
 echo "対象バージョン: ${version}"
-
-# .sha256 の形式は `<hex> *<filename>`。
-declare -A hashes=()
-for system in "${!SUFFIXES[@]}"; do
-  file="kotlin-server-${version}${SUFFIXES[$system]}.tar.gz"
-  echo "${system}: hash を取得中..."
-  hex="$(curl -fsSL "https://download.jetbrains.com/language-server/kotlin-server/${version}/${file}.sha256" | awk '{print $1}')"
-  if ! [[ "$hex" =~ ^[0-9a-f]{64}$ ]]; then
-    echo "${system}: sha256 を取得できなかった: ${hex}" >&2
-    exit 1
-  fi
-  hashes[$system]="$(nix hash convert --hash-algo sha256 --to sri "$hex")"
-  echo "${system}: ${hashes[$system]}"
-done
 
 set_nix_string "$nix_path" version "$version"
 for system in "${!hashes[@]}"; do

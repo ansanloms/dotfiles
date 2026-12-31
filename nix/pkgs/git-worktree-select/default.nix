@@ -13,5 +13,5 @@ writeShellApplication {
     fzf
     mdcat
   ];
-  text = builtins.readFile ./git-worktree-select/git-worktree-select.sh;
+  text = builtins.readFile ./git-worktree-select.sh;
 }

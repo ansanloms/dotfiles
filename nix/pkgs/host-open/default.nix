@@ -4,5 +4,5 @@
 writeShellApplication {
   name = "open";
   runtimeInputs = [ coreutils ];
-  text = builtins.readFile ./open/open.sh;
+  text = builtins.readFile ./open.sh;
 }

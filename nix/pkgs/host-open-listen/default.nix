@@ -5,5 +5,5 @@
 writeShellApplication {
   name = "host-open-listen";
   runtimeInputs = [ coreutils ];
-  text = builtins.readFile ./host-open-listen/host-open-listen.sh;
+  text = builtins.readFile ./host-open-listen.sh;
 }

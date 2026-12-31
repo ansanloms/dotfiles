@@ -47,7 +47,7 @@ do
   local css = vim.fs.joinpath(vim.fn.stdpath("data"), "pandoc", "markdown.css")
   local css_option = vim.fn.filereadable(css) == 1 and (" --css=" .. css) or ""
 
-  -- open は nix で配る自前コマンド (nix/open/open.sh) で、
+  -- open は nix で配る自前コマンド (nix/pkgs/host-open/open.sh) で、
   -- WSL・devcontainer・xdg の振り分けはそちらが持つ。
   -- quickrun は exec を quickrun#expand() に通し & や $ を展開トリガとして解釈するため、
   -- シェルに渡したい & と $ はバックスラッシュでエスケープしておく (%s は quickrun の
