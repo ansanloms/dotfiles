@@ -101,6 +101,6 @@ ssh -T git@github.com
 
 ## dotfiles の適用
 
-WSL 側で [導入](../getting-started.md) を済ませ、リポジトリ直下で `just upgrade` を実行する。Windows 側の設定ファイルとフォントも配られる。配るファイルとコピー先は `windows/apply.sh` にある。
+WSL 側で [導入](../getting-started.md) を済ませ、リポジトリ直下で `just upgrade` を実行する。Windows 側の設定ファイルとフォントも配られる。配るファイルとコピー先は、設定は `windows/apply-config.sh`、フォントは `windows/apply-fonts.sh` にある。
 
 コピー先のファイルはすべて `just upgrade` のたびに上書きされる。Windows 側で変えた設定 (Windows Terminal や CorvusSKK の設定画面での変更等) を残すには、リポジトリへ戻す。
