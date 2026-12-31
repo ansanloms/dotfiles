@@ -1,3 +1,5 @@
 # 一覧。
 list:
     @just --global-justfile --list --list-submodules
+
+import? "conf.d/work.just"
