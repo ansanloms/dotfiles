@@ -7,7 +7,7 @@ Windows 端末そのものの整備 (アプリの導入・WSL の作成・Window
 ## 方針
 
 - リポジトリは Linux 側のファイルシステムに置き、`~/dev/<service>/<owner>/<repo>` の構成で clone する (例: `~/dev/github.com/ansanloms/dotfiles`)。
-- 設定は [chezmoi](https://www.chezmoi.io/) で配り、コマンド類は原則すべて Nix flake (`nix profile`) で入れる。
+- 設定は [chezmoi](https://www.chezmoi.io/) で配り、コマンド類は原則すべて Nix flake (home-manager) で入れる。
 
 ## 導入手順
 
@@ -71,10 +71,19 @@ nix run nixpkgs#chezmoi -- apply
 
 ### 4. パッケージを導入する
 
-`dot_config/nix/` の flake で定義したパッケージを nix profile に導入する。
+`dot_config/nix/` の flake で定義したパッケージを home-manager で導入する。
 
 ```sh
-nix profile add ~/.config/nix#default --impure
+nix run home-manager/master -- switch --flake ~/.config/nix#$USER --impure
+```
+
+`nix profile add` で導入済みの環境は、次の順で移行する。同じファイルを持つ 2 つの profile 要素が衝突して switch が失敗するため、旧エントリを先に外す。remove の後に switch が失敗するとログインシェルの zsh が profile から消えて新しい端末を起動できなくなるので、外す前にビルドが通ることを確かめる。switch が失敗したときは、開いたままのシェルから `/nix/var/nix/profiles/default/bin/nix profile rollback` を実行して戻す。
+
+```sh
+chezmoi apply
+nix build ~/.config/nix#homeConfigurations.$USER.activationPackage --impure --no-link
+nix profile remove nix
+nix run home-manager/master -- switch --flake ~/.config/nix#$USER --impure
 ```
 
 ### 5. Agent Skills を導入する
@@ -130,7 +139,7 @@ git pull --ff-only
 just upgrade
 ```
 
-`just upgrade` は `chezmoi apply`、`nix profile upgrade --all --impure`、`just sync-skills` を順に実行する。`git pull` は実行しないので、リモートの変更は事前に手動で取り込む。引数は `chezmoi apply` へ渡すので、`just upgrade --force` は `chezmoi apply --force` となり、上書きの確認なしで適用する。flake input の手動更新と `nix profile remove` は `just upgrade` の対象外で、次の個別コマンドを使う。
+`just upgrade` は `chezmoi apply`、`home-manager switch --flake ~/.config/nix#$USER --impure`、`just sync-skills` を順に実行する。`git pull` は実行しないので、リモートの変更は事前に手動で取り込む。引数は `chezmoi apply` へ渡すので、`just upgrade --force` は `chezmoi apply --force` となり、上書きの確認なしで適用する。flake input の手動更新は `just upgrade` の対象外で、次の個別コマンドを使う。
 
 ```sh
 # chezmoi 管理分の差分確認と適用
@@ -139,20 +148,17 @@ chezmoi apply
 
 # パッケージ定義 (packages.nix / *.nix / flake.lock) の変更を反映し、skill を配置する。先に chezmoi apply で届ける
 chezmoi apply
-nix profile upgrade --all --impure
+home-manager switch --flake ~/.config/nix#$USER --impure
 just sync-skills
 
 # flake input (nixpkgs / llm-agents / skill の取得元) を更新 (リポジトリ直下が cwd の前提)。手元へ反映するには、続けて上の chezmoi apply から just sync-skills までを実行する
 nix flake update --flake path:dot_config/nix
 chezmoi apply
-
-# プロファイルから削除 (登録名は `nix profile list` の Name 列で確認)
-nix profile remove <name>
 ```
 
-skill は `nix profile upgrade` で `~/.nix-profile/share/agent-skills` に入り、`just sync-skills` を実行すると `~/.claude/skills` と `~/.agents/skills` へ配置される。flake input (skill の取得元を含む) は Dependabot が週次で PR を出して `flake.lock` を上げる。自分のリポジトリ以外の input には 7 日の cooldown が掛かる。PR をマージして pull したあとは `just upgrade` で足りる。待たずに上げたい input があるときは、`nix flake update <input 名> --flake path:dot_config/nix` でその input だけを手元で上げる。input 名を省くと全 input が上がり、cooldown で待たせている input も取り込まれる。`dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
+skill は `home-manager switch` で `~/.nix-profile/share/agent-skills` に入り、`just sync-skills` を実行すると `~/.claude/skills` と `~/.agents/skills` へ配置される。flake input (skill の取得元を含む) は Dependabot が週次で PR を出して `flake.lock` を上げる。自分のリポジトリ以外の input には 7 日の cooldown が掛かる。PR をマージして pull したあとは `just upgrade` で足りる。待たずに上げたい input があるときは、`nix flake update <input 名> --flake path:dot_config/nix` でその input だけを手元で上げる。input 名を省くと全 input が上がり、cooldown で待たせている input も取り込まれる。`dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
 
-先に `nix profile upgrade` すると nix が `~/.config/nix` 側に lock を書き、source と食い違う。
+先に `home-manager switch` すると nix が `~/.config/nix` 側に lock を書き、source と食い違う。
 
 ### skill の管理
 

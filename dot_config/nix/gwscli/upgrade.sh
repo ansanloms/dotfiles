@@ -9,7 +9,7 @@
 #
 # 上流は同じ URL を上書きして配り、版付き URL が無い。そのため引数でのバージョン指定はできない。
 #
-# git add / nix profile upgrade は行わない。完了後に git diff で確認し、手動で反映すること。
+# git add / home-manager switch は行わない。完了後に git diff で確認し、手動で反映すること。
 #
 # 使い方:
 #   dot_config/nix/gwscli/upgrade.sh
@@ -98,4 +98,4 @@ echo
 echo "更新完了。git diff で確認し、問題なければ反映:"
 echo "  git add dot_config/nix/gwscli.nix"
 echo "  chezmoi apply"
-echo "  nix profile upgrade --all --impure"
+echo "  home-manager switch --flake ~/.config/nix#\$USER --impure"

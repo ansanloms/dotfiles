@@ -6,7 +6,7 @@
 #   2. Release の SHA256SUMS を gh で取得し、target ごとの sha256 を SRI 形式へ変換
 #   3. md2html.nix の version / system 別 hash を反映
 #
-# git add / nix profile upgrade は行わない。完了後に git diff で確認し、手動で反映すること。
+# git add / home-manager switch は行わない。完了後に git diff で確認し、手動で反映すること。
 #
 # 使い方:
 #   dot_config/nix/md2html/upgrade.sh          # 最新へ
@@ -96,4 +96,4 @@ echo
 echo "更新完了。git diff で確認し、問題なければ反映:"
 echo "  git add dot_config/nix/md2html.nix"
 echo "  chezmoi apply"
-echo "  nix profile upgrade --all --impure"
+echo "  home-manager switch --flake ~/.config/nix#\$USER --impure"

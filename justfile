@@ -9,7 +9,8 @@ list:
 [linux]
 upgrade *flags:
     chezmoi apply {{ flags }}
-    nix profile upgrade --all --impure
+    @# USER が未設定の環境 (Docker の既定等) では home-manager が unbound variable で落ちるので補う。
+    export USER="${USER:-$(id -un)}" && home-manager switch --flake ~/.config/nix#$USER --impure
     just sync-skills
 
 [linux]

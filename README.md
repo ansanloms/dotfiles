@@ -1,6 +1,6 @@
 # dotfiles
 
-個人用 dotfiles。設定は [chezmoi](https://www.chezmoi.io/) (コピー方式) で配り、コマンド類は Nix flake (`nix profile`) で入れる。
+個人用 dotfiles。設定は [chezmoi](https://www.chezmoi.io/) (コピー方式) で配り、コマンド類は Nix flake (home-manager) で入れる。
 
 ## ドキュメント
 

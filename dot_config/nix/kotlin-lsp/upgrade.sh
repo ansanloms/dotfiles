@@ -7,7 +7,7 @@
 #   3. kotlin-lsp.nix の version / system 別 hash を反映
 #
 # tar.gz 本体（約 375 MB）は落とさない。
-# git add / nix profile upgrade は行わない。完了後に git diff で確認し、手動で反映すること。
+# git add / home-manager switch は行わない。完了後に git diff で確認し、手動で反映すること。
 #
 # 使い方:
 #   dot_config/nix/kotlin-lsp/upgrade.sh             # 最新へ
@@ -93,4 +93,4 @@ echo
 echo "更新完了。git diff で確認し、問題なければ反映:"
 echo "  git add dot_config/nix/kotlin-lsp.nix"
 echo "  chezmoi apply"
-echo "  nix profile upgrade --all --impure"
+echo "  home-manager switch --flake ~/.config/nix#\$USER --impure"

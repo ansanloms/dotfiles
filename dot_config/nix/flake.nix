@@ -10,6 +10,12 @@
     # unstable 側で直ったらその項目を overlay から外し、overlay で pkgsStable を参照する項目が全て外れたらこの input も削除する。
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    # home-manager: packages.nix の導入に使う。nixpkgs が unstable なので release ブランチではなく master を使う。
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # llm-agents: Claude Code を含む AI コーディングエージェント群を配布する flake (numtide、毎日自動更新)。
     llm-agents.url = "github:numtide/llm-agents.nix";
 
@@ -41,6 +47,7 @@
     inputs@{
       nixpkgs,
       nixpkgs-stable,
+      home-manager,
       llm-agents,
       discord-cli,
       ...
@@ -200,6 +207,15 @@
       packages.${system}.default = pkgs.buildEnv {
         name = "home-packages";
         paths = import ./packages.nix pkgs;
+      };
+
+      homeConfigurations.${builtins.getEnv "USER"} = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        modules = [ ./home.nix ];
+        extraSpecialArgs = {
+          user = builtins.getEnv "USER";
+          homeDirectory = builtins.getEnv "HOME";
+        };
       };
     };
 }

@@ -35,4 +35,9 @@ jobs:
             extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
 
       - name: Verify build
-        run: nix build ./dot_config/nix#packages.x86_64-linux.default --impure --no-link --print-build-logs
+        # USER は flake の homeConfigurations の属性名になる。GitHub Actions の既定の環境変数には含まれないので明示する。
+        env:
+          USER: runner
+        run: |
+          nix build ./dot_config/nix#packages.x86_64-linux.default --impure --no-link --print-build-logs
+          nix build "./dot_config/nix#homeConfigurations.$USER.activationPackage" --impure --no-link --print-build-logs
