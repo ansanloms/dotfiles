@@ -21,8 +21,7 @@ ui {
   }
 }
 
-// プリセットを使わず、使うキーだけをここに定義する。
-// 素通しは locked、コマンド受付は normal。操作後は locked に戻る。
+// 素通しは locked、コマンド受付は normal とし、操作後は locked に戻る。
 keybinds clear-defaults=true {
   locked {
     // "\u{1f}" は kitty keyboard protocol 非対応の端末 (Termux 等) が Ctrl+/ で送るバイト。
@@ -32,8 +31,7 @@ keybinds clear-defaults=true {
 
   normal {
     bind "q" { Quit; }
-    // 入れ子セッションとの行き来。入れ子 (guest) の中で "]" を押すと親 (host) に戻り、
-    // 親で "[" を押すとフォーカス中のペインの入れ子に入る。
+    // 入れ子セッションとの行き来。"]" は入れ子 (guest) の中で、"[" は親 (host) で押す。
     bind "]" { FocusHostSession; SwitchToMode "Locked"; }
     bind "[" { FocusGuestSession; SwitchToMode "Locked"; }
   }

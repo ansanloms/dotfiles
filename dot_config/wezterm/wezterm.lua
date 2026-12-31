@@ -7,13 +7,10 @@ function merge(config, new_config)
   end
 end
 
--- 設定の自動再読み込み。
 config.automatically_reload_config = true
 
--- IME を有効にする。
 config.use_ime = true
 
--- 起動するシェルの設定。
 if wezterm.target_triple == "x86_64-pc-windows-msvc" then
   config.default_prog = { "pwsh.exe", "-NoLogo" }
 end
@@ -25,10 +22,8 @@ end
 config.front_end = "WebGpu"
 config.webgpu_power_preference = "LowPower"
 
--- 外観。
 merge(config, require("appearance"))
 
--- キーバインドまわり。
 merge(config, require("keybinding"))
 
 return config

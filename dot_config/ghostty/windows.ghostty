@@ -1,10 +1,10 @@
-# 新しいタブ・ウィンドウで開くプロファイル。noctty が検出した WSL のプロファイルをそのまま使う。
+# noctty が検出した WSL のプロファイルをそのまま使う。
 default-profile = wsl:archlinux
-# 開始位置をホームにする。wsl.exe の起動では Linux 側のホーム (--cd ~) になる。
+# wsl.exe の起動では home が Linux 側のホーム (--cd ~) になる。
 working-directory = home
 
-# 使わない検出済みプロファイルを一覧から外す。検出そのものを止める設定は無い。
-# wsl-default (既定のディストリ) は wsl:archlinux と同じものを開くので外す。
+# 検出そのものを止める設定は無いので、使わないプロファイルは一覧から外す。
+# wsl-default (既定のディストリ) は wsl:archlinux と同じものを開く。
 profile-hidden = wsl-default
 profile-hidden = powershell.exe
 profile-hidden = git-bash

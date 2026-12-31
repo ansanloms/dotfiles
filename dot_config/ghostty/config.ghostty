@@ -1,4 +1,3 @@
-# テーマ
 theme = Terafox
 # nightfox の拡張色 (alacritty の indexed_colors 相当)
 palette = 16=#ff8349
@@ -7,21 +6,17 @@ palette = 17=#cb7985
 cursor-color = #cbd9d8
 cursor-text = #e6eaea
 
-# フォント
 font-family = Moralerspace Krypton HWJPDOC
 font-size = 9.5
 
-# ウィンドウ
 background-opacity = 0.9
 maximize = true
 
-# クリップボード
 clipboard-read = allow
 clipboard-write = allow
 copy-on-select = clipboard
 right-click-action = paste
 
-# タブ・分割は使わない
 window-show-tab-bar = never
 
 # タブ・分割の既定キーバインドを解除し、端末内の zellij / nvim にキーを渡す
@@ -65,5 +60,4 @@ keybind = super+ctrl+shift+arrow_left=unbind
 keybind = super+ctrl+shift+arrow_right=unbind
 keybind = ctrl+shift+enter=unbind
 
-# OS 固有設定の読み込み (? はファイルが無ければ無視、相対パスはこのファイルからの相対)
 config-file = ?os.ghostty
