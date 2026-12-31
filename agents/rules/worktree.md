@@ -15,7 +15,12 @@
 片付けには本ルールを優先し、`worktree` skill の片付け手順は使わない。merge コマンドでの自動削除は避ける。
 
 1. マージ報告を受けたタスクについて、対象の worktree とブランチを確認する。未コミットの変更・未追跡ファイル・未統合のコミットがあれば、削除せずユーザに確認する。
+   - ブランチの先頭がマージ先のブランチの祖先でなくても、次の両方を満たせば統合済みとして扱う。理由: squash マージでは、ブランチのコミットがマージ先のブランチの祖先にならない。
+     - `gh pr view <PR の URL> --json state,headRefOid` の `state` が `MERGED` である。PR の URL は branch description から取る。
+     - 同じ出力の `headRefOid` が `git rev-parse <branch>` と一致する。理由: マージ後にローカルだけへ積んだコミットを消さないため。
+   - PR が無いブランチと、どちらかを満たさないブランチは、未統合として扱う。
 2. メインの worktree から `git worktree remove <path>` を実行し、成功したら `git branch -d <branch>` を実行する。失敗したら停止し、強制削除しない。
+   - 手順 1 で PR の状態から統合済みと判定したブランチは、`git branch -d` が失敗したら `git branch -D <branch>` で削除する。
 
 ## worktree skill がない場合
 
