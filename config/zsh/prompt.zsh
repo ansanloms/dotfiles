@@ -5,7 +5,7 @@ zstyle ':vcs_info:git:*' formats '%F{cyan}%b%f'
 zstyle ':vcs_info:git:*' actionformats '%F{cyan}%b|%a%f'
 
 # OS アイコンは起動時に 1 回だけ確定する（毎プロンプトのコストを避ける）。
-# グリフは starship.toml の [os.symbols] のコードポイントを移植したもの。
+# グリフは Nerd Fonts の nf-linux-* のコードポイント。
 typeset -gA _os_icons=(
   ubuntu $' ' debian $' ' arch $' '
   fedora $' ' nixos $' ' alpine $' ' macos $' '

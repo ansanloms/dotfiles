@@ -4,30 +4,6 @@
   pkgs,
   ...
 }:
-let
-  # WSL かどうかは実行時にしか分からないので、Nix の条件にせずシェルのテキストで持ち、zsh と bash の両方へ入れる。
-  wslEnv = ''
-    is-wsl() {
-      [[ -f /proc/sys/fs/binfmt_misc/WSLInterop ]]
-    }
-
-    if is-wsl; then
-      if [ -d "/mnt/c/Users/$(whoami)" ]; then
-        export USERPROFILE="/mnt/c/Users/$(whoami)"
-      else
-        export USERPROFILE="/mnt/c/Users/$(ls /mnt/c/Users | grep -v -E 'Public|Default|All Users|defaultuser0' | head -n1)"
-      fi
-    fi
-  '';
-
-  wslSshAgent = ''
-    # WSL では Windows 側の ssh-agent.exe を使う。
-    # @see https://github.com/mame/wsl2-ssh-agent
-    if is-wsl && type wsl2-ssh-agent > /dev/null 2>&1; then
-      eval "$(wsl2-ssh-agent)"
-    fi
-  '';
-in
 {
   home = {
     shellAliases = {
@@ -71,37 +47,14 @@ in
       enable = true;
       autosuggestion.enable = true;
       fastSyntaxHighlighting.enable = true;
-      envExtra = wslEnv;
+      envExtra = ''
+        source ${../config/shell/wsl-env.sh}
+      '';
       initContent = ''
         source ${../config/zsh/prompt.zsh}
 
-        ${wslSshAgent}
-        git() {
-          if [[ "$1" == "wt" && "$2" == "ls" ]]; then
-            local dir
-            dir=$(command git worktree-select)
-            [[ -n "$dir" ]] && cd "$dir"
-          else
-            command git "$@"
-          fi
-        }
-
-        # aws login は fzf で profile を選んで実行する。
-        aws() {
-          if [[ "$1" == "login" && "$2" != "help" ]]; then
-            local arg
-            for arg in "$@"; do
-              if [[ "$arg" == "--profile" || "$arg" == --profile=* ]]; then
-                command aws "$@"
-                return
-              fi
-            done
-            shift
-            command aws-login-select "$@"
-          else
-            command aws "$@"
-          fi
-        }
+        source ${../config/shell/wsl-ssh-agent.sh}
+        source ${../config/zsh/functions.zsh}
       '';
     };
 
@@ -111,9 +64,11 @@ in
       bashrcExtra = ''
         . "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh"
 
-        ${wslEnv}
+        source ${../config/shell/wsl-env.sh}
       '';
-      initExtra = wslSshAgent;
+      initExtra = ''
+        source ${../config/shell/wsl-ssh-agent.sh}
+      '';
     };
   };
 }
