@@ -1,21 +1,3 @@
-if [ -f "$HOME/.bash_aliases" ]; then
-  source "$HOME/.bash_aliases"
-fi
-
-if [ -f "$HOME/.config/zsh/prompt.zsh" ]; then
-  source "$HOME/.config/zsh/prompt.zsh"
-fi
-
-if type sheldon > /dev/null 2>&1; then
-  eval "$(sheldon source)"
-fi
-
-# WSL では Windows 側の ssh-agent.exe を使う。
-# @see https://github.com/mame/wsl2-ssh-agent
-if is-wsl && type wsl2-ssh-agent > /dev/null 2>&1; then
-  eval "$(wsl2-ssh-agent)"
-fi
-
 git() {
   if [[ "$1" == "wt" && "$2" == "ls" ]]; then
     local dir
@@ -25,7 +7,6 @@ git() {
     command git "$@"
   fi
 }
-
 
 # aws login は fzf で profile を選んで実行する。
 aws() {
@@ -43,5 +24,3 @@ aws() {
     command aws "$@"
   fi
 }
-
-# vim:filetype=zsh:
