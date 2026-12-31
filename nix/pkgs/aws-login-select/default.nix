@@ -13,5 +13,5 @@ writeShellApplication {
     fzf
     gawk
   ];
-  text = builtins.readFile ./aws-login-select/aws-login-select.sh;
+  text = builtins.readFile ./aws-login-select.sh;
 }

@@ -18,10 +18,10 @@ buildNpmPackage {
   pname = "backlog-bee-cli";
   version = "1.2.1";
 
-  src = ./backlog-bee-cli;
+  src = ./.;
 
   # npmDepsHash を持たないので、lockfile だけが変わってもそのままビルドできる。
-  npmDeps = importNpmLock { npmRoot = ./backlog-bee-cli; };
+  npmDeps = importNpmLock { npmRoot = ./.; };
   inherit (importNpmLock) npmConfigHook;
 
   # 本体は unbuild でビルド済みの純 JS でビルドスクリプトを持たない。build phase を無効化する

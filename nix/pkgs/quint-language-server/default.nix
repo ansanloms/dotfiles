@@ -12,7 +12,7 @@ buildNpmPackage {
   pname = "quint-language-server";
   version = "0.21.0";
 
-  src = ./quint-language-server;
+  src = ./.;
 
   # package.json の overrides で tar を 8 系に固定している。
   # tar 7 系には修正が backport されない advisory があるため。
@@ -22,7 +22,7 @@ buildNpmPackage {
   # 上流の quint が tar 8 以上を要求するようになったら override を外す。
 
   # npmDepsHash を持たないので、lockfile だけが変わってもそのままビルドできる。
-  npmDeps = importNpmLock { npmRoot = ./quint-language-server; };
+  npmDeps = importNpmLock { npmRoot = ./.; };
   inherit (importNpmLock) npmConfigHook;
 
   # ビルド済みの純 JS でビルドスクリプトを持たない。build phase を無効化する

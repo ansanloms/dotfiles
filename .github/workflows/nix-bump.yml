@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for s in nix/*/upgrade.sh; do
+          for s in nix/pkgs/*/upgrade.sh; do
             "$s"
           done
 

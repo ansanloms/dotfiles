@@ -5,13 +5,13 @@
 # 配布される。そのため tag ではなく public の特定コミットに pin する。
 #
 # 使い方:
-#   nix/moddable-sdk/upgrade.sh            # public HEAD へ
-#   nix/moddable-sdk/upgrade.sh <commit>   # 指定コミットへ
+#   nix/pkgs/moddable-sdk/upgrade.sh            # public HEAD へ
+#   nix/pkgs/moddable-sdk/upgrade.sh <commit>   # 指定コミットへ
 set -euo pipefail
 
 REPO="https://github.com/Moddable-OpenSource/moddable.git"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-nix_path="$script_dir/../moddable-sdk.nix"
+nix_path="$script_dir/default.nix"
 
 # nix ファイル内の最初の `<key> = "...";` の値を置換する。
 # value は sed の置換文字列に埋め込むため、`/` `&` `\` をエスケープする。
