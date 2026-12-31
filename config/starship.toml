@@ -92,5 +92,13 @@ disabled = false
 format = "[$branch(:$remote_branch)]($style)"
 style = "cyan"
 
+[git_status]
+style = "cyan"
+format = "[($all_status$ahead_behind)]($style)"
+
+[git_metrics]
+disabled = false
+format = "[+$added]($added_style)/[-$deleted]($deleted_style)"
+
 [palettes.custom]
 gray = "244"
