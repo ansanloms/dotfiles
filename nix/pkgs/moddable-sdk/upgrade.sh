@@ -13,21 +13,8 @@ REPO="https://github.com/Moddable-OpenSource/moddable.git"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 nix_path="$script_dir/default.nix"
 
-# nix ファイル内の最初の `<key> = "...";` の値を置換する。
-# value は sed の置換文字列に埋め込むため、`/` `&` `\` をエスケープする。
-set_nix_string() {
-  local file="$1" key="$2" raw="$3" value
-  value="$(printf '%s' "$raw" | sed -e 's/[\/&\\]/\\&/g')"
-  if ! grep -qE "\b${key} = \"[^\"]*\";" "$file"; then
-    echo "${file} に ${key} の定義が見つからない" >&2
-    exit 1
-  fi
-  sed -i -E "0,/(\b${key} = \")[^\"]*(\";)/s//\1${value}\2/" "$file"
-  if ! grep -qF "${key} = \"${raw}\";" "$file"; then
-    echo "${file} の ${key} を更新できなかった" >&2
-    exit 1
-  fi
-}
+# shellcheck source-path=SCRIPTDIR source=../../lib/upgrade.sh
+source "$script_dir/../../lib/upgrade.sh"
 
 if [[ $# -ge 1 ]]; then
   rev="$1"
