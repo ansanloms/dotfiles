@@ -61,34 +61,6 @@ nix run nixpkgs#git -- clone https://github.com/ansanloms/dotfiles.git ~/dev/git
 NIX_USER_CONF_FILES=~/dev/github.com/ansanloms/dotfiles/config/nix/nix.conf nix run home-manager/master -- switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure
 ```
 
-chezmoi で設定を配った環境は、展開先に実ファイルが残っているため、次の順で移行する。
-
-1. `~/.config/nvim/lazy-lock.json` をリポジトリの `config/nvim/` へ移す。`~/.config/nvim/lua/` の `work.lua`・`temp.lua` があれば同じく移す。
-2. 次を消す。skill は `.nix-managed` の無い既存ディレクトリがあると同期されず、unit は古いファイルが検索順で優先される。
-
-   ```sh
-   rm -rf ~/.claude/skills/review-loop ~/.agents/skills/review-loop
-   rm -f ~/.config/systemd/user/host-open.service ~/.config/systemd/user/claude-rc@.service
-   rm -rf ~/.config/chezmoi
-   ```
-
-3. 衝突する既存ファイルを `*.hm-bak` に退避して switch する。
-
-   ```sh
-   home-manager switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure -b hm-bak
-   ```
-
-4. 確認後に `*.hm-bak` と `~/.local/share/fonts` 直下の旧フォントを消す。
-
-消した unit を有効にしていた場合は、[host-open](setup/host-open.md)・[Remote Control](setup/claude-remote-control.md) の「有効化」をやり直す。
-
-`nix profile add` で導入した環境は、3 の前にビルドが通ることを確かめてから旧エントリを外し、3 の `home-manager` は `nix run home-manager/master --` に読み替える。同じファイルを持つ 2 つの profile 要素が衝突して switch が失敗するためである。remove の後に switch が失敗するとログインシェルの zsh が profile から消えて新しい端末を起動できなくなる。そのときは、開いたままのシェルから `/nix/var/nix/profiles/default/bin/nix profile rollback` を実行して戻す。
-
-```sh
-nix build ~/dev/github.com/ansanloms/dotfiles#homeConfigurations.$USER.activationPackage --impure --no-link
-nix profile remove nix
-```
-
 ### 4. Agent Skills を導入する
 
 リポジトリ直下で実行する。
