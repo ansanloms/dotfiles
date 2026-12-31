@@ -1,57 +1,19 @@
 # Termux のセットアップ
 
-Android の Termux に dotfiles を導入する手順。他の OS 向けの導入手順は [../getting-started.md](../getting-started.md) にある。
+Android の Termux に ssh とフォントを用意する手順。Linux への dotfiles の導入手順は [../getting-started.md](../getting-started.md) にある。
 
 ## 方針
 
-- Nix は使わず、コマンド類は `pkg` で入れる。理由: Nix の対応プラットフォームに Android が無い。
-- [../getting-started.md](../getting-started.md) の手順 1 (Nix)・4 (パッケージ)・5 (Agent Skills) は行わず、本書の手順で置き換える。
+- dotfiles の設定は配らない。必要なファイルは手動でコピーする。
 
 ## パッケージを導入する
 
-シェルと CLI の中核だけを入れる。
-
 ```sh
-pkg install git gh chezmoi zsh sheldon starship neovim tree-sitter zellij tmux ripgrep fzf eza jq just curl openssh unzip less termux-api
+pkg install openssh unzip
 ```
-
-`packages.nix` のうち、自作の nix パッケージと Agent Skills は Termux では入らない。
-
-## clone する
-
-```sh
-mkdir -p ~/dev/github.com/ansanloms
-git clone https://github.com/ansanloms/dotfiles.git ~/dev/github.com/ansanloms/dotfiles
-```
-
-## chezmoi で設定を配る
-
-chezmoi 自身の設定は、リポジトリ直下の `.chezmoi.toml.tmpl` から `chezmoi init` が生成する。生成後は `--source` 無しでよい。
-
-```sh
-chezmoi --source ~/dev/github.com/ansanloms/dotfiles init
-chezmoi diff
-chezmoi apply
-```
-
-## ログインシェルを zsh にする
-
-```sh
-chsh -s zsh
-```
-
-`chsh` は `~/.termux/shell` に zsh へのシンボリックリンクを張る。
 
 ## フォント
 
+[Moralerspace](https://github.com/yuru7/moralerspace/releases) の HWJPDOC の zip から `MoralerspaceKryptonHWJPDOC-Regular.ttf` を取り出して `~/.termux/font.ttf` に置き、`termux-reload-settings` を実行する。
+
 フォントが反映されるのは Termux が前面にあるときだけなので、反映されなければ Termux を前面にして `termux-reload-settings` を実行する。
-
-## 更新
-
-`just upgrade` は使えない (`[linux]` のレシピが Android では一致しない)。`git pull` の後に `chezmoi apply` を実行する。
-
-```sh
-cd ~/dev/github.com/ansanloms/dotfiles
-git pull --ff-only
-chezmoi apply
-```
