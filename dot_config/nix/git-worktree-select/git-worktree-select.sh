@@ -29,7 +29,6 @@ sha=""
 root=""
 
 # レコード (空行区切り) を 1 行 (絶対パス<TAB>表示パス<TAB>label<TAB>sha7<TAB>subject) に変換して lines へ貯める。
-# 表示パスは main worktree (先頭レコード) 起点の相対パス。main の外にあるものは絶対パスのまま。
 emit() {
   [ -n "$path" ] || return 0
   if [ "$first" -eq 1 ]; then

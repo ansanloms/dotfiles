@@ -1,7 +1,7 @@
-# ファイル・ディレクトリ・URL を Windows 側の既定ハンドラで開く (WSL でもコンテナでもない linux では xdg-open に渡す)。
+# ファイル・ディレクトリ・URL を Windows 側の既定ハンドラで開く。
 # 使い方: open [対象...] (引数なしは .)
-# WSL (wslpath がある) では直接開く。無い環境 (devcontainer) では FIFO 経由で WSL 側の host-open-listen に渡す。
-# wslpath が無く FIFO のディレクトリも無い環境で xdg-open があれば、変換せず xdg-open に渡す (- で始まるファイル名だけ ./ を前置する)。
+# wslpath があれば直接開く。wslpath も FIFO のディレクトリ (host-open) も無く xdg-open があれば xdg-open に渡す。
+# それ以外 (devcontainer 等) は FIFO 経由で WSL 側の host-open-listen に渡す。
 # URL は wslpath が受け付けないため無変換で渡す。
 # explorer.exe は成功時も終了コード 1 を返すため rundll32 の FileProtocolHandler を使う。
 # shebang と errexit nounset pipefail は writeShellApplication が付ける。
@@ -13,7 +13,7 @@ unescape() {
 }
 
 # 絶対パス $1 が属する bind mount のホスト側パスを変数 ho_result に入れる。
-# mount point が最長で一致する行を選ぶ。ホスト由来でない mount なら 1 を返す。
+# ホスト由来でない mount なら 1 を返す。
 host_path() {
   local abs=$1 best_len=-1 best_host="" best_ok=0
   local root mp rest after fstype
@@ -66,7 +66,6 @@ host_path() {
   ho_result=$best_host
 }
 
-# 値を FIFO に 1 行で書く。
 send_fifo() {
   local value=$1 len fifo
   fifo="${XDG_STATE_HOME:-$HOME/.local/state}/host-open/open.fifo"
