@@ -1,10 +1,10 @@
 # dotfiles
 
-個人用 dotfiles。設定は [chezmoi](https://www.chezmoi.io/) (コピー方式) で配り、コマンド類は Nix flake (home-manager) で入れる。
+個人用 dotfiles。設定とパッケージは Nix flake (home-manager) で配る。
 
 ## ドキュメント
 
-- [導入](docs/getting-started.md): Nix・chezmoi・パッケージ・Agent Skills・フォントの導入と更新
+- [導入](docs/getting-started.md): Nix・パッケージ・Agent Skills の導入と更新
 - [Windows のセットアップ](docs/setup/windows.md): Windows 端末のアプリ導入と WSL の有効化
 - [Arch Linux のセットアップ](docs/setup/archlinux.md): 環境を問わない共通の初期設定
 - [WSL (Arch Linux) のセットアップ](docs/setup/wsl-archlinux.md): ディストリビューションの導入と WSL 固有の手順

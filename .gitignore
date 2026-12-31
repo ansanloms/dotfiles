@@ -1,10 +1,5 @@
 **/.env
 
-# 誤って chezmoi add した秘匿ファイルを追跡しないための安全網。
-dot_config/git/*credentials*
-dot_config/git/*config.personal*
-dot_config/git/*config.work*
-
 # ~/.config/nvim は作業ツリーへの symlink なので、nvim が書くファイル・ローカル専用のファイルを追跡から外す。
 dot_config/nvim/lua/temp.lua
 dot_config/nvim/lua/work.lua
