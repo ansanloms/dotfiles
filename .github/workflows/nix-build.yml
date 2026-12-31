@@ -1,8 +1,5 @@
 name: nix build
 
-# dot_config/nix の変更が build を壊さないかを PR で検査する。
-# Dependabot による flake.lock の更新 PR も対象に含む。
-
 on:
   pull_request:
     paths:
@@ -23,8 +20,7 @@ jobs:
           # push しないので資格情報を残さない。
           persist-credentials: false
 
-      # upstream nix を使う。flakes / nix-command は既定で無効のため
-      # extra_nix_config で有効化する。
+      # flakes / nix-command は upstream nix の既定で無効のため有効化する。
       # llm-agents の codex はソースビルドせず cache.numtide.com から取得する。
       - name: Install Nix
         uses: cachix/install-nix-action@v32.1.1

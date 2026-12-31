@@ -1,6 +1,6 @@
 # WSL (Arch Linux) のセットアップ
 
-Arch Linux 公式 WSL イメージを導入し、Nix と dotfiles を入れる前の初期設定のうち、WSL 固有の手順。環境を問わない共通の初期設定 (ユーザー作成・ロケール・Docker Engine・ログインシェル) は [archlinux.md](archlinux.md) にあり、本書はそこへの参照と WSL 固有の差分だけを持つ。開発作業は WSL (Arch Linux) 上で行い、Windows 側は dotfiles の適用など Windows 側で必要な用途に限る。前提として WSL 本体と仮想マシン プラットフォームの有効化が済んでいること ([windows.md](windows.md))。Nix 以降の手順は [../getting-started.md](../getting-started.md) にある。
+Arch Linux 公式 WSL イメージを導入し、Nix と dotfiles を入れる前の初期設定のうち、WSL 固有の手順。環境を問わない共通の初期設定は [archlinux.md](archlinux.md) にある。前提として WSL 本体と仮想マシン プラットフォームの有効化が済んでいること ([windows.md](windows.md))。Nix 以降の手順は [../getting-started.md](../getting-started.md) にある。
 
 ## 導入
 
@@ -30,7 +30,7 @@ wsl --set-default archlinux
 
 ## sudo をパスワードなしにする
 
-WSL では `wsl -u root` でパスワードなしに root へ入れるため、NOPASSWD にして失うのはディストリビューション内のプロセスに対する昇格の壁だけと判断している。一時ファイルを `visudo -c` で検査してから配置する。
+WSL では `wsl -u root` でパスワードなしに root へ入れるため、NOPASSWD にして失うのはディストリビューション内のプロセスに対する昇格の壁だけと判断している。
 
 ```bash
 echo '%wheel ALL=(ALL:ALL) NOPASSWD: ALL' > /tmp/wheel
@@ -50,7 +50,7 @@ sudo -k && sudo true
 
 ## ssh-agent (Windows 側の agent を使う)
 
-SSH の秘密鍵は Windows 側の OpenSSH Authentication Agent に持たせる ([windows.md](windows.md))。WSL からは wsl2-ssh-agent で橋渡しする。wsl2-ssh-agent は dotfiles の nix profile で入り、`.zshrc`/`.bashrc` が WSL 上では `eval "$(wsl2-ssh-agent)"` を実行して `SSH_AUTH_SOCK` を `~/.ssh/wsl2-ssh-agent.sock` に向ける。初回は daemon を起動し、以降のシェルは起動済みの daemon を再利用する。daemon は PowerShell.exe を子プロセスとして起こし、Windows 側の名前付きパイプ `openssh-ssh-agent` へ中継する。
+SSH の秘密鍵は Windows 側の OpenSSH Authentication Agent に持たせる ([windows.md](windows.md))。WSL からは wsl2-ssh-agent で橋渡しする。wsl2-ssh-agent は初回に daemon を起動し、以降のシェルは起動済みの daemon を再利用する。daemon は PowerShell.exe を子プロセスとして起こし、Windows 側の名前付きパイプ `openssh-ssh-agent` へ中継する。
 
 [../getting-started.md](../getting-started.md) の手順 4 (パッケージの導入) まで済ませ、Windows 側で鍵をサービスに登録した後、シェルを開き直して Windows 側の鍵が見えることを確認する。
 
@@ -66,7 +66,7 @@ WSL 内に ssh-agent を立てる構成は採らない。理由は [windows.md](
 
 ## 次の手順
 
-Nix の installer は curl で取得するが、Arch Linux の WSL イメージには curl が無いため先に入れる。この時点では Nix が無いので pacman で入れる。
+Nix の installer は curl で取得するが、Arch Linux の WSL イメージには curl が無いため先に入れる。
 
 ```bash
 sudo pacman -S --needed curl

@@ -30,8 +30,6 @@ sudo reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /v 
 
 ## アプリの導入 (winget)
 
-パッケージは ID と完全一致 (`--id <ID> -e`) で指定する。
-
 | パッケージ ID               | 用途                                                                                               |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
 | AmanThanvi.noctty           | ターミナル (Ghostty のターミナルコアを使う Windows ネイティブ実装。旧名 winghostty)。              |
@@ -88,7 +86,7 @@ wsl --list --online
 
 SSH の秘密鍵は Windows 側の ssh-agent サービス (OpenSSH Authentication Agent) に持たせ、WSL からは [wsl2-ssh-agent](https://github.com/mame/wsl2-ssh-agent) で橋渡しして使う ([wsl-archlinux.md](wsl-archlinux.md))。WSL 内の ssh-agent は鍵をメモリにしか持たず、WSL インスタンスは最後の端末を閉じると停止するため、WSL 側に agent を置くと端末を閉じるごとに鍵が消える。Windows 側のサービスに持たせれば WSL の停止や再起動の影響を受けない。
 
-サービスの開始の種類を自動にして起動する。サービスの構成変更には管理者権限が要る。
+サービスの構成変更には管理者権限が要る。
 
 ```powershell
 sudo sc.exe config ssh-agent start= auto
@@ -97,7 +95,7 @@ sudo sc.exe start ssh-agent
 
 `Get-Service ssh-agent` で `Status` が `Running`、`StartType` が `Automatic` になっていることを確認する。
 
-鍵をサービスに登録する。登録済みの鍵は `ssh-add -l` で確認する。
+鍵をサービスに登録する。
 
 ```powershell
 ssh-add "$env:USERPROFILE\.ssh\id_ed25519"
@@ -130,7 +128,7 @@ zellij の設定も `~/.config/zellij` に配る。Windows での既定の設定
 setx ZELLIJ_CONFIG_DIR "$env:USERPROFILE\.config\zellij"
 ```
 
-フォント (Moralerspace、Source Han Sans JP) も `chezmoi apply` で入る ([../getting-started.md](../getting-started.md) の「フォント」)。
+フォントも `chezmoi apply` で入る ([../getting-started.md](../getting-started.md) の「フォント」)。
 
 シェルを開き直してから差分を確認して適用する。
 
@@ -141,6 +139,6 @@ chezmoi apply
 
 適用後、`nvim` で `:echo stdpath("config")` が `%USERPROFILE%\.config\nvim` を指すことを確認する。
 
-zellij は `zellij setup --check` の `[CONFIG DIR]` が `%USERPROFILE%\.config\zellij` を指すことを確認する。Windows ではペインを PowerShell 7 (`pwsh`) で起動し、Neovim は named pipe `\\.\pipe\nvim-<セッション名>` で listen する (Linux/macOS は `/tmp/nvim-<セッション名>.sock`)。OS による分岐は `dot_config/zellij/config.kdl.tmpl` と `dot_config/zellij/layouts/default.kdl.tmpl` にある。
+zellij は `zellij setup --check` の `[CONFIG DIR]` が `%USERPROFILE%\.config\zellij` を指すことを確認する。
 
-以後の更新ではリポジトリ直下で `just upgrade` を実行する。`just upgrade` は `chezmoi apply` だけを実行し、`git pull` はしないので、リモートの変更は事前に手動で取り込む。引数は `chezmoi apply` へ渡すので、`just upgrade --force` は上書きの確認なしで適用する。アプリの更新 (`winget upgrade --all`) は含まないので、別に実行する。
+以後の更新ではリポジトリ直下で `just upgrade` を実行する。`just upgrade` は `git pull` を実行しないので、リモートの変更は事前に手動で取り込む。アプリの更新 (`winget upgrade --all`) は含まないので、別に実行する。

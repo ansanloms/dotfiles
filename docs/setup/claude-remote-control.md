@@ -8,7 +8,7 @@
 
 ## 前提
 
-dotfiles は適用済みとする。unit は chezmoi が `~/.config/systemd/user/claude-rc@.service` に配る。
+dotfiles は適用済みとする。
 
 claude.ai のフルログインが必須で、`claude auth login` で行う。`claude setup-token` のトークンや API キーでは動かない。
 
@@ -38,8 +38,6 @@ loginctl enable-linger "$USER"
 ```
 
 ## 有効化
-
-インスタンス名は `systemd-escape --path` で作る。
 
 ```sh
 systemctl --user daemon-reload
