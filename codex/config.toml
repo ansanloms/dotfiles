@@ -1,0 +1,8 @@
+[tui]
+screen_reader_detection_done = true
+agents_overview_grouping = "project"
+status_line_provider = { server = "agent-statusline", tool = "statusline" }
+
+[mcp_servers.agent-statusline]
+command = "agent-statusline"
+args = ["codex"]
