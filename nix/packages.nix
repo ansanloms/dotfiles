@@ -48,9 +48,6 @@ with pkgs;
   git-remote-codecommit
   git-worktree-select
 
-  # dotfiles
-  chezmoi
-
   # 言語ランタイム / toolchain
   bun
   deno

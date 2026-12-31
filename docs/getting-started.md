@@ -55,7 +55,7 @@ nix run nixpkgs#git -- clone https://github.com/ansanloms/dotfiles.git ~/dev/git
 
 ### 3. 設定とパッケージを導入する
 
-設定ファイルとフォントも home-manager が配る。初回は `~/.config/nix/nix.conf` がまだ無いので、`extra-substituters` が効くようリポジトリの `nix.conf` を直接読ませる。
+設定ファイルも home-manager が配る。初回は `~/.config/nix/nix.conf` がまだ無いので、`extra-substituters` が効くようリポジトリの `nix.conf` を直接読ませる。
 
 ```sh
 NIX_USER_CONF_FILES=~/dev/github.com/ansanloms/dotfiles/dot_config/nix/nix.conf nix run home-manager/master -- switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure
@@ -69,6 +69,7 @@ chezmoi で設定を配った環境は、展開先に実ファイルが残って
    ```sh
    rm -rf ~/.claude/skills/review-loop ~/.agents/skills/review-loop
    rm -f ~/.config/systemd/user/host-open.service ~/.config/systemd/user/claude-rc@.service
+   rm -rf ~/.config/chezmoi
    ```
 
 3. 衝突する既存ファイルを `*.hm-bak` に退避して switch する。
@@ -107,17 +108,6 @@ skill は `~/.claude/skills/<name>` と `~/.agents/skills/<name>` へコピー�
 Codex では `$review-loop` で手順を指定できる。
 
 Neovim から Claude / Codex のセッションへ選択範囲などを送信する前に、Zellij の左側にあるセッション一覧から送信先のチャットを開いておく。
-
-## フォント
-
-フォントは次を使う。
-
-- Moralerspace: Monaspace と IBM Plex Sans JP などを合成したプログラミング向けフォントで、SIL Open Font License 1.1。出典: [yuru7/moralerspace](https://github.com/yuru7/moralerspace)
-- Source Han Sans JP: 源ノ角ゴシックの日本語サブセット OTF で、SIL Open Font License 1.1。出典: [adobe-fonts/source-han-sans](https://github.com/adobe-fonts/source-han-sans)
-
-Moralerspace HWJPDOC は nixpkgs のパッケージ (`moralerspace-hwjpdoc`) から home-manager が `~/.local/share/fonts` に配り、版は nixpkgs の更新に追従する。反映されなければ `fc-cache` を実行する。
-
-Source Han Sans は Linux では配らない。
 
 ## 更新
 

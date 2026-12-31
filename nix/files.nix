@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   homeDirectory,
   ...
 }:
@@ -56,15 +55,9 @@ in
           ../dot_agents/rules/tips.md
         ]
       );
-
-      # fonts.fontconfig は使わず ~/.local/share/fonts に置く。/etc/fonts の無いホストがあるため。
-      ".local/share/fonts/moralerspace-hwjpdoc".source =
-        "${pkgs.moralerspace-hwjpdoc}/share/fonts/moralerspace-hwjpdoc";
     };
 
   xdg.configFile = {
-    "alacritty".source = ../dot_config/alacritty;
-    "ghostty".source = ../dot_config/ghostty;
     "git/config".source = ../dot_config/git/config;
     "git/ignore".source = ../dot_config/git/ignore;
     "just".source = ../dot_config/just;
@@ -72,7 +65,6 @@ in
     "nvim".source = linkToRepo "dot_config/nvim";
     "sheldon".source = ../dot_config/sheldon;
     "starship.toml".source = ../dot_config/starship.toml;
-    "wezterm".source = ../dot_config/wezterm;
     "zellij".source = ../dot_config/zellij;
     "zsh".source = ../dot_config/zsh;
   };
