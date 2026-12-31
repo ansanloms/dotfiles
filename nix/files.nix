@@ -41,7 +41,7 @@ in
   xdg.configFile = {
     "git/config".source = ../config/git/config;
     "git/ignore".source = ../config/git/ignore;
-    "just".source = ../config/just;
+    "just/justfile".source = ../config/just/justfile;
     "nix/nix.conf".source = ../config/nix/nix.conf;
     "nvim".source = linkToRepo "config/nvim";
     "zellij".source = ../config/zellij;
