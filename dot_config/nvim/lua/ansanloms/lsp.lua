@@ -215,11 +215,14 @@ vim.lsp.enable({
   "kotlin_lsp",
 })
 
--- eslint と jsonls は nvim-lspconfig の cmd が関数で、実行ファイルが無いと起動のたびにエラーが出る。
+-- eslint・jsonls・yamlls は nvim-lspconfig の cmd が関数で、実行ファイルが無いと起動のたびにエラーが出る。
 -- (ほかのサーバは実行ファイルが無ければ黙って起動しない)
 if vim.fn.executable("vscode-eslint-language-server") == 1 then
   vim.lsp.enable("eslint")
 end
 if vim.fn.executable("vscode-json-language-server") == 1 then
   vim.lsp.enable("jsonls")
+end
+if vim.fn.executable("yaml-language-server") == 1 then
+  vim.lsp.enable("yamlls")
 end

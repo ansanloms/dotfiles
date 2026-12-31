@@ -94,6 +94,7 @@ with pkgs;
   vscode-langservers-extracted
   vtsls
   vue-language-server
+  yaml-language-server
 
   # クラウド / インフラ
   awscli2
