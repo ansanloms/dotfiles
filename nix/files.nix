@@ -32,6 +32,7 @@ in
     ".claude/output-styles/persona.md".source = ../agents/persona.md;
     ".claude/settings.json".source = linkToRepo "claude/settings.json";
 
+    ".codex/config.toml".source = linkToRepo "codex/config.toml";
     ".codex/AGENTS.md".text = lib.concatStringsSep "\n" (
       map builtins.readFile [
         ../agents/AGENTS.md
