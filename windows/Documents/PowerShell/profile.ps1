@@ -5,8 +5,6 @@ $Env:RIPGREP_CONFIG_PATH = (Join-Path $Env:userprofile "\.ripgreprc")
 
 Set-PSReadLineKeyHandler -Key Tab -Function Complete
 
-Invoke-Expression (&starship init powershell)
-
 Set-PSReadLineOption -Colors @{ InlinePrediction = $PSStyle.Foreground.BrightBlack }
 
 Set-PSReadlineOption -BellStyle None
