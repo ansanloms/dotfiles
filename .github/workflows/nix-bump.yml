@@ -56,7 +56,6 @@ jobs:
         env:
           USER: runner
         run: |
-          nix build .#packages.x86_64-linux.default --impure --no-link --print-build-logs
           nix build ".#homeConfigurations.$USER.activationPackage" --impure --no-link --print-build-logs
 
       - name: Commit and push
