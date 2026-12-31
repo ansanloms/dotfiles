@@ -3,6 +3,9 @@ README.md
 CLAUDE.md
 docs
 justfile
+flake.nix
+flake.lock
+nix
 result
 
 # nvim が target 側に書く・ローカル専用のファイル。

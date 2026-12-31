@@ -21,7 +21,7 @@
     };
 
     # Agent Skills の取得元。名前が skills- で始まる input を、下の overlay が集めて skills-ansanloms の nix/agent-skills.nix に渡す。
-    # repo を足すときは、ここに 1 行足して `nix flake lock path:dot_config/nix` を実行する。
+    # repo を足すときは、ここに 1 行足して `nix flake lock` を実行する。
     skills-ansanloms = {
       url = "github:ansanloms/skills";
       flake = false;
@@ -59,32 +59,32 @@
 
           (final: prev: { discord-cli = discord-cli.packages.${system}.default; })
 
-          (final: prev: { claude-statusline = final.callPackage ./claude-statusline.nix { }; })
+          (final: prev: { claude-statusline = final.callPackage ./nix/claude-statusline.nix { }; })
 
-          (final: prev: { md2html = final.callPackage ./md2html.nix { }; })
+          (final: prev: { md2html = final.callPackage ./nix/md2html.nix { }; })
 
-          (final: prev: { git-worktree-select = final.callPackage ./git-worktree-select.nix { }; })
+          (final: prev: { git-worktree-select = final.callPackage ./nix/git-worktree-select.nix { }; })
 
-          (final: prev: { aws-login-select = final.callPackage ./aws-login-select.nix { }; })
+          (final: prev: { aws-login-select = final.callPackage ./nix/aws-login-select.nix { }; })
 
-          (final: prev: { host-open = final.callPackage ./open.nix { }; })
+          (final: prev: { host-open = final.callPackage ./nix/open.nix { }; })
 
-          (final: prev: { host-open-listen = final.callPackage ./host-open-listen.nix { }; })
+          (final: prev: { host-open-listen = final.callPackage ./nix/host-open-listen.nix { }; })
 
           # nixpkgs の `bee` は別物 (ethersphere/bee) のため attribute 名を分けている。
-          (final: prev: { backlog-bee-cli = final.callPackage ./backlog-bee-cli.nix { }; })
+          (final: prev: { backlog-bee-cli = final.callPackage ./nix/backlog-bee-cli.nix { }; })
 
-          (final: prev: { quint-language-server = final.callPackage ./quint-language-server.nix { }; })
+          (final: prev: { quint-language-server = final.callPackage ./nix/quint-language-server.nix { }; })
 
-          (final: prev: { mw = final.callPackage ./mw.nix { }; })
+          (final: prev: { mw = final.callPackage ./nix/mw.nix { }; })
 
-          (final: prev: { sonarqube-cli = final.callPackage ./sonarqube-cli.nix { }; })
+          (final: prev: { sonarqube-cli = final.callPackage ./nix/sonarqube-cli.nix { }; })
 
-          (final: prev: { gwscli = final.callPackage ./gwscli.nix { }; })
+          (final: prev: { gwscli = final.callPackage ./nix/gwscli.nix { }; })
 
-          (final: prev: { moddable-sdk = final.callPackage ./moddable-sdk.nix { }; })
+          (final: prev: { moddable-sdk = final.callPackage ./nix/moddable-sdk.nix { }; })
 
-          (final: prev: { kotlin-lsp = final.callPackage ./kotlin-lsp.nix { }; })
+          (final: prev: { kotlin-lsp = final.callPackage ./nix/kotlin-lsp.nix { }; })
 
           (
             final: prev:
@@ -178,12 +178,12 @@
     {
       packages.${system}.default = pkgs.buildEnv {
         name = "home-packages";
-        paths = import ./packages.nix pkgs;
+        paths = import ./nix/packages.nix pkgs;
       };
 
       homeConfigurations.${builtins.getEnv "USER"} = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        modules = [ ./home.nix ];
+        modules = [ ./nix/home.nix ];
         extraSpecialArgs = {
           user = builtins.getEnv "USER";
           homeDirectory = builtins.getEnv "HOME";

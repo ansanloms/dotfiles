@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
-# claude-statusline を指定バージョン（省略時は GitHub の最新リリース）へ更新する。
+# kotlin-lsp を指定バージョン（省略時は GitHub の最新リリース）へ更新する。
+#
+# tar.gz 本体（約 375 MB）は落とさない。
 #
 # 使い方:
-#   dot_config/nix/claude-statusline/upgrade.sh          # 最新へ
-#   dot_config/nix/claude-statusline/upgrade.sh 0.1.0    # 指定バージョンへ
+#   nix/kotlin-lsp/upgrade.sh             # 最新へ
+#   nix/kotlin-lsp/upgrade.sh 271.3588.0  # 指定バージョンへ
 set -euo pipefail
 
-REPO="ansanloms/claude-statusline"
+REPO="Kotlin/kotlin-lsp"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-nix_path="$script_dir/../claude-statusline.nix"
+nix_path="$script_dir/../kotlin-lsp.nix"
 
-# nix の system -> Release 資産の target（claude-statusline.nix の targets と同じ）。
-declare -A TARGETS=(
-  ["x86_64-linux"]="linux-x64"
-  ["aarch64-linux"]="linux-arm64"
+# nix の system -> 配布物のファイル名の接尾辞（kotlin-lsp.nix の suffixes と同じ）。
+declare -A SUFFIXES=(
+  ["x86_64-linux"]=""
+  ["aarch64-linux"]="-aarch64"
 )
 
 # nix ファイル内の最初の `<key> = "...";` の値を置換する。
@@ -33,7 +35,7 @@ set_nix_string() {
 }
 
 # nix ファイル内の `"<system>" = "sha256-...";` の hash を置換する。
-# targets 側の `"<system>" = "..."` に当たらないよう sha256- を前提にする。
+# suffixes 側の `"<system>" = "..."` に当たらないよう sha256- を前提にする。
 set_nix_system_hash() {
   local file="$1" system="$2" raw="$3" value
   value="$(printf '%s' "$raw" | sed -e 's/[\/&\\]/\\&/g')"
@@ -48,16 +50,29 @@ set_nix_system_hash() {
   fi
 }
 
-# タグ = version
-version="${1:-$(gh api "repos/${REPO}/releases/latest" --jq .tag_name)}"
+if [ -n "${1:-}" ]; then
+  version="$1"
+else
+  tag="$(gh api "repos/${REPO}/releases/latest" --jq .tag_name)"
+  version="${tag#kotlin-lsp/v}"
+fi
+if [ -z "$version" ] || [[ "$version" == */* ]]; then
+  echo "バージョンを決定できなかった: ${version}" >&2
+  exit 1
+fi
 echo "対象バージョン: ${version}"
 
+# .sha256 の形式は `<hex> *<filename>`。
 declare -A hashes=()
-for system in "${!TARGETS[@]}"; do
-  target="${TARGETS[$system]}"
+for system in "${!SUFFIXES[@]}"; do
+  file="kotlin-server-${version}${SUFFIXES[$system]}.tar.gz"
   echo "${system}: hash を取得中..."
-  hashes[$system]="$(nix store prefetch-file --json \
-    "https://github.com/${REPO}/releases/download/${version}/claude-statusline-${target}" | jq -r .hash)"
+  hex="$(curl -fsSL "https://download.jetbrains.com/language-server/kotlin-server/${version}/${file}.sha256" | awk '{print $1}')"
+  if ! [[ "$hex" =~ ^[0-9a-f]{64}$ ]]; then
+    echo "${system}: sha256 を取得できなかった: ${hex}" >&2
+    exit 1
+  fi
+  hashes[$system]="$(nix hash convert --hash-algo sha256 --to sri "$hex")"
   echo "${system}: ${hashes[$system]}"
 done
 

@@ -7,7 +7,7 @@ updates:
     cooldown:
       default-days: 7
   - package-ecosystem: "nix"
-    directory: "/dot_config/nix"
+    directory: "/"
     schedule:
       interval: "daily"
     # 既定の上限だと初回に出し切れない。
