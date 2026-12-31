@@ -1,6 +1,0 @@
-if [ -f "$HOME/.shenv" ]; then
-  source "$HOME/.shenv"
-fi
-
-
-# vim:filetype=zsh:

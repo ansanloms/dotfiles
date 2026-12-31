@@ -5,11 +5,16 @@
   ...
 }:
 {
-  imports = [ ./files.nix ];
+  imports = [
+    ./files.nix
+    ./shell.nix
+  ];
 
-  home.username = user;
-  home.homeDirectory = homeDirectory;
-  home.stateVersion = "26.11";
-  home.packages = import ./packages.nix pkgs;
+  home = {
+    username = user;
+    inherit homeDirectory;
+    stateVersion = "26.11";
+    packages = import ./packages.nix pkgs;
+  };
   programs.home-manager.enable = true;
 }

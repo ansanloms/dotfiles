@@ -22,7 +22,7 @@ ls -l /etc/resolv.conf
 
 ## ロケール
 
-`ja_JP.UTF-8` が未生成だと、`~/.shenv` が `LC_ALL=ja_JP.UTF-8` を設定するため、bash のログインで setlocale の警告が出る。Ubuntu では `locale-gen` にロケール名を渡して生成する。`/etc/locale.gen` を手で編集する必要は無かった。
+`ja_JP.UTF-8` が未生成だと、dotfiles (`nix/shell.nix` の `home.sessionVariables`) が `LC_ALL=ja_JP.UTF-8` を設定するため、bash のログインで setlocale の警告が出る。Ubuntu では `locale-gen` にロケール名を渡して生成する。`/etc/locale.gen` を手で編集する必要は無かった。
 
 ```sh
 sudo locale-gen ja_JP.UTF-8 en_US.UTF-8
@@ -65,7 +65,7 @@ echo "$HOME/.nix-profile/bin/zsh" | sudo tee -a /etc/shells
 chsh -s "$HOME/.nix-profile/bin/zsh"
 ```
 
-入り直して zsh で起動することを確認する。初回の起動では sheldon が zsh のプラグインを取得する。zsh が壊れてログインできなくなった場合は、`sudo chsh -s /bin/bash <username>` を実行して bash に戻す。
+入り直して zsh で起動することを確認する。zsh が壊れてログインできなくなった場合は、`sudo chsh -s /bin/bash <username>` を実行して bash に戻す。
 
 ログインシェルを zsh にすると、`ssh <host> '<command>'` の形で実行するコマンドは `.zshenv` しか読まない。`.zshenv` は PATH に `~/.nix-profile/bin` を足さないため、nix profile のコマンドが見つからない。このときはフルパスで呼ぶ。
 

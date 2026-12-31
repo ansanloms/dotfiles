@@ -9,11 +9,8 @@ with pkgs;
   host-open-listen
   less
   openssh
-  sheldon
   sshpass
-  starship
   wsl2-ssh-agent
-  zsh
 
   # CLI ユーティリティ
   diffutils
