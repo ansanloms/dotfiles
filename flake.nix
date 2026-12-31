@@ -4,8 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
-
     # nixpkgs が unstable なので release ブランチではなく master を使う。
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -39,7 +37,6 @@
   outputs =
     inputs@{
       nixpkgs,
-      nixpkgs-stable,
       home-manager,
       llm-agents,
       discord-cli,
@@ -47,8 +44,6 @@
     }:
     let
       system = builtins.currentSystem;
-
-      pkgsStable = import nixpkgs-stable { inherit system; };
 
       pkgs = import nixpkgs {
         inherit system;
@@ -59,7 +54,7 @@
 
           (final: prev: { discord-cli = discord-cli.packages.${system}.default; })
 
-          (final: prev: { claude-statusline = final.callPackage ./nix/claude-statusline.nix { }; })
+          (final: prev: { agent-statusline = final.callPackage ./nix/agent-statusline.nix { }; })
 
           (final: prev: { md2html = final.callPackage ./nix/md2html.nix { }; })
 
@@ -77,8 +72,6 @@
           (final: prev: { quint-language-server = final.callPackage ./nix/quint-language-server.nix { }; })
 
           (final: prev: { mw = final.callPackage ./nix/mw.nix { }; })
-
-          (final: prev: { sonarqube-cli = final.callPackage ./nix/sonarqube-cli.nix { }; })
 
           (final: prev: { gwscli = final.callPackage ./nix/gwscli.nix { }; })
 
@@ -111,10 +104,6 @@
                     __intentionallyOverridingVersion = true;
                     passthru = prevAttrs.passthru // {
                       sources = {
-                        "aarch64-darwin" = final.fetchurl {
-                          url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-darwin-aarch64.zip";
-                          hash = "sha256-8ZTCyXwYzzseVbW+hrzG8x2PthThltomaYbfRAJ+bmc=";
-                        };
                         "aarch64-linux" = final.fetchurl {
                           url = "https://github.com/oven-sh/bun/releases/download/bun-v${finalAttrs.version}/bun-linux-aarch64.zip";
                           hash = "sha256-JPAjC8twdHz0iSAZeiK6TgV9Z2NjgaOnZLanf3Bi8Vk=";
@@ -144,15 +133,6 @@
               }
             );
           })
-
-          # unstable で build が壊れているパッケージは stable から取る。
-          # - hadolint: 依存の spdx / language-docker が GHC 9.12 同梱の Cabal-syntax を受け付けず configure で落ちる
-          #   (NixOS/nixpkgs#594855、修正 NixOS/nixpkgs#596044 が nixos-unstable に届いたら外す)
-          # unstable 側で直ったらその項目を外す。pkgsStable を参照する項目が全て外れたら nixpkgs-stable input も削除する。
-          # 外してよいかは、該当行を外して nix build が通るかで確認する。
-          (final: prev: {
-            hadolint = pkgsStable.hadolint;
-          })
         ];
         config.android_sdk.accept_license = true;
         config.allowUnfreePredicate =
@@ -173,16 +153,12 @@
             "gwscli"
             "platform-tools"
             "platforms"
+            "sonarqube-cli"
             "system-image-36-google_apis-x86_64"
           ];
       };
     in
     {
-      packages.${system}.default = pkgs.buildEnv {
-        name = "home-packages";
-        paths = import ./nix/packages.nix pkgs;
-      };
-
       homeConfigurations.${builtins.getEnv "USER"} = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [ ./nix/home.nix ];

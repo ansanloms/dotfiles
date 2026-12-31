@@ -112,7 +112,7 @@ with pkgs;
   agent-skills-sync
   apm-cli
   claude-code
-  claude-statusline
+  agent-statusline
   codex
   discord-cli
 

@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# sonarqube-cli を指定バージョン（省略時は GitHub の最新リリース）へ更新する。
+# agent-statusline を指定バージョン（省略時は GitHub の最新リリース）へ更新する。
 #
 # 使い方:
-#   nix/sonarqube-cli/upgrade.sh                # 最新へ
-#   nix/sonarqube-cli/upgrade.sh 1.1.0.3122     # 指定バージョンへ
+#   nix/agent-statusline/upgrade.sh          # 最新へ
+#   nix/agent-statusline/upgrade.sh 0.2.0    # 指定バージョンへ
 set -euo pipefail
 
-REPO="SonarSource/sonarqube-cli"
+REPO="ansanloms/agent-statusline"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-nix_path="$script_dir/../sonarqube-cli.nix"
+nix_path="$script_dir/../agent-statusline.nix"
 
-# nix の system -> 配布物の target（sonarqube-cli.nix の targets と同じ）。
+# nix の system -> Release 資産の target（agent-statusline.nix の targets と同じ）。
 declare -A TARGETS=(
-  ["x86_64-linux"]="linux-x86-64"
+  ["x86_64-linux"]="linux-x64"
   ["aarch64-linux"]="linux-arm64"
 )
 
@@ -48,6 +48,7 @@ set_nix_system_hash() {
   fi
 }
 
+# タグ = version
 version="${1:-$(gh api "repos/${REPO}/releases/latest" --jq .tag_name)}"
 echo "対象バージョン: ${version}"
 
@@ -56,7 +57,7 @@ for system in "${!TARGETS[@]}"; do
   target="${TARGETS[$system]}"
   echo "${system}: hash を取得中..."
   hashes[$system]="$(nix store prefetch-file --json \
-    "https://binaries.sonarsource.com/Distribution/sonarqube-cli/${version}/linux/sonarqube-cli-${version}-${target}.bin" | jq -r .hash)"
+    "https://github.com/${REPO}/releases/download/${version}/agent-statusline-${target}" | jq -r .hash)"
   echo "${system}: ${hashes[$system]}"
 done
 

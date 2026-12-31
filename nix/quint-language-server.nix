@@ -21,9 +21,9 @@ buildNpmPackage {
   # language server 自体は tar を使わない。
   # 上流の quint が tar 8 以上を要求するようになったら override を外す。
 
-  # npmDepsHash を持たないので、lockfile だけが変わっても (dependabot 等) そのままビルドできる。
+  # npmDepsHash を持たないので、lockfile だけが変わってもそのままビルドできる。
   npmDeps = importNpmLock { npmRoot = ./quint-language-server; };
-  npmConfigHook = importNpmLock.npmConfigHook;
+  inherit (importNpmLock) npmConfigHook;
 
   # ビルド済みの純 JS でビルドスクリプトを持たない。build phase を無効化する
   # (省略すると npmBuildHook が build script 不在でハードエラーになる)。

@@ -21,10 +21,6 @@ copy() {
 copy windows/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json \
   "$localappdata/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
 copy windows/AppData/Roaming/CorvusSKK/config.xml "$appdata/CorvusSKK/config.xml"
-copy config/alacritty/alacritty.toml "$appdata/alacritty/alacritty.toml"
-copy config/alacritty/windows.toml "$appdata/alacritty/os.toml"
-mkdir -p "$appdata/alacritty/themes"
-command cp -rf "$repo/config/alacritty/themes/." "$appdata/alacritty/themes/"
 copy config/ghostty/config.ghostty "$localappdata/noctty/config.ghostty"
 copy config/ghostty/windows.ghostty "$localappdata/noctty/os.ghostty"
 # pwsh が $PROFILE を解決する基準に合わせる (Documents は OneDrive へリダイレクトされうる)。
