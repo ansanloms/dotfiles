@@ -1,4 +1,3 @@
-" markwhen の最小 syntax。
 " 記法の根拠: https://docs.markwhen.com/syntax/
 "            https://github.com/mark-when/parser (src/regex.ts)
 "
@@ -22,26 +21,20 @@ syn case ignore
 " ISO 日時 (06:27:00Z) や時刻 (9:45am) の `:` では切らない。
 syn match markwhenDate /^\s*\zs\%(\d\|\%(jan\|feb\|mar\|apr\|may\|jun\|jul\|aug\|sep\|oct\|nov\|dec\)\a*\.\=\s\+\d\|now\>\|\%(by\|before\|after\)\s\+\%(!\w\|\d\|\.\%(start\|end\)\>\)\|!\w\|\.\%(start\|end\)\>\).\{-}\ze:\%(\s\|$\)/ contains=markwhenIdRef
 
-" イベント ID と参照。
 syn match markwhenIdRef /\%(^\|\W\)\zs!\w\+\%(\.\%(start\|end\)\)\=/ contained
 syn match markwhenIdRef /\%(^\|\W\)\zs!\w\+\%(\.\%(start\|end\)\)\=/
 
-" タグ。数字だけのタグは除外する。
+" 数字だけのタグは除外する。
 syn match markwhenTag /\%(^\|\s\)\zs#\%(\d\+\%(\s\|$\)\)\@!\w\+/
 
-" 見出し (section / group)。
 syn match markwhenSection /^\s*#\{1,6}\s\+.*$/ contains=markwhenTag
 
-" リンク・画像・場所。
 syn match markwhenLink /!\=\[[^\]]\+\]([^)]\+)/
 
-" チェックリスト。
 syn match markwhenCheck /^\s*- \[[xX ]\=\]/
 
-" 行コメント (行頭のみ)。
 syn match markwhenComment /^\s*\/\/.*$/ contains=@Spell
 
-" ヘッダ (ファイル先頭の `---` だけを開始とする)。
 syn match markwhenHeaderKey /^\s*#\=[[:alnum:]_.-]\+\ze:/ contained
 syn region markwhenHeader start=/\%^---\s*$/ end=/^---\s*$/ contains=markwhenHeaderKey,markwhenComment
 

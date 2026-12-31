@@ -4,28 +4,22 @@ vim.opt.fileformats = "unix,mac,dos"
 
 vim.opt.exrc = true
 
--- runtimepath と packpath の設定。
 vim.opt.runtimepath:prepend(vim.fn.stdpath("config"))
 vim.opt.packpath:prepend(vim.fn.stdpath("config"))
 
--- viminfo (shada) 設定。
 vim.opt.shada = "'10000,:100,<1000,s10,n" .. vim.fn.expand(vim.fn.stdpath("data") .. "/shada")
 
--- バックアップ設定。
 vim.opt.backupdir = vim.fn.expand(vim.fn.stdpath("data") .. "/backup")
 vim.opt.backup = true
 vim.opt.writebackup = true
 vim.opt.backupcopy = "yes"
 
--- スワップファイル設定。
 vim.opt.directory = vim.fn.expand(vim.fn.stdpath("data") .. "/backup")
 vim.opt.swapfile = true
 
--- mkview 設定。
 vim.opt.viewdir = vim.fn.expand(vim.fn.stdpath("data") .. "/view")
 vim.opt.viewoptions = "cursor"
 
--- mkview 自動保存読み込み。
 local augroupMkview = vim.api.nvim_create_augroup("vim-mkview", { clear = true })
 vim.api.nvim_create_autocmd("BufWritePost", {
   group = augroupMkview,
@@ -46,11 +40,9 @@ vim.api.nvim_create_autocmd("BufRead", {
   end,
 })
 
--- undo 設定。
 vim.opt.undodir = vim.fn.expand(vim.fn.stdpath("data") .. "/undo")
 vim.opt.undofile = true
 
--- 基本設定。
 vim.opt.history = 1000
 vim.opt.backspace = "start,eol,indent"
 vim.opt.virtualedit = "block"
@@ -62,17 +54,14 @@ vim.opt.diffopt = "filler,iwhite,internal"
 vim.opt.belloff = "all"
 vim.opt.formatoptions = "croql"
 
--- conceal 設定。
 vim.opt.conceallevel = 0
 vim.opt.concealcursor = ""
 
--- folding 設定。
 vim.opt.foldmethod = "indent"
 vim.opt.foldcolumn = "8"
 vim.opt.foldnestmax = 5
 vim.opt.foldlevelstart = 99
 
--- 外部 grep 。
 if vim.fn.executable("rg") == 1 then
   vim.opt.grepprg = "rg --vimgrep --no-heading"
   vim.opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
@@ -80,14 +69,12 @@ elseif vim.fn.executable("ack") == 1 then
   vim.opt.grepprg = "ack"
 end
 
--- インデント設定。
 vim.opt.smartindent = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = false
 vim.opt.softtabstop = 4
 
--- 検索設定。
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.wrapscan = true
@@ -95,13 +82,11 @@ vim.opt.incsearch = true
 vim.opt.hlsearch = true
 vim.opt.tagbsearch = true
 
--- 補完設定。
 vim.opt.wildmode = "list:longest"
 vim.opt.completeopt = "menuone,noinsert,noselect"
 vim.opt.timeoutlen = 1000
 vim.opt.ttimeoutlen = 0
 
--- 行末空白削除。
 local augroupRemoveDust = vim.api.nvim_create_augroup("remove-dust", { clear = true })
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = augroupRemoveDust,
@@ -113,7 +98,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
--- ディレクトリ自動作成。
 local augroupAutoMkdir = vim.api.nvim_create_augroup("auto-mkdir", { clear = true })
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = augroupAutoMkdir,
@@ -130,14 +114,12 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
--- 不要なプラグイン等を読み込ませない。
 vim.g.no_gvimrc_example = 1
 vim.g.no_vimrc_example = 1
 vim.g.loaded_getscriptPlugin = 1
 vim.g.loaded_gzip = 1
 vim.g.loaded_logiPat = 1
 vim.g.loaded_manpager = 1
--- vim.g.loaded_matchparen = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_openPlugin = 1
 vim.g.loaded_rrhelper = 1

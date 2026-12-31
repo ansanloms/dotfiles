@@ -1,11 +1,8 @@
--- skk (skkelua.nvim)。
-
 ---@class SkkDict
 ---@field url string ダウンロード元 URL
 ---@field name string 保存先ファイル名
 ---@field encoding "euc-jp"|"euc-jis-2004"|"utf-8" 配布物の文字コード
 
--- ダウンロード対象の辞書定義。build 時に取得し、必要なら UTF-8 へ変換する。
 ---@type SkkDict[]
 local dicts = {
   {
@@ -90,7 +87,6 @@ local dicts = {
   },
 }
 
--- 辞書ファイルの文字コードから vim.iconv の変換元コードへの対応表。
 -- skkelua はエンコーディングを自動判定できるが、euc-jis-2004 の対応は未確認のため、
 -- ビルド時に UTF-8 へ正規化して渡す。
 -- 変換は外部の iconv コマンドではなく vim.iconv で行う (Windows には iconv コマンドが無いため)。
@@ -102,8 +98,7 @@ local iconvFrom = {
   ["utf-8"] = false,
 }
 
--- src を from から UTF-8 へ変換して dst に書き出す。src は読み込み後に必ず削除する。
--- from で変換できない場合は EUC-JP で変換し直す。
+-- src は読み込み後に必ず削除する。
 local function convertToUtf8(src, dst, from, name)
   local fin = io.open(src, "rb")
   if not fin then
@@ -171,7 +166,6 @@ return {
       local from = iconvFrom[dict.encoding]
 
       if not from then
-        -- 既に UTF-8。直接ダウンロードする。
         vim.system({
           "curl", "-L", "-f", "--silent", "--show-error",
           "-o", filepath, dict.url,
@@ -185,7 +179,6 @@ return {
           end)
         end)
       else
-        -- ダウンロード後、vim.iconv で UTF-8 へ変換する。
         local tmp = filepath .. ".raw"
         vim.system({
           "curl", "-L", "-f", "--silent", "--show-error",
@@ -209,7 +202,7 @@ return {
       globalDictionaries = vim.tbl_map(function(path)
         return { path, "utf-8" }
       end, vim.fs.find(function(name)
-        -- 変換失敗時に残る .raw を辞書として拾わない。
+        -- 残った .raw を辞書として拾わない。
         return not name:match("%.raw$")
       end, {
         path = dictDirPath(),

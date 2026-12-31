@@ -1,4 +1,3 @@
--- Groovyの設定
 local augroup_groovy = vim.api.nvim_create_augroup("groovy-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

@@ -1,6 +1,3 @@
--- JSONの設定
-
--- conceal 表示を無効にする
 vim.g.vim_json_syntax_conceal = 0
 
 local augroup_json = vim.api.nvim_create_augroup("json-setting", { clear = true })
@@ -14,7 +11,7 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 2
     vim.opt_local.expandtab = true
 
-    -- フォーマット指定。oxfmt は --stdin-filepath のファイル名から parser を推定する。
+    -- oxfmt は --stdin-filepath のファイル名から parser を推定する。
     if vim.fn.executable("npx") == 1 then
       local name = vim.api.nvim_buf_get_name(0)
       if name == "" then
