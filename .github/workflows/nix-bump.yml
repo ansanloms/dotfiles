@@ -39,6 +39,12 @@ jobs:
             "$s"
           done
 
+      # upgrade.sh の書き換えで整形結果が変わっても bump が止まらないよう、検査せずに整形する。
+      # upgrade.sh が新しく作った未追跡のファイルも対象にする。
+      - name: Format
+        run: |
+          git ls-files -z --cached --others --exclude-standard '*.nix' | xargs -0 nix shell --inputs-from . nixpkgs#nixfmt -c nixfmt
+
       - name: Stage and detect changes
         id: diff
         run: |
@@ -49,12 +55,10 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # PR を通らずに main へ push するので、nix-lint.yml と同じ検査をここでも行う。
-      # nix-lint.yml の同名の step と同じ内容にしておく。
-      - name: Check format and lint
+      # PR を通らずに main へ push するので、nix-lint.yml の statix の検査をここでも行う。
+      - name: Lint
         if: steps.diff.outputs.changed == 'true'
         run: |
-          git ls-files -z '*.nix' | xargs -0 nix shell --inputs-from . nixpkgs#nixfmt -c nixfmt --check
           nix shell --inputs-from . nixpkgs#statix -c statix check .
 
       # 壊れた変更を main に流さないため build を gate にする。

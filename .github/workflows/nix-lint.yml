@@ -3,8 +3,7 @@ name: nix lint
 on:
   pull_request:
     paths:
-      - nix/**
-      - flake.nix
+      - "**.nix"
       - flake.lock
       - .github/workflows/nix-lint.yml
 
@@ -30,7 +29,7 @@ jobs:
             experimental-features = nix-command flakes
 
       # nixfmt と statix は flake.lock が固定する nixpkgs から取る。手元 (home-manager) と版を揃えるため。
-      # nix-bump.yml の同名の step と同じ内容にしておく。
+      # nix-bump.yml は同じ取り方で、検査の代わりに整形してから statix だけを検査する。
       - name: Check format and lint
         run: |
           git ls-files -z '*.nix' | xargs -0 nix shell --inputs-from . nixpkgs#nixfmt -c nixfmt --check
