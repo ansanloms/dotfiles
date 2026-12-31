@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   homeDirectory,
   ...
 }:
@@ -31,6 +32,11 @@ in
     ".claude/agents".source = ../claude/agents;
     ".claude/output-styles/persona.md".source = ../agents/persona.md;
     ".claude/settings.json".source = linkToRepo "claude/settings.json";
+
+    # WSL 以外のホストに大きなフォントを取得させない。
+    ".local/share/dotfiles/windows-fonts" = lib.mkIf (builtins.getEnv "WSL_DISTRO_NAME" != "") {
+      source = pkgs.callPackage ./windows-fonts.nix { };
+    };
 
     ".codex/AGENTS.md".text = lib.concatStringsSep "\n" (
       map builtins.readFile [

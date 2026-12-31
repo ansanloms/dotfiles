@@ -101,28 +101,6 @@ ssh -T git@github.com
 
 ## dotfiles の適用
 
-リポジトリを clone する (または必要なファイルだけ取得する)。
+WSL 側で [導入](../getting-started.md) を済ませ、リポジトリ直下で `just upgrade` を実行する。Windows 側の設定ファイルとフォントも配られる。配るファイルとコピー先は `windows/apply.sh` にある。
 
-```powershell
-git clone https://github.com/ansanloms/dotfiles.git "$env:USERPROFILE\dev\github.com\ansanloms\dotfiles"
-```
-
-下の表のとおりコピーする。
-
-| コピー元                                                                                          | コピー先                                                                                   |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `windows/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json` |
-| `windows/AppData/Roaming/CorvusSKK/config.xml`                                                    | `%APPDATA%\CorvusSKK\config.xml`                                                           |
-| `config/alacritty/alacritty.toml`                                                                 | `%APPDATA%\alacritty\alacritty.toml`                                                       |
-| `config/alacritty/windows.toml`                                                                   | `%APPDATA%\alacritty\os.toml`                                                              |
-| `config/alacritty/themes/`                                                                        | `%APPDATA%\alacritty\themes\`                                                              |
-| `config/ghostty/config.ghostty`                                                                   | `%LOCALAPPDATA%\noctty\config.ghostty`                                                     |
-| `config/ghostty/windows.ghostty`                                                                  | `%LOCALAPPDATA%\noctty\os.ghostty`                                                         |
-| `windows/Documents/PowerShell/profile.ps1`                                                        | `%USERPROFILE%\Documents\PowerShell\profile.ps1`                                           |
-| `windows/wslconfig`                                                                               | `%USERPROFILE%\.wslconfig`                                                                 |
-
-フォントは [Moralerspace](https://github.com/yuru7/moralerspace/releases) の HWJPDOC と [Source Han Sans](https://github.com/adobe-fonts/source-han-sans/releases) の JP を取得し、zip 内の `.ttf` / `.otf` ファイルを `%LOCALAPPDATA%\Microsoft\Windows\Fonts` の直下に置いて、リポジトリの `windows/` で `register-fonts.ps1` を実行する。
-
-```powershell
-.\register-fonts.ps1
-```
+コピー先のファイルはすべて `just upgrade` のたびに上書きされる。Windows 側で変えた設定 (Windows Terminal や CorvusSKK の設定画面での変更等) を残すには、リポジトリへ戻す。
