@@ -4,7 +4,7 @@
 
 OS ごとの初期設定は、[README.md](../README.md) の一覧にある手順で先に済ませる。
 
-Android の Termux では Nix を使わないため、手順は [setup/termux.md](setup/termux.md) にある。
+Windows と Android の Termux には chezmoi で配らないため、手順はそれぞれ [setup/windows.md](setup/windows.md) と [setup/termux.md](setup/termux.md) にある。
 
 ## 方針
 
@@ -112,18 +112,11 @@ Neovim から Claude / Codex のセッションへ選択範囲などを送信す
 - Moralerspace: Monaspace と IBM Plex Sans JP などを合成したプログラミング向けフォントで、SIL Open Font License 1.1。出典: [yuru7/moralerspace](https://github.com/yuru7/moralerspace)
 - Source Han Sans JP: 源ノ角ゴシックの日本語サブセット OTF で、SIL Open Font License 1.1。出典: [adobe-fonts/source-han-sans](https://github.com/adobe-fonts/source-han-sans)
 
-導入は chezmoi に任せる。`chezmoi apply` が `.chezmoiexternal.toml` に従って各フォントの zip を取得し、OS ごとのユーザーフォントディレクトリへ展開する。管理者権限は要らない。
-
-| OS      | 展開先                                   | 補足                                                                                          |
-| ------- | ---------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Linux   | `~/.local/share/fonts`                   | fontconfig の既定設定が見るディレクトリ。反映されなければ `fc-cache` を実行する。             |
-| macOS   | `~/Library/Fonts`                        | この repo では未検証。                                                                        |
-| Windows | `%LOCALAPPDATA%\Microsoft\Windows\Fonts` | 続けて `run_onchange_after_register-fonts.ps1` が HKCU の Fonts キーへ登録する。              |
-| Termux  | `~/.termux/font.ttf`                     | Krypton の Regular のみ。続けて `run_onchange_after_reload-termux-font.sh` が再読み込みする。 |
+導入は chezmoi に任せる。`chezmoi apply` が `.chezmoiexternal.toml` に従って各フォントの zip を取得し、`~/.local/share/fonts` へ展開する。管理者権限は要らない。反映されなければ `fc-cache` を実行する。
 
 バージョンはフォントごとに `.chezmoiexternal.toml` の `url` と `checksum.sha256` で固定している。GitHub Actions の `font-bump` workflow が latest release を見てこれらを書き換え、展開を検証したうえで main にコミットする。各機では `chezmoi apply --refresh-externals` で取り直す。
 
-手動で上げるときは新しい zip の SHA-256 を `Get-FileHash -Algorithm SHA256 <zip>` (PowerShell) または `sha256sum <zip>` で求め、同じ箇所を書き換える。
+手動で上げるときは新しい zip の SHA-256 を `sha256sum <zip>` で求め、同じ箇所を書き換える。
 
 ## 更新
 
