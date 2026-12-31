@@ -33,7 +33,7 @@ config.keys = {
   {
     key = "p",
     mods = "LEADER",
-    action = act.ActivateTabRelative(1)
+    action = act.ActivateTabRelative(-1)
   },
 
   {
