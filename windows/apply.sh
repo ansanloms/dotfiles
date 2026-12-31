@@ -31,6 +31,7 @@ fonts="$HOME/.nix-profile/share/fonts"
 fontdir="$localappdata/Microsoft/Windows/Fonts"
 failed=0
 missing=0
+unregistered=0
 sources=()
 for font in "$fonts"/moralerspace-hwjpdoc/*.ttf "$fonts"/truetype/SourceHanSans.ttc; do
   # 一致するファイルが無い glob はパターンの文字列のまま残る。
@@ -43,37 +44,36 @@ for font in "$fonts"/moralerspace-hwjpdoc/*.ttf "$fonts"/truetype/SourceHanSans.
 done
 if [ "${#sources[@]}" -gt 0 ]; then
   mkdir -p "$fontdir"
+  winfontdir="$(wslpath -w "$fontdir")"
   copied=0
   skipped=0
   for font in "${sources[@]}"; do
-    dest="$fontdir/${font##*/}"
+    name="${font##*/}"
+    dest="$fontdir/$name"
     # 使用中のフォントは上書きできないことがあるので、同じサイズなら飛ばす。
     if [ -f "$dest" ] && [ "$(stat -Lc %s "$font")" = "$(stat -c %s "$dest")" ]; then
       skipped=$((skipped + 1))
-      continue
-    fi
     # store の読み取り専用の mode を引き継ぐと、コピー先に読み取り専用属性が付く。
-    if command cp -f --no-preserve=mode "$font" "$dest"; then
+    elif command cp -f --no-preserve=mode "$font" "$dest"; then
       copied=$((copied + 1))
     else
-      echo "fonts: failed to copy ${font##*/}" >&2
+      echo "fonts: failed to copy $name" >&2
       failed=$((failed + 1))
+    fi
+    [ -f "$dest" ] || continue
+    # reg.exe のメッセージはコンソールのコードページで出るので化ける。
+    if ! reg.exe add 'HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts' \
+      /v "${name%.*} (TrueType)" /t REG_SZ /d "$winfontdir\\$name" /f >/dev/null; then
+      echo "fonts: failed to register $name" >&2
+      unregistered=$((unregistered + 1))
     fi
   done
   echo "fonts: copied $copied, skipped $skipped, failed $failed"
 fi
 
-# register-fonts.ps1 は対象のフォントが無いと失敗する。
-if compgen -G "$fontdir/Moralerspace*.ttf" >/dev/null || compgen -G "$fontdir/SourceHanSans*.ttc" >/dev/null; then
-  # 実行ポリシーが RemoteSigned だと、UNC パスの未署名スクリプトは拒否される。
-  pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "$(wslpath -w "$repo/windows/register-fonts.ps1")"
-else
-  echo "fonts: no target fonts in $fontdir, skipping registration"
-fi
-
 if [ "$failed" -gt 0 ]; then
   echo "fonts: close the applications using the failed fonts and run again" >&2
 fi
-if [ "$failed" -gt 0 ] || [ "$missing" -gt 0 ]; then
+if [ "$failed" -gt 0 ] || [ "$missing" -gt 0 ] || [ "$unregistered" -gt 0 ]; then
   exit 1
 fi
