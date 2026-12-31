@@ -1,12 +1,10 @@
 # @nulab/bee (Backlog CLI) の npm パッケージ。
-# nixpkgs 未収録。nixpkgs の `bee` は別物 (ethersphere/bee = Ethereum Swarm ノード) のため、
-# それを overlay で潰さないよう attribute 名を `backlog-bee-cli` にしている。コマンド名は upstream どおり `bee`。
+# nixpkgs 未収録。nixpkgs の `bee` は別物 (ethersphere/bee) のため、
+# それを overlay で潰さないよう attribute 名を `backlog-bee-cli` にしている。
 # nixpkgs の `bee` も `$out/bin/bee` を作るため、packages.nix へ両方入れると buildEnv が file collision で失敗する。
 #
 # 上流は npm でのみ配布し GitHub Release にバイナリを添付しないため、
 # fetchurl でのプリビルド取得は使えず npm 経由が唯一の導入経路。
-# 自前の package.json + package-lock.json を src にして buildNpmPackage で node_modules を再現する。
-# 本体は unbuild でビルド済みの純 JS (ESM) でビルド不要。
 {
   lib,
   buildNpmPackage,
@@ -22,7 +20,6 @@ buildNpmPackage {
 
   src = ./backlog-bee-cli;
 
-  # npm 依存は importNpmLock が package-lock.json の integrity から取得する。
   # npmDepsHash を持たないので、lockfile だけが変わっても (dependabot 等) そのままビルドできる。
   npmDeps = importNpmLock { npmRoot = ./backlog-bee-cli; };
   npmConfigHook = importNpmLock.npmConfigHook;
@@ -37,10 +34,8 @@ buildNpmPackage {
 
   nativeBuildInputs = [ makeWrapper ];
 
-  # npmConfigHook が node_modules を $PWD/node_modules へ展開した後、
-  # それを $out/lib/$pname/node_modules にコピーし、実バイナリを wrapper で公開する。
   # 自前 installPhase を書く derivation 同士では $out/lib/node_modules への平坦展開が
-  # buildEnv で衝突するため、パッケージ名付きディレクトリに分離する（詳細は CLAUDE.md）。
+  # buildEnv で衝突するため、パッケージ名付きディレクトリに分離する。
   installPhase = ''
     runHook preInstall
 

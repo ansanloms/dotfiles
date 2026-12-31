@@ -1,23 +1,13 @@
 # claude-statusline (Claude Code の statusLine レンダラ)。
-# nixpkgs 収録対象外の自前ツール (https://github.com/ansanloms/claude-statusline)。
 #
 # Bun は起動時に /proc/self/exe で自分自身を読み、ファイル末尾の trailer から
 # 埋め込みペイロードの位置を得る。patchelf や strip で書き換えると trailer の
 # 位置がずれ、Bun がアプリを見つけられず素の Bun CLI にフォールバックする。
-# そのため fixup を一切かけず raw バイナリのまま導入する (sonarqube-cli.nix と同じ)。
+# そのため fixup を一切かけず raw バイナリのまま導入する。
 #
 # raw のため ELF インタプリタは配布時のままのパスを指す。システム側に glibc /
 # ローダがある FHS 環境 (WSL の通常ディストリ等) で動く前提で、ローダを持たない
 # 環境 (純 NixOS 等) では動かない。
-#
-# サブコマンド: `claude-statusline main` (メイン statusline)。
-#
-# リリースタグは version そのもの (v 無し。例: 0.1.0)。
-#
-# バージョンを上げる場合 (dot_config/nix/claude-statusline/upgrade.sh が下記を自動で行う):
-#   1. target ごとの資産 (claude-statusline-<target>) を nix store prefetch-file で
-#      取得し、system 別に hashes を更新する。
-#   2. version 文字列を更新する。
 {
   lib,
   stdenv,
@@ -27,13 +17,11 @@
 let
   version = "0.1.1";
 
-  # nix の system -> Release 資産の target。
   targets = {
     "x86_64-linux" = "linux-x64";
     "aarch64-linux" = "linux-arm64";
   };
 
-  # 初回 bump 前のプレースホルダ (dot_config/nix/claude-statusline/upgrade.sh が実値へ書き換える)。
   hashes = {
     "x86_64-linux" = "sha256-29TWpBJ76Si8j2krR84f3jlch53GW1sjk4QmPKkVDpo=";
     "aarch64-linux" = "sha256-CJvmO0v2X+8eVI+L+E5hJlw71g8jI0QJIserlU9//sw=";
@@ -51,11 +39,8 @@ stdenv.mkDerivation {
     hash = hashes.${system};
   };
 
-  # src は単一の実行ファイル。展開処理は不要。
   dontUnpack = true;
 
-  # fixup を全て無効化する。autoPatchelfHook は使わず、既定の strip も止める。
-  # どちらもバイナリを書き換え、Bun standalone の末尾 trailer を破壊するため。
   dontFixup = true;
 
   installPhase = ''

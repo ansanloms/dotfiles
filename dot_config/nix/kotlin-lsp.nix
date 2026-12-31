@@ -1,17 +1,10 @@
 # JetBrains 公式の Kotlin Language Server (kotlin-lsp)。
 # nixpkgs 未収録。
 #
-# 配布物は IntelliJ ベースのサーバ (bin/intellij-server) と JBR (JetBrains Runtime) の
-# 同梱 tarball。bin/intellij-server は ELF、lib 配下に .so (rocksdbjni・filewatcher・
-# jna・pty4j) を含むため autoPatchelfHook で ELF の依存を解決する。
+# 配布物は ELF と .so を含むため autoPatchelfHook で依存を解決する。
 #
 # 同梱の JBR をそのまま使う。上流が同梱版でビルド・検証しており、vmoptions が
 # JDK 24 以降のオプションを使うため、nixpkgs の JDK へ差し替えると起動しない恐れがある。
-#
-# バージョンを上げる場合 (dot_config/nix/kotlin-lsp/upgrade.sh が下記を自動で行う):
-#   1. https://download.jetbrains.com/language-server/kotlin-server/<ver>/ 配下の tar.gz の
-#      .sha256 を system ごとに取得し、SRI に変換して hashes を更新する。
-#   2. version 文字列を更新する。
 {
   lib,
   stdenv,
@@ -24,13 +17,11 @@
 let
   version = "271.6135.0";
 
-  # nix の system -> 配布物のファイル名の接尾辞。
   suffixes = {
     "x86_64-linux" = "";
     "aarch64-linux" = "-aarch64";
   };
 
-  # system 別の hash (dot_config/nix/kotlin-lsp/upgrade.sh が書き換える)。
   hashes = {
     "x86_64-linux" = "sha256-4EB7WL2UYi2tbOuHUssUa5cP2qEu5uqNNNNqGx+f0I0=";
     "aarch64-linux" = "sha256-J1dT8WnEbFltCcquRIWAd7YlpX4WTd6lJzRBt/14M1M=";

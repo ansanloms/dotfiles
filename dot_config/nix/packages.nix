@@ -1,5 +1,3 @@
-# 導入するパッケージの一覧。
-# flake.nix から `import ./packages.nix pkgs` で読み込まれ、buildEnv の paths になる。
 # 用途別の群に分けて並べる。群内はアルファベット順。新しいパッケージは該当する群へ入れ、該当が無ければ群を足す。
 pkgs:
 with pkgs;
@@ -7,14 +5,14 @@ with pkgs;
   # shell / 基盤
   curl
   glibcLocales
-  host-open # リポジトリ内の shell スクリプト (バイナリ名は open。Windows 側の既定ハンドラで開く)
-  host-open-listen # リポジトリ内の shell スクリプト (devcontainer の open を受ける WSL 側の受け口)
+  host-open # バイナリ名は open
+  host-open-listen
   less
   openssh
   sheldon
   sshpass
   starship
-  wsl2-ssh-agent # WSL から Windows 側の ssh-agent.exe (OpenSSH Authentication Agent) へ橋渡しする
+  wsl2-ssh-agent
   zsh
 
   # CLI ユーティリティ
@@ -48,7 +46,7 @@ with pkgs;
   git
   git-crypt
   git-remote-codecommit
-  git-worktree-select # リポジトリ内の shell スクリプト (fzf で worktree を選ぶ)
+  git-worktree-select
 
   # dotfiles
   chezmoi
@@ -98,16 +96,16 @@ with pkgs;
 
   # クラウド / インフラ
   awscli2
-  aws-login-select # リポジトリ内の shell スクリプト (fzf で AWS profile を選んで aws login)
+  aws-login-select
   cf # Cloudflare の CLI (Cloud Foundry の cloudfoundry-cli とは別物)
   cloudflared
   google-cloud-sdk
-  gwscli # Google Workspace の公式 CLI (nixpkgs の gws とは別物)
+  gwscli # nixpkgs の gws とは別物
   ssm-session-manager-plugin
 
   # ネットワーク / 証明書
   mkcert
-  nssTools # certutil / pk12util 等 (mkcert が Firefox/Chromium の NSS DB へ CA を入れる際に certutil を使う)
+  nssTools # mkcert が Firefox/Chromium の NSS DB へ CA を入れる際に certutil を使う
 
   # データベース
   percona-toolkit
@@ -121,7 +119,7 @@ with pkgs;
   codex
   discord-cli
 
-  # Agent Skills (取得元は flake.nix の skills-* の input。配置は agent-skills-sync)
+  # Agent Skills
   (agent-skill "skills-ansanloms" "adr")
   (agent-skill "skills-ansanloms" "github-actions")
   (agent-skill "skills-ansanloms" "infra-architecture")
@@ -161,7 +159,7 @@ with pkgs;
   google-chrome
   md2html
   mkvtoolnix
-  mw # markwhen の CLI
+  mw
   python3Packages.psd-tools
 
   # フォント
