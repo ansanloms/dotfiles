@@ -159,6 +159,8 @@ with pkgs;
 
   # フォント
   dejavu_fonts
+  moralerspace-hwjpdoc
   noto-fonts-cjk-sans
   noto-fonts-cjk-serif
+  source-han-sans
 ]

@@ -4,7 +4,7 @@
 
 OS ごとの初期設定は、[README.md](../README.md) の一覧にある手順で先に済ませる。
 
-Windows と Android の Termux には配らないため、手順はそれぞれ [setup/windows.md](setup/windows.md) と [setup/termux.md](setup/termux.md) にある。
+Windows の設定とフォントは WSL の `just upgrade` で配る ([setup/windows.md](setup/windows.md))。Android の Termux には配らないため、手順は [setup/termux.md](setup/termux.md) にある。
 
 ## 方針
 
