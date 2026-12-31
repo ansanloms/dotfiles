@@ -17,14 +17,15 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 2
     vim.opt_local.expandtab = true
 
-    -- oxfmt は --stdin-filepath のファイル名から parser を推定する。
-    -- 散文の折り返しは oxfmt の proseWrap 既定 (preserve) に任せる。
-    if vim.fn.executable("npx") == 1 then
+    -- bun fmt は --stdin-filepath のファイル名から形式を決める。
+    -- package.json に fmt script があるとそちらが実行されるので --no-script を付ける。
+    -- 散文は折り返されない。
+    if vim.fn.executable("bun") == 1 then
       local name = vim.api.nvim_buf_get_name(0)
       if name == "" then
         name = "stdin.md"
       end
-      vim.opt_local.formatprg = "npx --yes oxfmt@0.75.0 --stdin-filepath " .. vim.fn.shellescape(name)
+      vim.opt_local.formatprg = "bun fmt --no-script --stdin-filepath " .. vim.fn.shellescape(name)
     end
   end,
 })
@@ -46,28 +47,18 @@ do
   local css = vim.fs.joinpath(vim.fn.stdpath("data"), "pandoc", "markdown.css")
   local css_option = vim.fn.filereadable(css) == 1 and (" --css=" .. css) or ""
 
-  -- PATH 上に open があればそれを優先する。nix で配る自前コマンド (nix/open/open.sh) で、
+  -- open は nix で配る自前コマンド (nix/open/open.sh) で、
   -- WSL・devcontainer・xdg の振り分けはそちらが持つ。
-  -- open が無い環境向けのフォールバックのうち、WSL では Windows 側プログラムに Linux パスを
-  -- 直接渡せないため wslpath で変換する。
   -- quickrun は exec を quickrun#expand() に通し & や $ を展開トリガとして解釈するため、
   -- シェルに渡したい & と $ はバックスラッシュでエスケープしておく (%s は quickrun の
   -- プレースホルダとして展開させるためエスケープしない)。
   local function browser_command(path)
-    if vim.fn.executable("open") == 1 then
-      return "open " .. path
-    elseif vim.fn.has("wsl") == 1 then
-      return 'rundll32.exe url.dll,FileProtocolHandler "\\$(wslpath -w ' .. path .. ')"'
-    end
-    return "xdg-open " .. path
+    return "open " .. path
   end
 
   local quickrun_config = vim.g.quickrun_config or {}
 
   if vim.fn.executable("pandoc") == 1 then
-    -- md2html が無い環境向けの素の html 出力フォールバック (mermaid / shiki 無し)
-    quickrun_config["markdown"] = { type = "markdown/pandoc" }
-
     quickrun_config["markdown/pandoc"] = {
       ["hook/cd/directory"] = "%S:p:h",
       outputter = "error",

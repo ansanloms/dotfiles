@@ -10,7 +10,6 @@ end
 require("ansanloms.singleton").setup()
 
 require("ansanloms.general")
-require("ansanloms.im")
 require("ansanloms.clipboard")
 
 require("ansanloms.mapping")
