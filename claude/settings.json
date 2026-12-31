@@ -45,7 +45,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "claude-statusline main",
+    "command": "agent-statusline claude",
     "padding": 0
   },
   "outputStyle": "persona",
