@@ -73,8 +73,6 @@
 
           (final: prev: { mw = final.callPackage ./nix/mw.nix { }; })
 
-          (final: prev: { sonarqube-cli = final.callPackage ./nix/sonarqube-cli.nix { }; })
-
           (final: prev: { gwscli = final.callPackage ./nix/gwscli.nix { }; })
 
           (final: prev: { moddable-sdk = final.callPackage ./nix/moddable-sdk.nix { }; })
@@ -155,6 +153,7 @@
             "gwscli"
             "platform-tools"
             "platforms"
+            "sonarqube-cli"
             "system-image-36-google_apis-x86_64"
           ];
       };
