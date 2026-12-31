@@ -7,7 +7,7 @@
 # 版付き URL もチェックサム一覧も無いため、version は x86_64 バイナリの
 # Last-Modified の日付から作った 0-unstable-YYYY-MM-DD を使う。
 #
-# 上流が更新されると fetchurl の hash が合わなくなる (dot_config/nix/gwscli/upgrade.sh で更新する)。
+# 上流が更新されると fetchurl の hash が合わなくなる (nix/gwscli/upgrade.sh で更新する)。
 #
 # 本体のライセンス表記は無く、ソースも非公開で、利用は Google APIs Terms of
 # Service に従う。そのため unfree として扱う。

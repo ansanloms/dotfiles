@@ -2,8 +2,8 @@
 # backlog-bee-cli を指定バージョン（省略時は npm レジストリの最新）へ更新する。
 #
 # 使い方:
-#   dot_config/nix/backlog-bee-cli/upgrade.sh           # 最新へ
-#   dot_config/nix/backlog-bee-cli/upgrade.sh 1.1.0     # 指定バージョンへ
+#   nix/backlog-bee-cli/upgrade.sh           # 最新へ
+#   nix/backlog-bee-cli/upgrade.sh 1.1.0     # 指定バージョンへ
 set -euo pipefail
 
 PKG="@nulab/bee"

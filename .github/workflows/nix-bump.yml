@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for s in dot_config/nix/*/upgrade.sh; do
+          for s in nix/*/upgrade.sh; do
             "$s"
           done
 
@@ -56,8 +56,8 @@ jobs:
         env:
           USER: runner
         run: |
-          nix build ./dot_config/nix#packages.x86_64-linux.default --impure --no-link --print-build-logs
-          nix build "./dot_config/nix#homeConfigurations.$USER.activationPackage" --impure --no-link --print-build-logs
+          nix build .#packages.x86_64-linux.default --impure --no-link --print-build-logs
+          nix build ".#homeConfigurations.$USER.activationPackage" --impure --no-link --print-build-logs
 
       - name: Commit and push
         if: steps.diff.outputs.changed == 'true'

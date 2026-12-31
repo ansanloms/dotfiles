@@ -46,7 +46,7 @@ do
   local css = vim.fs.joinpath(vim.fn.stdpath("data"), "pandoc", "markdown.css")
   local css_option = vim.fn.filereadable(css) == 1 and (" --css=" .. css) or ""
 
-  -- PATH 上に open があればそれを優先する。nix で配る自前コマンド (dot_config/nix/open/open.sh) で、
+  -- PATH 上に open があればそれを優先する。nix で配る自前コマンド (nix/open/open.sh) で、
   -- WSL・devcontainer・xdg の振り分けはそちらが持つ。
   -- open が無い環境向けのフォールバックのうち、WSL では Windows 側プログラムに Linux パスを
   -- 直接渡せないため wslpath で変換する。

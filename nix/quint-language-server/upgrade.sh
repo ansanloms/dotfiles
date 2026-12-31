@@ -2,8 +2,8 @@
 # quint-language-server を指定バージョン（省略時は npm レジストリの最新）へ更新する。
 #
 # 使い方:
-#   dot_config/nix/quint-language-server/upgrade.sh           # 最新へ
-#   dot_config/nix/quint-language-server/upgrade.sh 0.21.0     # 指定バージョンへ
+#   nix/quint-language-server/upgrade.sh           # 最新へ
+#   nix/quint-language-server/upgrade.sh 0.21.0     # 指定バージョンへ
 set -euo pipefail
 
 PKG="@informalsystems/quint-language-server"

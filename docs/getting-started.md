@@ -73,16 +73,16 @@ nix run nixpkgs#chezmoi -- apply
 ### 4. パッケージを導入する
 
 ```sh
-nix run home-manager/master -- switch --flake ~/.config/nix#$USER --impure
+nix run home-manager/master -- switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure
 ```
 
 `nix profile add` で導入済みの環境は、次の順で移行する。同じファイルを持つ 2 つの profile 要素が衝突して switch が失敗するため、旧エントリを先に外す。remove の後に switch が失敗するとログインシェルの zsh が profile から消えて新しい端末を起動できなくなるので、外す前にビルドが通ることを確かめる。switch が失敗したときは、開いたままのシェルから `/nix/var/nix/profiles/default/bin/nix profile rollback` を実行して戻す。
 
 ```sh
 chezmoi apply
-nix build ~/.config/nix#homeConfigurations.$USER.activationPackage --impure --no-link
+nix build ~/dev/github.com/ansanloms/dotfiles#homeConfigurations.$USER.activationPackage --impure --no-link
 nix profile remove nix
-nix run home-manager/master -- switch --flake ~/.config/nix#$USER --impure
+nix run home-manager/master -- switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure
 ```
 
 ### 5. Agent Skills を導入する
@@ -136,12 +136,10 @@ just upgrade
 
 `just upgrade` は `git pull` を実行しないので、リモートの変更は事前に手動で取り込む。
 
-`chezmoi apply` より先に `home-manager switch` すると nix が `~/.config/nix` 側に lock を書き、source と食い違う。
-
-flake input (skill の取得元を含む) は Dependabot が PR を出して `flake.lock` を上げる。PR をマージして pull したあとは `just upgrade` で足りる。手元で上げたい input があるときは、`nix flake update <input 名> --flake path:dot_config/nix` でその input だけを上げて `just upgrade` を実行する。input 名を省くと全 input が上がる。`dot_config/nix/flake.nix` の input を変えたときは、リポジトリ側で `nix flake lock path:dot_config/nix` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
+flake input (skill の取得元を含む) は Dependabot が PR を出して `flake.lock` を上げる。PR をマージして pull したあとは `just upgrade` で足りる。手元で上げたい input があるときは、`nix flake update <input 名>` でその input だけを上げて `just upgrade` を実行する。input 名を省くと全 input が上がる。`flake.nix` の input を変えたときは、`nix flake lock` を実行して `flake.lock` を更新してから `just upgrade` を実行する。
 
 ### skill の管理
 
 skill を足す・外すときは `packages.nix` の `agent-skill` の行を足す・消す。取り出し元のディレクトリに `SKILL.md` が無いと `nix build` が失敗する。
 
-repo を足すときは、`dot_config/nix/flake.nix` に `skills-<名前>` の input を 1 行足し、`flake.lock` に載せてから、`packages.nix` に行を足す。input に無い名前を `packages.nix` に書くと、input の追加を促すメッセージで評価が失敗する。
+repo を足すときは、`flake.nix` に `skills-<名前>` の input を 1 行足し、`flake.lock` に載せてから、`packages.nix` に行を足す。input に無い名前を `packages.nix` に書くと、input の追加を促すメッセージで評価が失敗する。

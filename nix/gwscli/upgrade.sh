@@ -4,7 +4,7 @@
 # 上流は同じ URL を上書きして配り、版付き URL が無い。そのため引数でのバージョン指定はできない。
 #
 # 使い方:
-#   dot_config/nix/gwscli/upgrade.sh
+#   nix/gwscli/upgrade.sh
 set -euo pipefail
 
 BASE_URL="https://dl.google.com/workspace-cli"

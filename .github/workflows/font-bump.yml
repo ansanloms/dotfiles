@@ -20,7 +20,7 @@ jobs:
           # 最後の step が main へ push するので資格情報を残す。
           persist-credentials: true
 
-      # chezmoi を dot_config/nix の flake.lock が固定する nixpkgs から引くため nix を入れる。
+      # chezmoi を flake.lock が固定する nixpkgs から引くため nix を入れる。
       # flakes / nix-command は既定で無効のため有効化する。
       - name: Install Nix
         uses: cachix/install-nix-action@v32.1.1
@@ -107,7 +107,7 @@ jobs:
         run: |
           set -euo pipefail
           tmp=$(mktemp -d)
-          nix shell --inputs-from path:dot_config/nix nixpkgs#chezmoi -c chezmoi -S "$PWD" -D "$tmp" apply --include=externals,dirs
+          nix shell --inputs-from . nixpkgs#chezmoi -c chezmoi -S "$PWD" -D "$tmp" apply --include=externals,dirs
           [ -n "$(find "$tmp/.local/share/fonts" -name '*.ttf' -print -quit)" ]
           [ -n "$(find "$tmp/.local/share/fonts" -name '*.otf' -print -quit)" ]
 

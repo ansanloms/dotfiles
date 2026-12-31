@@ -5,8 +5,8 @@
 # 配布される。そのため tag ではなく public の特定コミットに pin する。
 #
 # 使い方:
-#   dot_config/nix/moddable-sdk/upgrade.sh            # public HEAD へ
-#   dot_config/nix/moddable-sdk/upgrade.sh <commit>   # 指定コミットへ
+#   nix/moddable-sdk/upgrade.sh            # public HEAD へ
+#   nix/moddable-sdk/upgrade.sh <commit>   # 指定コミットへ
 set -euo pipefail
 
 REPO="https://github.com/Moddable-OpenSource/moddable.git"
