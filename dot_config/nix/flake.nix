@@ -6,6 +6,12 @@
 
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    # nixpkgs が unstable なので release ブランチではなく master を使う。
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     # タグで固定する。新しいタグが出ると、Dependabot が url のタグと lock を上げる PR を出す。
@@ -34,6 +40,7 @@
     inputs@{
       nixpkgs,
       nixpkgs-stable,
+      home-manager,
       llm-agents,
       discord-cli,
       ...
@@ -172,6 +179,15 @@
       packages.${system}.default = pkgs.buildEnv {
         name = "home-packages";
         paths = import ./packages.nix pkgs;
+      };
+
+      homeConfigurations.${builtins.getEnv "USER"} = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        modules = [ ./home.nix ];
+        extraSpecialArgs = {
+          user = builtins.getEnv "USER";
+          homeDirectory = builtins.getEnv "HOME";
+        };
       };
     };
 }

@@ -52,7 +52,12 @@ jobs:
       # 壊れた変更を main に流さないため build を gate にする。
       - name: Verify build
         if: steps.diff.outputs.changed == 'true'
-        run: nix build ./dot_config/nix#packages.x86_64-linux.default --impure --no-link --print-build-logs
+        # USER は flake の homeConfigurations の属性名になる。GitHub Actions の既定の環境変数には含まれないので明示する。
+        env:
+          USER: runner
+        run: |
+          nix build ./dot_config/nix#packages.x86_64-linux.default --impure --no-link --print-build-logs
+          nix build "./dot_config/nix#homeConfigurations.$USER.activationPackage" --impure --no-link --print-build-logs
 
       - name: Commit and push
         if: steps.diff.outputs.changed == 'true'
