@@ -1,5 +1,4 @@
--- Termux は OSC 52 の読み取りを実装していないので Termux:API を使う。
-vim.g.clipboard = vim.fn.executable("termux-clipboard-set") == 1 and "termux" or "osc52"
+vim.g.clipboard = "osc52"
 
 -- @todo https://github.com/neovim/neovim/issues/2325
 -- VimEnter 後に設定することで shada 復元時の OSC 52 copy 発火を防ぐ。

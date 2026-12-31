@@ -12,12 +12,12 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.expandtab = true
 
     -- oxfmt は --stdin-filepath のファイル名から parser を推定する。
-    if vim.fn.executable("npx") == 1 then
+    if vim.fn.executable("bunx") == 1 then
       local name = vim.api.nvim_buf_get_name(0)
       if name == "" then
         name = "stdin.json"
       end
-      vim.opt_local.formatprg = "npx --yes oxfmt@0.75.0 --stdin-filepath " .. vim.fn.shellescape(name)
+      vim.opt_local.formatprg = "bunx --silent oxfmt@0.75.0 --stdin-filepath " .. vim.fn.shellescape(name)
     end
   end,
 })

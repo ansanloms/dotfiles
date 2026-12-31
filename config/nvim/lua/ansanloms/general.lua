@@ -65,8 +65,6 @@ vim.opt.foldlevelstart = 99
 if vim.fn.executable("rg") == 1 then
   vim.opt.grepprg = "rg --vimgrep --no-heading"
   vim.opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
-elseif vim.fn.executable("ack") == 1 then
-  vim.opt.grepprg = "ack"
 end
 
 vim.opt.smartindent = true
