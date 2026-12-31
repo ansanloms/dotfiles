@@ -2,10 +2,9 @@
 list:
     @just --list
 
-# pull せずに dotfiles を適用する。引数は chezmoi apply へ渡す (例: --force で上書き確認を省く)。
+# pull せずに dotfiles を適用する。
 [linux]
-upgrade *flags:
-    chezmoi apply {{ flags }}
+upgrade:
     @# USER が未設定の環境 (Docker の既定等) では home-manager が unbound variable で落ちるので補う。
     export USER="${USER:-$(id -un)}" && home-manager switch --flake "{{ justfile_directory() }}#$USER" --impure
     just sync-skills

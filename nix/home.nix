@@ -5,6 +5,8 @@
   ...
 }:
 {
+  imports = [ ./files.nix ];
+
   home.username = user;
   home.homeDirectory = homeDirectory;
   home.stateVersion = "26.11";

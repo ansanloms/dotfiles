@@ -52,7 +52,7 @@ sudo usermod -aG docker "$USER"   # 再ログイン後に有効
 
 ## ログインシェルを zsh にする
 
-zsh は dotfiles の nix profile で入るため、[../getting-started.md](../getting-started.md) の手順 4 (パッケージの導入) まで済ませてから行う。
+zsh は dotfiles の nix profile で入るため、[../getting-started.md](../getting-started.md) の手順 3 (設定とパッケージの導入) まで済ませてから行う。
 
 ```bash
 echo "$HOME/.nix-profile/bin/zsh" | sudo tee -a /etc/shells

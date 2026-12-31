@@ -4,7 +4,7 @@
 
 OS ごとの初期設定は、[README.md](../README.md) の一覧にある手順で先に済ませる。
 
-Windows と Android の Termux には chezmoi で配らないため、手順はそれぞれ [setup/windows.md](setup/windows.md) と [setup/termux.md](setup/termux.md) にある。
+Windows と Android の Termux には配らないため、手順はそれぞれ [setup/windows.md](setup/windows.md) と [setup/termux.md](setup/termux.md) にある。
 
 ## 方針
 
@@ -53,39 +53,42 @@ mkdir -p ~/dev/github.com/ansanloms
 nix run nixpkgs#git -- clone https://github.com/ansanloms/dotfiles.git ~/dev/github.com/ansanloms/dotfiles
 ```
 
-### 3. chezmoi で設定を配る
+### 3. 設定とパッケージを導入する
 
-chezmoi 自身の設定 `~/.config/chezmoi/chezmoi.toml` は、リポジトリ直下の `.chezmoi.toml.tmpl` から `chezmoi init` が生成する。
-
-source に `.git` があるので clone はされず、config の生成だけ行われる。
+設定ファイルとフォントも home-manager が配る。初回は `~/.config/nix/nix.conf` がまだ無いので、`extra-substituters` が効くようリポジトリの `nix.conf` を直接読ませる。
 
 ```sh
-nix run nixpkgs#chezmoi -- --source ~/dev/github.com/ansanloms/dotfiles init
+NIX_USER_CONF_FILES=~/dev/github.com/ansanloms/dotfiles/dot_config/nix/nix.conf nix run home-manager/master -- switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure
 ```
 
-生成後は `--source` 無しでよい。差分を確認して適用する。
+chezmoi で設定を配った環境は、展開先に実ファイルが残っているため、次の順で移行する。
+
+1. `~/.config/nvim/lazy-lock.json` をリポジトリの `dot_config/nvim/` へ移す。`~/.config/nvim/lua/` の `work.lua`・`temp.lua` があれば同じく移す。
+2. 次を消す。skill は `.nix-managed` の無い既存ディレクトリがあると同期されず、unit は古いファイルが検索順で優先される。
+
+   ```sh
+   rm -rf ~/.claude/skills/review-loop ~/.agents/skills/review-loop
+   rm -f ~/.config/systemd/user/host-open.service ~/.config/systemd/user/claude-rc@.service
+   ```
+
+3. 衝突する既存ファイルを `*.hm-bak` に退避して switch する。
+
+   ```sh
+   home-manager switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure -b hm-bak
+   ```
+
+4. 確認後に `*.hm-bak` と `~/.local/share/fonts` 直下の旧フォントを消す。
+
+消した unit を有効にしていた場合は、[host-open](setup/host-open.md)・[Remote Control](setup/claude-remote-control.md) の「有効化」をやり直す。
+
+`nix profile add` で導入した環境は、3 の前にビルドが通ることを確かめてから旧エントリを外し、3 の `home-manager` は `nix run home-manager/master --` に読み替える。同じファイルを持つ 2 つの profile 要素が衝突して switch が失敗するためである。remove の後に switch が失敗するとログインシェルの zsh が profile から消えて新しい端末を起動できなくなる。そのときは、開いたままのシェルから `/nix/var/nix/profiles/default/bin/nix profile rollback` を実行して戻す。
 
 ```sh
-nix run nixpkgs#chezmoi -- diff
-nix run nixpkgs#chezmoi -- apply
-```
-
-### 4. パッケージを導入する
-
-```sh
-nix run home-manager/master -- switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure
-```
-
-`nix profile add` で導入済みの環境は、次の順で移行する。同じファイルを持つ 2 つの profile 要素が衝突して switch が失敗するため、旧エントリを先に外す。remove の後に switch が失敗するとログインシェルの zsh が profile から消えて新しい端末を起動できなくなるので、外す前にビルドが通ることを確かめる。switch が失敗したときは、開いたままのシェルから `/nix/var/nix/profiles/default/bin/nix profile rollback` を実行して戻す。
-
-```sh
-chezmoi apply
 nix build ~/dev/github.com/ansanloms/dotfiles#homeConfigurations.$USER.activationPackage --impure --no-link
 nix profile remove nix
-nix run home-manager/master -- switch --flake ~/dev/github.com/ansanloms/dotfiles#$USER --impure
 ```
 
-### 5. Agent Skills を導入する
+### 4. Agent Skills を導入する
 
 リポジトリ直下で実行する。
 
@@ -95,11 +98,11 @@ just sync-skills
 
 skill は `~/.claude/skills/<name>` と `~/.agents/skills/<name>` へコピーで配置する。skill の実行時の依存 (`node_modules` など) は nix では入れず、skill が自分で用意する。skill が `.gitignore` に挙げたファイルは同期で消さない。
 
-配置した skill のディレクトリには `.nix-managed` というファイルを置く。中身は `<input 名>:<path>` で、取得元ごとに異なる。この印は同期元 (`~/.nix-profile/share/agent-skills`) から無くなった skill を掃除するときに、消してよいディレクトリを見分けるためのものである。`packages.nix` から外した skill は、印があるので次の同期で消える。同期元に無い名前のディレクトリは、印が無ければ触れない (`review-loop` や `synced` など)。同期元にある skill と同名の symlink と、同名で印の無いディレクトリやファイルは、上書きせずに警告を出して飛ばす。
+配置した skill のディレクトリには `.nix-managed` というファイルを置く。中身は `<input 名>:<path>` で、取得元ごとに異なる。この印は同期元 (`~/.nix-profile/share/agent-skills`) から無くなった skill を掃除するときに、消してよいディレクトリを見分けるためのものである。`packages.nix` から外した skill は、印があるので次の同期で消える。同期元に無い名前のディレクトリは、印が無ければ触れない (`synced` など)。同期元にある skill と同名の symlink と、同名で印の無いディレクトリやファイルは、上書きせずに警告を出して飛ばす。
 
 ### コーディングエージェントの共通設定
 
-行動原則・口調・開発手順・review-loop は `dot_agents/` で編集する。`chezmoi apply` で Claude Code と Codex (既定の `~/.codex/AGENTS.md`) に反映し、新しいセッションを開く。ほかのツールには起動時の指示で「`~/.agents/AGENTS.md` を読み、参照先のルールに従う」と指定する。ホームのファイルを読める環境が必要。
+行動原則・口調・開発手順・review-loop は `dot_agents/` で編集する。`just upgrade` で Claude Code と Codex (既定の `~/.codex/AGENTS.md`) に反映し、新しいセッションを開く。ほかのツールには起動時の指示で「`~/.agents/AGENTS.md` を読み、参照先のルールに従う」と指定する。ホームのファイルを読める環境が必要。
 
 Codex では `$review-loop` で手順を指定できる。
 
@@ -112,11 +115,9 @@ Neovim から Claude / Codex のセッションへ選択範囲などを送信す
 - Moralerspace: Monaspace と IBM Plex Sans JP などを合成したプログラミング向けフォントで、SIL Open Font License 1.1。出典: [yuru7/moralerspace](https://github.com/yuru7/moralerspace)
 - Source Han Sans JP: 源ノ角ゴシックの日本語サブセット OTF で、SIL Open Font License 1.1。出典: [adobe-fonts/source-han-sans](https://github.com/adobe-fonts/source-han-sans)
 
-導入は chezmoi に任せる。`chezmoi apply` が `.chezmoiexternal.toml` に従って各フォントの zip を取得し、`~/.local/share/fonts` へ展開する。管理者権限は要らない。反映されなければ `fc-cache` を実行する。
+Moralerspace HWJPDOC は nixpkgs のパッケージ (`moralerspace-hwjpdoc`) から home-manager が `~/.local/share/fonts` に配り、版は nixpkgs の更新に追従する。反映されなければ `fc-cache` を実行する。
 
-バージョンはフォントごとに `.chezmoiexternal.toml` の `url` と `checksum.sha256` で固定している。GitHub Actions の `font-bump` workflow が latest release を見てこれらを書き換え、展開を検証したうえで main にコミットする。各機では `chezmoi apply --refresh-externals` で取り直す。
-
-手動で上げるときは新しい zip の SHA-256 を `sha256sum <zip>` で求め、同じ箇所を書き換える。
+Source Han Sans は Linux では配らない。
 
 ## 更新
 

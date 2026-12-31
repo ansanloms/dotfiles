@@ -90,7 +90,9 @@
             final: prev:
             let
               skills = final.callPackage "${inputs.skills-ansanloms}/nix/agent-skills.nix" {
-                sources = nixpkgs.lib.filterAttrs (name: _: nixpkgs.lib.hasPrefix "skills-" name) inputs;
+                sources = nixpkgs.lib.filterAttrs (name: _: nixpkgs.lib.hasPrefix "skills-" name) inputs // {
+                  skills-local = ./dot_agents;
+                };
               };
             in
             {
