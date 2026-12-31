@@ -1,10 +1,12 @@
 # 昇格していないシェルから実行する。昇格したシェルから実行すると securityContext の無い
 # resource もすべて昇格したプロセスで適用される。
 $schema: https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/2023/08/config/document.json
+
 metadata:
   winget:
     processor:
       identifier: dscv3
+
 resources:
 - type: Microsoft.WinGet/Package
   name: Microsoft.WSL
@@ -14,7 +16,6 @@ resources:
   metadata:
     winget:
       securityContext: elevated
-# Windows 11 標準の圧縮機能はパスワード付きアーカイブを扱えない。
 - type: Microsoft.WinGet/Package
   name: 7zip.7zip
   properties:
@@ -26,47 +27,9 @@ resources:
     id: AmanThanvi.noctty
     source: winget
 - type: Microsoft.WinGet/Package
-  name: ArashiVisionInc.Insta360Studio
-  properties:
-    id: ArashiVisionInc.Insta360Studio
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: Audacity.Audacity
-  properties:
-    id: Audacity.Audacity
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: DEVCOM.Lua
-  properties:
-    id: DEVCOM.Lua
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: Discord.Discord
-  properties:
-    id: Discord.Discord
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: FlorianHeidenreich.Mp3tag
-  properties:
-    id: FlorianHeidenreich.Mp3tag
-    source: winget
-  metadata:
-    winget:
-      securityContext: elevated
-- type: Microsoft.WinGet/Package
-  name: GIMP.GIMP
-  properties:
-    id: GIMP.GIMP
-    source: winget
-- type: Microsoft.WinGet/Package
   name: Git.Git
   properties:
     id: Git.Git
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: GitHub.cli
-  properties:
-    id: GitHub.cli
     source: winget
 - type: Microsoft.WinGet/Package
   name: Google.Chrome
@@ -74,50 +37,15 @@ resources:
     id: Google.Chrome
     source: winget
 - type: Microsoft.WinGet/Package
-  name: Google.ChromeRemoteDesktopHost
-  properties:
-    id: Google.ChromeRemoteDesktopHost
-    source: winget
-- type: Microsoft.WinGet/Package
   name: Google.GoogleDrive
   properties:
     id: Google.GoogleDrive
     source: winget
 - type: Microsoft.WinGet/Package
-  name: GuinpinSoft.MakeMKV
-  properties:
-    id: GuinpinSoft.MakeMKV
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: Kenkun.AviUtlExEdit2
-  properties:
-    id: Kenkun.AviUtlExEdit2
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: LLVM.LLVM
-  properties:
-    id: LLVM.LLVM
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: MPC-BE.MPC-BE
-  properties:
-    id: MPC-BE.MPC-BE
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: Microsoft.Coreutils
-  properties:
-    id: Microsoft.Coreutils
-    source: winget
-  metadata:
-    winget:
-      securityContext: elevated
-# dotfiles の PowerShell プロファイルは PowerShell 7 の場所に配る。
-- type: Microsoft.WinGet/Package
   name: Microsoft.PowerShell
   properties:
     id: Microsoft.PowerShell
     source: winget
-# winget の既定はユーザースコープ (%LOCALAPPDATA%\Microsoft\PowerToys)。
 - type: Microsoft.WinGet/Package
   name: Microsoft.PowerToys
   properties:
@@ -134,16 +62,6 @@ resources:
     id: Microsoft.WindowsTerminal
     source: winget
 - type: Microsoft.WinGet/Package
-  name: Mojang.MinecraftLauncher
-  properties:
-    id: Mojang.MinecraftLauncher
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: MoritzBunkus.MKVToolNix
-  properties:
-    id: MoritzBunkus.MKVToolNix
-    source: winget
-- type: Microsoft.WinGet/Package
   name: Mozilla.Firefox.DeveloperEdition
   properties:
     id: Mozilla.Firefox.DeveloperEdition
@@ -154,69 +72,26 @@ resources:
     id: Neovim.Neovim
     source: winget
 - type: Microsoft.WinGet/Package
-  name: OBSProject.OBSStudio
-  properties:
-    id: OBSProject.OBSStudio
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: PeterPawlowski.foobar2000
-  properties:
-    id: PeterPawlowski.foobar2000
-    source: winget
-  metadata:
-    winget:
-      securityContext: elevated
-- type: Microsoft.WinGet/Package
-  name: RaspberryPiFoundation.RaspberryPiImager
-  properties:
-    id: RaspberryPiFoundation.RaspberryPiImager
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: Tailscale.Tailscale
-  properties:
-    id: Tailscale.Tailscale
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: Upscayl.Upscayl
-  properties:
-    id: Upscayl.Upscayl
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: Valve.Steam
-  properties:
-    id: Valve.Steam
-    source: winget
-- type: Microsoft.WinGet/Package
   name: WinDirStat.WinDirStat
   properties:
     id: WinDirStat.WinDirStat
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: Xiph.FLAC
-  properties:
-    id: Xiph.FLAC
     source: winget
 - type: Microsoft.WinGet/Package
   name: dorssel.usbipd-win
   properties:
     id: dorssel.usbipd-win
     source: winget
-# インストーラはマシンスコープ。
 - type: Microsoft.WinGet/Package
   name: nathancorvussolis.corvusskk
   properties:
     id: nathancorvussolis.corvusskk
     source: winget
 - type: Microsoft.WinGet/Package
-  name: ojdkbuild.ojdkbuild
-  properties:
-    id: ojdkbuild.ojdkbuild
-    source: winget
-- type: Microsoft.WinGet/Package
   name: sharkdp.bat
   properties:
     id: sharkdp.bat
     source: winget
+
 # Microsoft.Windows/OptionalFeatureList は Microsoft Store 版の DSC では動かないのでスクリプトで書く。
 # 適用後に再起動が要る。
 # スクリプトは ASCII だけで書く。昇格した resource のスクリプトに日本語があると、
@@ -234,6 +109,7 @@ resources:
   metadata:
     winget:
       securityContext: elevated
+
 # Microsoft.Windows/Registry と Microsoft.Windows/Service は DSC 3.3.0 以降 winget が見つけられないので
 # スクリプトで書く (microsoft/winget-cli#6770)。
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
@@ -246,6 +122,8 @@ resources:
   metadata:
     winget:
       securityContext: elevated
+
+# Sudo の設定。
 # 3 はインラインモード (sudo config --enable normal)。
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: SudoInline
@@ -257,6 +135,8 @@ resources:
   metadata:
     winget:
       securityContext: elevated
+
+# UAC の設定。
 # 0 は管理者の昇格を確認なしで通す。
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: UacAdminConsentPrompt
@@ -268,6 +148,7 @@ resources:
   metadata:
     winget:
       securityContext: elevated
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: ExplorerShowHiddenFiles
   properties:
@@ -275,6 +156,7 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'Hidden', $null) -eq 1
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'Hidden', 1, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: ExplorerShowFileExtensions
   properties:
@@ -282,6 +164,7 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'HideFileExt', $null) -eq 0
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'HideFileExt', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: ExplorerItemCheckBoxes
   properties:
@@ -289,6 +172,7 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'AutoCheckSelect', $null) -eq 1
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'AutoCheckSelect', 1, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: TaskbarAlignLeft
   properties:
@@ -296,6 +180,7 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'TaskbarAl', $null) -eq 0
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'TaskbarAl', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: TaskbarHideWidgets
   properties:
@@ -303,6 +188,7 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'TaskbarDa', $null) -eq 0
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'TaskbarDa', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: TaskbarHideSearchBox
   properties:
@@ -310,6 +196,7 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search', 'SearchboxTaskbarMode', $null) -eq 0
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Search', 'SearchboxTaskbarMode', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: ClockShowSeconds
   properties:
@@ -317,6 +204,7 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'ShowSecondsInSystemClock', $null) -eq 1
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'ShowSecondsInSystemClock', 1, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: StartDisableRecentApps
   properties:
@@ -324,6 +212,7 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'Start_TrackProgs', $null) -eq 0
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced', 'Start_TrackProgs', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: AppsDarkMode
   properties:
@@ -331,6 +220,7 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', 'AppsUseLightTheme', $null) -eq 0
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', 'AppsUseLightTheme', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
   name: SystemDarkMode
   properties:
@@ -338,8 +228,9 @@ resources:
       [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', 'SystemUsesLightTheme', $null) -eq 0
     setScript: |-
       [Microsoft.Win32.Registry]::SetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize', 'SystemUsesLightTheme', 0, [Microsoft.Win32.RegistryValueKind]::DWord)
+
 - type: Microsoft.DSC.Transitional/WindowsPowerShellScript
-  name: ssh-agent
+  name: SshAgent
   properties:
     testScript: |-
       $s = Get-CimInstance Win32_Service -Filter "Name='ssh-agent'"
