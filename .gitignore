@@ -13,8 +13,8 @@ dot_config/nvim/lazy-lock.json
 dot_config/alacritty/os.toml
 dot_config/alacritty/empty_os.toml
 
-# このリポジトリの project 設定。追跡ファイルは無く、settings.local.json・jobs・worktrees 等のローカル専用。グローバル設定は dot_claude/。
+# このリポジトリの project 設定はローカル専用。グローバル設定は dot_claude/。
 /.claude/
 
-# nix build の成果物（store パスへの symlink）
+# nix build の成果物
 result

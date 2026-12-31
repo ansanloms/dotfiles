@@ -1,9 +1,7 @@
-# AI
 **/.claude/settings.local.json
 **/.claude/**/*.local.md
 **/.claude/plans/*
 
-# nvim
 **/.nvim
 **/.nvim.lua
 
