@@ -43,7 +43,6 @@ in
     "just".source = ../config/just;
     "nix/nix.conf".source = ../config/nix/nix.conf;
     "nvim".source = linkToRepo "config/nvim";
-    "starship.toml".source = ../config/starship.toml;
     "zellij".source = ../config/zellij;
   };
 }

@@ -115,11 +115,5 @@ in
       '';
       initExtra = wslSshAgent;
     };
-
-    starship = {
-      enable = true;
-      # zsh のプロンプトは config/zsh/prompt.zsh で組む。
-      enableZshIntegration = false;
-    };
   };
 }
