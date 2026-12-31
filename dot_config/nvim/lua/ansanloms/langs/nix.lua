@@ -1,4 +1,3 @@
--- Nixの設定
 local augroup_nix = vim.api.nvim_create_augroup("nix-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -10,7 +9,6 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 2
     vim.opt_local.expandtab = true
 
-    -- フォーマット指定
     if vim.fn.executable("nixfmt") == 1 then
       vim.opt_local.formatprg = "nixfmt"
     end

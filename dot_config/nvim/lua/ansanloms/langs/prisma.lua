@@ -1,4 +1,3 @@
--- Prismaの設定
 local augroup_prisma = vim.api.nvim_create_augroup("prisma-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

@@ -1,5 +1,5 @@
 # open が FIFO に書いた対象 (1 行 1 件) を受け取り、Windows 側の既定ハンドラで開く。
-# 受けた値は検査しない。パスは wslpath で変換し、URL (*://*) は無変換で渡す。
+# 受けた値は検査しない。
 # shebang と errexit nounset pipefail は writeShellApplication が付ける。
 
 fifo="${XDG_STATE_HOME:-$HOME/.local/state}/host-open/open.fifo"

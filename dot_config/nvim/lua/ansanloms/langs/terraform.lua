@@ -1,4 +1,3 @@
--- Terraformの設定
 local augroup_terraform = vim.api.nvim_create_augroup("terraform-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

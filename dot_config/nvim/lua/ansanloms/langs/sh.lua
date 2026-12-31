@@ -1,6 +1,3 @@
--- Shellスクリプトの設定
-
--- case文のインデント
 vim.g.sh_indent_case_labels = 1
 
 local augroup_sh = vim.api.nvim_create_augroup("sh-setting", { clear = true })

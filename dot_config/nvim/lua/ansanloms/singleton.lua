@@ -1,4 +1,3 @@
--- .config/nvim/lua/config/singleton.lua
 -- zellij 環境で Neovim を singleton として動作させる
 local zellij = require("zellij")
 
@@ -6,19 +5,17 @@ local M = {}
 
 M.config = {
   ignore_patterns = {
-    "^%-$", -- stdin
+    "^%-$",
     "%.tmp$",
     "%.diff$",
-    -- git
-    "COMMIT_EDITMSG$", -- git commit
-    "TAG_EDITMSG$", -- git tag -a
-    "MERGE_MSG$", -- git merge
-    "SQUASH_MSG$", -- git merge --squash
-    "EDIT_DESCRIPTION$", -- git branch --edit-description
-    "NOTES_EDITMSG$", -- git notes edit
-    "git%-rebase%-todo$", -- git rebase -i
-    "addp%-hunk%-edit%.diff$", -- git add -p (edit)
-    -- claude code
+    "COMMIT_EDITMSG$",
+    "TAG_EDITMSG$",
+    "MERGE_MSG$",
+    "SQUASH_MSG$",
+    "EDIT_DESCRIPTION$",
+    "NOTES_EDITMSG$",
+    "git%-rebase%-todo$",
+    "addp%-hunk%-edit%.diff$",
     "/tmp/claude%-prompt",
   },
 }
@@ -79,20 +76,16 @@ function M.setup()
     return
   end
 
-  -- ここからクライアント処理
   local args = vim.fn.argv()
 
-  -- 引数なし: 通常起動
   if #args == 0 then
     return
   end
 
-  -- ignore 対象が 1 つでもあれば通常起動
   for _, arg in ipairs(args) do
     if should_ignore(arg) then return end
   end
 
-  -- サーバーにファイルを送信して終了
   if send_to_server(socket_path, args) then
     vim.cmd("quit")
   end

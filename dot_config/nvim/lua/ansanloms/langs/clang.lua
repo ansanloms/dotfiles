@@ -1,4 +1,3 @@
--- C言語の設定
 local augroup_clang = vim.api.nvim_create_augroup("clang-setting", { clear = true })
 
 vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {

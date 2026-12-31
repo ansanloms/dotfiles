@@ -1,13 +1,7 @@
 #!/usr/bin/env bash
 # kotlin-lsp を指定バージョン（省略時は GitHub の最新リリース）へ更新する。
 #
-# 処理内容:
-#   1. 対象バージョンを決定（引数 or GitHub releases の latest tag）
-#   2. system ごとの tar.gz の .sha256 を取得し SRI に変換
-#   3. kotlin-lsp.nix の version / system 別 hash を反映
-#
 # tar.gz 本体（約 375 MB）は落とさない。
-# git add / home-manager switch は行わない。完了後に git diff で確認し、手動で反映すること。
 #
 # 使い方:
 #   dot_config/nix/kotlin-lsp/upgrade.sh             # 最新へ
@@ -56,7 +50,6 @@ set_nix_system_hash() {
   fi
 }
 
-# 1. 対象バージョンを決定（tag は `kotlin-lsp/v<version>`）
 if [ -n "${1:-}" ]; then
   version="$1"
 else
@@ -69,7 +62,7 @@ if [ -z "$version" ] || [[ "$version" == */* ]]; then
 fi
 echo "対象バージョン: ${version}"
 
-# 2. system ごとの .sha256 を取得し SRI に変換（形式は `<hex> *<filename>`）
+# .sha256 の形式は `<hex> *<filename>`。
 declare -A hashes=()
 for system in "${!SUFFIXES[@]}"; do
   file="kotlin-server-${version}${SUFFIXES[$system]}.tar.gz"
@@ -83,14 +76,7 @@ for system in "${!SUFFIXES[@]}"; do
   echo "${system}: ${hashes[$system]}"
 done
 
-# 3. kotlin-lsp.nix へ反映
 set_nix_string "$nix_path" version "$version"
 for system in "${!hashes[@]}"; do
   set_nix_system_hash "$nix_path" "$system" "${hashes[$system]}"
 done
-
-echo
-echo "更新完了。git diff で確認し、問題なければ反映:"
-echo "  git add dot_config/nix/kotlin-lsp.nix"
-echo "  chezmoi apply"
-echo "  home-manager switch --flake ~/.config/nix#\$USER --impure"

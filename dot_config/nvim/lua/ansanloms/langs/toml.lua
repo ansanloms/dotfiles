@@ -1,4 +1,3 @@
--- TOMLの設定
 local augroup_toml = vim.api.nvim_create_augroup("toml-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

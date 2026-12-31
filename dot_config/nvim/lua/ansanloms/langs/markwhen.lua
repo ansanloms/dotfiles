@@ -1,4 +1,3 @@
--- markwhen の設定
 vim.filetype.add({
   extension = {
     mw = "markwhen",

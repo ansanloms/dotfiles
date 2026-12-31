@@ -40,7 +40,7 @@ locale -a
 
 ## Docker Engine
 
-ツールは原則 Nix で入れるが、Docker Engine は例外として pacman で入れる。root で常駐するデーモンと systemd ユニットが本体で、NixOS 以外では Nix でシステムサービスを管理できないため。
+NixOS 以外では Nix でシステムサービスを管理できないため、Docker Engine は pacman で入れる。
 
 ```bash
 sudo pacman -S docker docker-buildx docker-compose
@@ -52,7 +52,7 @@ sudo usermod -aG docker "$USER"   # 再ログイン後に有効
 
 ## ログインシェルを zsh にする
 
-zsh は dotfiles の nix profile で入るため、[../getting-started.md](../getting-started.md) の手順 4 (パッケージの導入) まで済ませてから行う。Nix の zsh を `/etc/shells` に登録して `chsh` する。
+zsh は dotfiles の nix profile で入るため、[../getting-started.md](../getting-started.md) の手順 4 (パッケージの導入) まで済ませてから行う。
 
 ```bash
 echo "$HOME/.nix-profile/bin/zsh" | sudo tee -a /etc/shells
@@ -63,4 +63,4 @@ chsh -s "$HOME/.nix-profile/bin/zsh"
 
 ## 次の手順
 
-Nix の導入から dotfiles の適用までは [../getting-started.md](../getting-started.md) に進む。ログインシェルの切り替えは上記のとおりその後に戻って行う。
+Nix の導入から dotfiles の適用までは [../getting-started.md](../getting-started.md) に進む。

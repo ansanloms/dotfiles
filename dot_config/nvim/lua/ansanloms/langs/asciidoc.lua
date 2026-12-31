@@ -1,4 +1,3 @@
--- AsciiDocの設定
 local augroup_asciidoc = vim.api.nvim_create_augroup("asciidoc-setting", { clear = true })
 
 vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {

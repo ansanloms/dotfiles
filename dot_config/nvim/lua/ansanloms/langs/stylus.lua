@@ -1,4 +1,3 @@
--- Stylusの設定
 local augroup_stylus = vim.api.nvim_create_augroup("stylus-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

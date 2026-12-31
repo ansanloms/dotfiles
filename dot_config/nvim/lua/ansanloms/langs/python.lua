@@ -1,4 +1,3 @@
--- Pythonの設定
 local augroup_python = vim.api.nvim_create_augroup("python-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

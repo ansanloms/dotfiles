@@ -1,12 +1,7 @@
--- zellij 低レベル API。
---
--- nvim 設定内で zellij に依存する処理 (セッション検出 / socket パス導出 /
--- `zellij action` 実行 / ペイン操作) をここに集約する。
--- 各機能 (ai-agent 等) や singleton はこのモジュールを経由して zellij へ触る。
+-- zellij に依存する処理はこのモジュールに集約する。
 
 local M = {}
 
--- 現在の zellij セッション名。zellij 外なら nil。
 function M.session_name()
   local name = vim.env.ZELLIJ_SESSION_NAME
   if name == nil or name == "" then
@@ -15,14 +10,11 @@ function M.session_name()
   return name
 end
 
--- zellij セッション内で動いているか。
 function M.in_session()
   return (vim.env.ZELLIJ or "") ~= ""
 end
 
--- layout の `nvim --listen ...` に対応する nvim の listen アドレス。zellij 外なら nil。
--- Linux / macOS は unix socket (/tmp/nvim-<セッション名>.sock)、
--- Windows は named pipe (\\.\pipe\nvim-<セッション名>)。
+-- layout の `nvim --listen ...` に対応する nvim の listen アドレス。
 function M.nvim_socket_path()
   local name = M.session_name()
   if not name then
@@ -34,7 +26,6 @@ function M.nvim_socket_path()
   return "/tmp/nvim-" .. name .. ".sock"
 end
 
--- zellij action <args...> を同期実行し、vim.system の結果テーブルを返す。
 function M.action(args)
   local cmd = { "zellij", "action" }
   vim.list_extend(cmd, args)
@@ -99,12 +90,11 @@ function M.find_pane(titles)
   return target
 end
 
--- bracketed paste でテキストを投入する (改行を本文として扱う)。
+-- 改行を Enter ではなく本文として送るため、bracketed paste を使う。
 function M.paste(id, text)
   return M.action({ "paste", "--pane-id", id, "--", text })
 end
 
--- 生バイト列を送る。例: M.write(id, 13) で CR (Enter)。
 function M.write(id, ...)
   local args = { "write", "--pane-id", id }
   for _, byte in ipairs({ ... }) do

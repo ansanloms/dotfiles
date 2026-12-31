@@ -1,4 +1,3 @@
--- JavaScriptの設定
 local augroup_javascript = vim.api.nvim_create_augroup("javascript-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

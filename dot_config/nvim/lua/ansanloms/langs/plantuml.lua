@@ -1,4 +1,3 @@
--- PlantUMLの設定
 local augroup_plantuml = vim.api.nvim_create_augroup("plantuml-setting", { clear = true })
 
 vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
@@ -20,14 +19,12 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- quickrun - plantuml
 if vim.fn.executable("plantuml") == 1 then
   local quickrun_config = vim.g.quickrun_config or {}
   quickrun_config["plantuml"] = {
     type = "plantuml/svg",
   }
 
-  -- svg 出力
   quickrun_config["plantuml/svg"] = {
     ["hook/cd/directory"] = "%S:p:h",
     outputter = "browser",

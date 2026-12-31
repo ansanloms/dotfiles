@@ -99,11 +99,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798526466,
-        "narHash": "sha256-lQQpjU4GsiFj+jsCiTn3hmOQe3ViYuB/1702+7zBO0g=",
+        "lastModified": 1798603979,
+        "narHash": "sha256-uYNxu3HWOX0GzMJNvDzgvmCrnIJzj2/y29p1T5or6q0=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "22ff4c1823e70eab4fa84be7f6c0ad61d11d38ee",
+        "rev": "d4e4fd67b8c300be9b78c478fc98297132bc0f2f",
         "type": "github"
       },
       "original": {
@@ -130,11 +130,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1798433153,
-        "narHash": "sha256-QrYslaqZivGIsnmrhSal4Jb/S4zR0DQvNH4F2uDWxG0=",
+        "lastModified": 1798525466,
+        "narHash": "sha256-AV/dLwfn0HGrHFC0+CuFF8jTvdygZOooMIMN8dcycwc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684",
+        "rev": "2b3e32f383b898dd2d63f0133062d3f176925674",
         "type": "github"
       },
       "original": {
@@ -175,11 +175,11 @@
     "skills-ansanloms": {
       "flake": false,
       "locked": {
-        "lastModified": 1798378769,
-        "narHash": "sha256-n/gBSazpLRXVEapMU6CXe6IS9BE5FHVW/A2+Q5PCNa0=",
+        "lastModified": 1798605499,
+        "narHash": "sha256-i0ZY7htIRW8emRWXJXEPZToEdl2nbJ7i7HyQ7nL2Xt0=",
         "owner": "ansanloms",
         "repo": "skills",
-        "rev": "13555f097287e7f94a86c1429aa7784b270c258d",
+        "rev": "28e8554eb0079fc079fd4c3eb23680edc1c95d2f",
         "type": "github"
       },
       "original": {

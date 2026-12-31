@@ -3,23 +3,18 @@ return {
   version = "1.*",
   config = function()
     require("blink.cmp").setup({
-      -- fuzzy matcher 設定
       fuzzy = {
         implementation = "prefer_rust_with_warning",
       },
 
-      -- スニペット設定（vim-vsnip を使用）
       snippets = {
         preset = "vsnip",
       },
 
-      -- キーマッピング
       keymap = {
         preset = "none",
         ["<C-p>"] = { "select_prev", "fallback" },
         ["<C-n>"] = { "select_next", "fallback" },
-        --["<C-k>"] = { "select_prev", "fallback" },
-        --["<C-j>"] = { "select_next", "fallback" },
         ["<Up>"] = { "select_prev", "fallback" },
         ["<Down>"] = { "select_next", "fallback" },
         ["<C-l>"] = { "show", "fallback" },
@@ -28,7 +23,6 @@ return {
         ["<Space>"] = {} -- Required: skkelua に Space を渡す
       },
 
-      -- 補完ソース
       sources = {
         default = function()
           -- skkelua 有効中は blink を黙らせ、skkelua 組み込みの補完メニューに任せる。
@@ -45,24 +39,20 @@ return {
                 local col = context.bounds.start_col - (context.bounds.length == 0 and 1 or 0)
                 local before = context.line:sub(1, col)
 
-                -- ./ や ../ で始まるパスはバッファのディレクトリ起点
                 if before:match('%./$') or before:match('%.%./$') then
                   return vim.fn.expand(('#%d:p:h'):format(context.bufnr))
                 end
 
-                -- それ以外（/ 含む）は pwd 起点
                 return vim.fn.getcwd()
               end,
               -- / をルート(/)ではなく get_cwd() 起点にする
               ignore_root_slash = true,
-              -- ドットファイル（隠しファイル）を補完候補に表示する
               show_hidden_files_by_default = true,
             },
           },
         },
       },
 
-      -- 補完メニュー設定
       completion = {
         ghost_text = {
           enabled = true,
@@ -72,7 +62,6 @@ return {
         },
       },
 
-      -- シグネチャヘルプ（トリガー文字で自動表示）
       signature = {
         enabled = true,
         trigger = {

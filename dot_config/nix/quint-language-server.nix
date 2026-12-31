@@ -1,7 +1,5 @@
 # @informalsystems/quint-language-server (Quint の言語サーバ) の npm パッケージ。
-# nixpkgs 未収録。上流は npm でのみ配布するため、
-# 自前の package.json + package-lock.json を src にして buildNpmPackage で node_modules を再現する。
-# 本体はビルド済みの純 JS (out/src/server.js) でビルド不要。
+# nixpkgs 未収録。上流は npm でのみ配布する。
 {
   lib,
   buildNpmPackage,
@@ -23,7 +21,6 @@ buildNpmPackage {
   # language server 自体は tar を使わない。
   # 上流の quint が tar 8 以上を要求するようになったら override を外す。
 
-  # npm 依存は importNpmLock が package-lock.json の integrity から取得する。
   # npmDepsHash を持たないので、lockfile だけが変わっても (dependabot 等) そのままビルドできる。
   npmDeps = importNpmLock { npmRoot = ./quint-language-server; };
   npmConfigHook = importNpmLock.npmConfigHook;
@@ -38,8 +35,6 @@ buildNpmPackage {
 
   nativeBuildInputs = [ makeWrapper ];
 
-  # npmConfigHook が node_modules を $PWD/node_modules へ展開した後、
-  # それを $out/lib/$pname/node_modules にコピーし、実バイナリを wrapper で公開する。
   # 自前 installPhase を書く derivation 同士では $out/lib/node_modules への平坦展開が
   # buildEnv で衝突するため、パッケージ名付きディレクトリに分離する。
   installPhase = ''

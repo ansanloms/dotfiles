@@ -6,9 +6,9 @@ devcontainer の中で `open` を実行したとき、WSL 側の受け口に対�
 
 ## 前提
 
-dotfiles は適用済みとする。unit は chezmoi が `~/.config/systemd/user/host-open.service` に配る。コンテナ側にも nix profile を入れておく。
+dotfiles は適用済みとする。コンテナ側にも nix profile を入れておく。
 
-- `open` と `host-open-listen` は nix profile に入る。`just upgrade` で nix profile を更新してから使う (WSL 側とコンテナ側の両方)。
+- `just upgrade` で nix profile を更新してから使う (WSL 側とコンテナ側の両方)。
 - コンテナのユーザと WSL のユーザの uid が一致していること。受け口はディレクトリを 700、FIFO を 600 で作るため、uid が違うと書けない。
 
 ## linger
@@ -21,8 +21,6 @@ dotfiles は適用済みとする。unit は chezmoi が `~/.config/systemd/user
 systemctl --user daemon-reload
 systemctl --user enable --now host-open.service
 ```
-
-受け口は起動時に `~/.local/state/host-open/open.fifo` を作る。
 
 ## devcontainer 側の mount
 

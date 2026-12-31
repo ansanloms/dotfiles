@@ -19,7 +19,6 @@ if [ -z "$profiles" ]; then
   exit 1
 fi
 
-# preview は設定ファイルから該当セクション (default は [default]、それ以外は [profile <name>]) を抜き出す。
 # {} は fzf がクォート済みで展開するので、profile 名に空白があっても壊れない。
 # shellcheck disable=SC2016
 selected=$(printf '%s\n' "$profiles" | fzf \

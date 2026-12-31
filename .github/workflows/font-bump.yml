@@ -1,12 +1,10 @@
 name: font bump
 
-# .chezmoiexternal.toml の 2 フォントについて GitHub Releases の latest を引き、
-# url と checksum.sha256 を書き換え、chezmoi apply で展開を検証したうえで直接 main へコミットする。
-# 適用はローカルで行う (chezmoi apply --refresh-externals)。
+# 適用はローカルで行う。
 
 on:
   schedule:
-    - cron: "0 8 * * 1" # 毎週月曜 08:00 UTC (17:00 JST)
+    - cron: "0 8 * * 1"
   workflow_dispatch:
 
 permissions: {}
@@ -22,8 +20,8 @@ jobs:
           # 最後の step が main へ push するので資格情報を残す。
           persist-credentials: true
 
-      # chezmoi は nix shell --inputs-from で dot_config/nix の flake.lock が固定する nixpkgs から引くため、
-      # upstream nix を入れる。flakes / nix-command は既定で無効のため extra_nix_config で有効化する。
+      # chezmoi を dot_config/nix の flake.lock が固定する nixpkgs から引くため nix を入れる。
+      # flakes / nix-command は既定で無効のため有効化する。
       - name: Install Nix
         uses: cachix/install-nix-action@v32.1.1
         with:
@@ -104,7 +102,6 @@ jobs:
           fi
 
       # 壊れた url / checksum を main に流さないため、実際に chezmoi で展開できることを gate にする。
-      # 失敗で job が止まり commit は skip。
       - name: Verify extraction
         if: steps.diff.outputs.changed == 'true'
         run: |

@@ -31,7 +31,7 @@ locale -a
 
 ## Docker Engine
 
-ツールは原則 Nix で入れるが、Docker Engine は例外として Docker 公式の apt リポジトリから入れる。root で常駐するデーモンと systemd ユニットが本体で、NixOS 以外では Nix でシステムサービスを管理できないため。手順は [Docker の公式手順](https://docs.docker.com/engine/install/ubuntu/) に従う。
+NixOS 以外では Nix でシステムサービスを管理できないため、Docker Engine は Docker 公式の apt リポジトリから入れる。手順は [Docker の公式手順](https://docs.docker.com/engine/install/ubuntu/) に従う。
 
 ```bash
 sudo apt update
@@ -58,7 +58,7 @@ Ubuntu では Docker のサービスが起動時に立ち上がる設定で入�
 
 ## ログインシェルを zsh にする
 
-zsh は dotfiles の nix profile で入るため、[../getting-started.md](../getting-started.md) の手順 4 (パッケージの導入) まで済ませてから行う。Nix の zsh を `/etc/shells` に登録して `chsh` する。
+zsh は dotfiles の nix profile で入るため、[../getting-started.md](../getting-started.md) の手順 4 (パッケージの導入) まで済ませてから行う。
 
 ```bash
 echo "$HOME/.nix-profile/bin/zsh" | sudo tee -a /etc/shells
@@ -71,4 +71,4 @@ chsh -s "$HOME/.nix-profile/bin/zsh"
 
 ## 次の手順
 
-Nix の導入から dotfiles の適用までは [../getting-started.md](../getting-started.md) に進む。ログインシェルの切り替えは上記のとおりその後に戻って行う。
+Nix の導入から dotfiles の適用までは [../getting-started.md](../getting-started.md) に進む。

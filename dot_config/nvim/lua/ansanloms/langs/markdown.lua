@@ -1,4 +1,3 @@
--- Markdownの設定
 local augroup_markdown = vim.api.nvim_create_augroup("markdown-setting", { clear = true })
 
 vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
@@ -18,7 +17,7 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.softtabstop = 2
     vim.opt_local.expandtab = true
 
-    -- フォーマット指定。oxfmt は --stdin-filepath のファイル名から parser を推定する。
+    -- oxfmt は --stdin-filepath のファイル名から parser を推定する。
     -- 散文の折り返しは oxfmt の proseWrap 既定 (preserve) に任せる。
     if vim.fn.executable("npx") == 1 then
       local name = vim.api.nvim_buf_get_name(0)
@@ -43,13 +42,10 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- quickrun - markdown
 do
-  -- ユーザ CSS の置き場。在るときだけ --css を渡す (md2html / pandoc 共通)。
   local css = vim.fs.joinpath(vim.fn.stdpath("data"), "pandoc", "markdown.css")
   local css_option = vim.fn.filereadable(css) == 1 and (" --css=" .. css) or ""
 
-  -- 生成した HTML を OS 既定のブラウザで開くコマンド。open-browser.vim には依存しない。
   -- PATH 上に open があればそれを優先する。nix で配る自前コマンド (dot_config/nix/open/open.sh) で、
   -- WSL・devcontainer・xdg の振り分けはそちらが持つ。
   -- open が無い環境向けのフォールバックのうち、WSL では Windows 側プログラムに Linux パスを
@@ -83,7 +79,6 @@ do
         .. browser_command("%s.html"),
     }
 
-    -- slidy 出力
     quickrun_config["markdown/pandoc-slidy"] = {
       ["hook/cd/directory"] = "%S:p:h",
       outputter = "error",
@@ -94,14 +89,12 @@ do
         .. browser_command("%s.html"),
     }
 
-    -- Word docx 出力
     quickrun_config["markdown/pandoc-docx"] = {
       ["hook/cd/directory"] = "%S:p:h",
       outputter = "null",
       exec = "pandoc %s --standalone --self-contained --from markdown --to=docx --toc-depth=6 --highlight-style=zenburn --output=%s.docx",
     }
 
-    -- 単一 markdown 出力
     quickrun_config["markdown/pandoc-self-contained"] = {
       ["hook/cd/directory"] = "%S:p:h",
       ["outputter/buffer/filetype"] = "markdown",
@@ -111,7 +104,7 @@ do
   end
 
   if vim.fn.executable("md2html") == 1 then
-    -- 主経路: md2html (Bun standalone バイナリ。shiki + mermaid 内蔵)。pandoc より優先する。
+    -- md2html (shiki + mermaid 内蔵) は pandoc より優先する。
     quickrun_config["markdown"] = { type = "markdown/md2html" }
 
     quickrun_config["markdown/md2html"] = {

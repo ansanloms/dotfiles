@@ -1,4 +1,3 @@
--- CSVの設定
 local augroup_csv = vim.api.nvim_create_augroup("csv-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {

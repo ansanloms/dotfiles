@@ -15,7 +15,7 @@ Android の Termux に dotfiles を導入する手順。他の OS 向けの導�
 pkg install git gh chezmoi zsh sheldon starship neovim tree-sitter zellij tmux ripgrep fzf eza jq just curl openssh unzip less termux-api
 ```
 
-`packages.nix` のうち、自作の nix パッケージ (`git-worktree-select`・`agent-skills-sync` 等) と Agent Skills は Termux では入らない。
+`packages.nix` のうち、自作の nix パッケージと Agent Skills は Termux では入らない。
 
 ## clone する
 
@@ -44,7 +44,7 @@ chsh -s zsh
 
 ## フォント
 
-`chezmoi apply` が Moralerspace Krypton の Regular を `~/.termux/font.ttf` に置く。続けて `run_onchange_after_reload-termux-font.sh` が `termux-reload-settings` を実行する。反映されるのは Termux が前面にあるときだけなので、反映されなければ Termux を前面にして `termux-reload-settings` を実行する。
+フォントが反映されるのは Termux が前面にあるときだけなので、反映されなければ Termux を前面にして `termux-reload-settings` を実行する。
 
 ## 更新
 

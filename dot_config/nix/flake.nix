@@ -1,26 +1,20 @@
 {
   description = "User package environment";
 
-  # inputs: この flake が依存する外部ソースを定義。
   inputs = {
-    # nixpkgs: パッケージリポジトリ。nixos-unstable は最新パッケージが入るチャンネル。
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # nixpkgs-stable: unstable で build が壊れているパッケージの退避先。対象と理由は overlay 側のコメントを参照。
-    # unstable 側で直ったらその項目を overlay から外し、overlay で pkgsStable を参照する項目が全て外れたらこの input も削除する。
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    # home-manager: packages.nix の導入に使う。nixpkgs が unstable なので release ブランチではなく master を使う。
+    # nixpkgs が unstable なので release ブランチではなく master を使う。
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # llm-agents: Claude Code を含む AI コーディングエージェント群を配布する flake (numtide、毎日自動更新)。
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # discord-cli: 自前の Discord CLI (discord コマンド)。版はタグで固定する。新しいタグが出ると、Dependabot が url のタグと lock を上げる PR を出す。
-    # nixpkgs は follows で揃える。
+    # タグで固定する。新しいタグが出ると、Dependabot が url のタグと lock を上げる PR を出す。
     discord-cli = {
       url = "github:ansanloms/discord-cli/0.0.2";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -42,7 +36,6 @@
     };
   };
 
-  # outputs: inputs を受け取り、この flake が提供するものを定義する。
   outputs =
     inputs@{
       nixpkgs,
@@ -53,7 +46,6 @@
       ...
     }:
     let
-      # builtins.currentSystem: 実行環境のアーキテクチャ (例: "x86_64-linux")。
       system = builtins.currentSystem;
 
       pkgsStable = import nixpkgs-stable { inherit system; };
@@ -61,59 +53,39 @@
       pkgs = import nixpkgs {
         inherit system;
         overlays = [
-          # llm-agents の claude-code (prebuilt) と codex で nixpkgs 版を上書きする。
           # upstream は overlays 出力を廃止し packages.<system> のみ公開のため、そこから注入する。
           # codex はソースビルドの derivation で、ビルド済みの出力は cache.numtide.com から取得する (nix.conf と CI の extra-substituters)。
           (final: prev: { inherit (llm-agents.packages.${system}) claude-code codex; })
 
-          # 自前の discord-cli (Discord REST API を操作する CLI。discord コマンド) を input の packages から注入する。
           (final: prev: { discord-cli = discord-cli.packages.${system}.default; })
 
-          # 自前配布の claude-statusline (Claude Code の statusline レンダラ) を callPackage で注入する。
           (final: prev: { claude-statusline = final.callPackage ./claude-statusline.nix { }; })
 
-          # 自前配布の md2html (markdown → 自己完結 HTML 変換 CLI) を callPackage で注入する。
           (final: prev: { md2html = final.callPackage ./md2html.nix { }; })
 
-          # リポジトリ内の shell スクリプト git-worktree-select (fzf で worktree を選ぶ) を callPackage で注入する。
           (final: prev: { git-worktree-select = final.callPackage ./git-worktree-select.nix { }; })
 
-          # リポジトリ内の shell スクリプト aws-login-select (fzf で AWS profile を選んで aws login) を callPackage で注入する。
           (final: prev: { aws-login-select = final.callPackage ./aws-login-select.nix { }; })
 
-          # リポジトリ内の shell スクリプト host-open (バイナリ名は open。WSL では直接、devcontainer では FIFO 経由で Windows 側の既定ハンドラで開く。どちらでもなく xdg-open がある環境では xdg-open に渡す) を callPackage で注入する。
           (final: prev: { host-open = final.callPackage ./open.nix { }; })
 
-          # リポジトリ内の shell スクリプト host-open-listen (open が FIFO に書いた対象を Windows 側の既定ハンドラで開く) を callPackage で注入する。
           (final: prev: { host-open-listen = final.callPackage ./host-open-listen.nix { }; })
 
-          # nixpkgs 未収録の backlog-bee-cli (Backlog CLI の bee コマンド) を callPackage で注入する。
           # nixpkgs の `bee` は別物 (ethersphere/bee) のため attribute 名を分けている。
           (final: prev: { backlog-bee-cli = final.callPackage ./backlog-bee-cli.nix { }; })
 
-          # nixpkgs 未収録の quint-language-server (Quint の言語サーバ) を callPackage で注入する。
           (final: prev: { quint-language-server = final.callPackage ./quint-language-server.nix { }; })
 
-          # nixpkgs の mw (markwhen の CLI) は 2023-08-04 のソースで現行記法を解釈しないため、
-          # 上流 HEAD を自前でビルドする derivation で差し替える。
           (final: prev: { mw = final.callPackage ./mw.nix { }; })
 
-          # nixpkgs 未収録の sonarqube-cli (sonar コマンド) を callPackage で注入する。
           (final: prev: { sonarqube-cli = final.callPackage ./sonarqube-cli.nix { }; })
 
-          # nixpkgs 未収録の gwscli (Google Workspace の公式 CLI) を callPackage で注入する。
-          # nixpkgs の `gws` は別物 (コミュニティ管理の googleworkspace/cli)。
           (final: prev: { gwscli = final.callPackage ./gwscli.nix { }; })
 
-          # nixpkgs 未収録の Moddable SDK CLI ツール (mcconfig 等) を callPackage で注入する。
           (final: prev: { moddable-sdk = final.callPackage ./moddable-sdk.nix { }; })
 
-          # nixpkgs 未収録の JetBrains 公式 Kotlin LSP (kotlin-lsp) を callPackage で注入する。
           (final: prev: { kotlin-lsp = final.callPackage ./kotlin-lsp.nix { }; })
 
-          # Agent Skills の導入 (agent-skill: packages.nix で skill 1 件を宣言する関数) と、
-          # 指定先への同期 (agent-skills-sync) を注入する。取得元は名前が skills- で始まる input。
-          # 仕組み自体 (nix/agent-skills.nix) は skills-ansanloms (ansanloms/skills) から取り込む。
           (
             final: prev:
             let

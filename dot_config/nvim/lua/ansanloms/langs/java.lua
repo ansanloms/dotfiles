@@ -1,7 +1,5 @@
--- Javaの設定
 vim.g.java_highlight_all = 1
 
--- quickrun - java
 local quickrun_config = vim.g.quickrun_config or {}
 quickrun_config["java"] = {
   ["hook/cd/directory"] = "%S:p:h",

@@ -1,11 +1,10 @@
 name: nix bump
 
-# 自前 derivation の version・ハッシュ・lockfile を更新し、
-# ビルド検証のうえ直接 main へコミットする。適用はローカルで行う (chezmoi apply の後に home-manager switch --flake ~/.config/nix#$USER --impure)。
+# 適用はローカルで行う。
 
 on:
   schedule:
-    - cron: "0 7 * * *" # 毎日 07:00 UTC (16:00 JST)
+    - cron: "0 7 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -21,8 +20,7 @@ jobs:
           # 最後の step が main へ push するので資格情報を残す。
           persist-credentials: true
 
-      # upstream nix を使う (Determinate Nix から移行済み)。flakes / nix-command は
-      # 既定で無効のため extra_nix_config で有効化する。
+      # flakes / nix-command は upstream nix の既定で無効のため有効化する。
       # llm-agents の codex はソースビルドせず cache.numtide.com から取得する。
       - name: Install Nix
         uses: cachix/install-nix-action@v32.1.1
@@ -33,7 +31,7 @@ jobs:
             extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
 
       - name: Bump self-built packages
-        # claude-statusline / md2html / sonarqube-cli の upgrade.sh が gh で最新タグや Release 資産を引くため GH_TOKEN が必要。
+        # upgrade.sh が gh で最新タグや Release 資産を引くため GH_TOKEN が必要。
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -51,7 +49,7 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # 壊れた変更を main に流さないため build を gate にする。失敗で job が止まり commit は skip。
+      # 壊れた変更を main に流さないため build を gate にする。
       - name: Verify build
         if: steps.diff.outputs.changed == 'true'
         # USER は flake の homeConfigurations の属性名になる。GitHub Actions の既定の環境変数には含まれないので明示する。

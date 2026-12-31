@@ -10,8 +10,8 @@ updates:
     directory: "/dot_config/nix"
     schedule:
       interval: "daily"
-    # input は 8 つある。既定の上限 (5 本) だと初回に出し切れない。
+    # 既定の上限だと初回に出し切れない。
     open-pull-requests-limit: 10
-    # 待機期間を掛けない。0 にしないと既定の 3 日が掛かる。
+    # 0 にしないと既定の 3 日の待機期間が掛かる。
     cooldown:
       default-days: 0

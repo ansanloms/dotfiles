@@ -1,4 +1,3 @@
--- Quint の設定
 vim.filetype.add({
   extension = {
     qnt = "quint",

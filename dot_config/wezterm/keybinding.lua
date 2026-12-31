@@ -18,42 +18,36 @@ config.keys = {
     action = wezterm.action.ActivateCommandPalette,
   },
 
-  -- タブの追加。
   {
     key = "c",
     mods = "LEADER",
     action = act.SpawnTab 'CurrentPaneDomain'
   },
 
-  -- 次のタブ。
   {
     key = "n",
     mods = "LEADER",
     action = act.ActivateTabRelative(1)
   },
 
-  -- 前のタブ。
   {
     key = "p",
     mods = "LEADER",
     action = act.ActivateTabRelative(1)
   },
 
-  -- タブの一覧表示。
   {
     key = "w",
     mods = "LEADER",
     action = act.ShowTabNavigator
   },
 
-  -- タブを閉じる。
   {
     key = "&",
     mods = "LEADER|SHIFT",
     action = act.CloseCurrentTab({ confirm = true }),
   },
 
-  -- タブを左右に分割する。
   {
     key = "%",
     mods = "LEADER|SHIFT",
@@ -63,7 +57,6 @@ config.keys = {
     }),
   },
 
-  -- タブを上下に分割する。
   {
     key = '"',
     mods = "LEADER|SHIFT",
@@ -73,21 +66,18 @@ config.keys = {
     }),
   },
 
-  -- 次のペインを選択する。
   {
     key = "o",
     mods = "LEADER",
     action = act.ActivatePaneDirection("Next"),
   },
 
-  -- 前のペインを選択する。
   {
     key = ";",
     mods = "LEADER",
     action = act.ActivatePaneDirection("Prev"),
   },
 
-  -- ペインを選択する。
   {
     key = "=",
     mods = "LEADER",
@@ -96,7 +86,6 @@ config.keys = {
     }),
   },
 
-  -- ペインを選択していれかえる。
   {
     key = "+",
     mods = "LEADER|SHIFT",
@@ -105,14 +94,12 @@ config.keys = {
     }),
   },
 
-  -- ペースト。
   {
     key = "v",
     mods = "SHIFT|CTRL",
     action = act.PasteFrom "Clipboard"
   },
 
-  -- コピーモード。
   {
     key = "w",
     mods = "LEADER|CTRL",
@@ -121,7 +108,6 @@ config.keys = {
 }
 
 config.mouse_bindings = {
-  -- コピーとペースト。
   {
     event = { Down = { streak = 1, button = "Right" } },
     mods = "NONE",
