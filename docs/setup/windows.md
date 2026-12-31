@@ -113,9 +113,6 @@ git clone https://github.com/ansanloms/dotfiles.git "$env:USERPROFILE\dev\github
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | `windows/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json` | `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json` |
 | `windows/AppData/Roaming/CorvusSKK/config.xml`                                                    | `%APPDATA%\CorvusSKK\config.xml`                                                           |
-| `config/alacritty/alacritty.toml`                                                                 | `%APPDATA%\alacritty\alacritty.toml`                                                       |
-| `config/alacritty/windows.toml`                                                                   | `%APPDATA%\alacritty\os.toml`                                                              |
-| `config/alacritty/themes/`                                                                        | `%APPDATA%\alacritty\themes\`                                                              |
 | `config/ghostty/config.ghostty`                                                                   | `%LOCALAPPDATA%\noctty\config.ghostty`                                                     |
 | `config/ghostty/windows.ghostty`                                                                  | `%LOCALAPPDATA%\noctty\os.ghostty`                                                         |
 | `windows/Documents/PowerShell/profile.ps1`                                                        | `%USERPROFILE%\Documents\PowerShell\profile.ps1`                                           |
