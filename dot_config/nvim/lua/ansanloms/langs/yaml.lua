@@ -1,10 +1,4 @@
 -- YAMLの設定
-vim.filetype.add({
-  extension = {
-    winget = "yaml",
-  },
-})
-
 local augroup_yaml = vim.api.nvim_create_augroup("yaml-setting", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {
