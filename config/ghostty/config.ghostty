@@ -2,7 +2,7 @@ theme = Terafox
 # nightfox の拡張色 (alacritty の indexed_colors 相当)
 palette = 16=#ff8349
 palette = 17=#cb7985
-# 同梱 Terafox のカーソル色を alacritty 側の値に揃える
+# 同梱 Terafox のカーソル色を上書きする
 cursor-color = #cbd9d8
 cursor-text = #e6eaea
 

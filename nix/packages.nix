@@ -103,7 +103,6 @@ with pkgs;
   # ネットワーク / 証明書
   mkcert
   nssTools # mkcert が Firefox/Chromium の NSS DB へ CA を入れる際に certutil を使う
-  socat
 
   # データベース
   percona-toolkit
