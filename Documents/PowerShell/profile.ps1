@@ -3,19 +3,14 @@ $Env:EDITOR = "nvim"
 $Env:LESSCHARSET = "UTF-8"
 $Env:RIPGREP_CONFIG_PATH = (Join-Path $Env:userprofile "\.ripgreprc")
 
-# bash ライクな補完
 Set-PSReadLineKeyHandler -Key Tab -Function Complete
 
-# Prompt に staship を使う
 Invoke-Expression (&starship init powershell)
 
-# インライン予測のテキストの色を設定
 Set-PSReadLineOption -Colors @{ InlinePrediction = $PSStyle.Foreground.BrightBlack }
 
-# 警告音を消す
 Set-PSReadlineOption -BellStyle None
 
-# 履歴の重複を許可しない
 Set-PSReadlineOption -HistoryNoDuplicates
 
 function eza-ll() {
@@ -42,7 +37,6 @@ function togif() {
   ffmpeg -i $inputPath -filter_complex "[0:v] fps=10,scale=480:-1, split [a][b];[a] palettegen [p];[b][p] paletteuse=dither=none" $outputPath
 }
 
-# alias
 Set-Alias -Name vi -Value nvim
 Set-Alias -Name vim -Value nvim
 Set-Alias -Name open -Value Invoke-Item

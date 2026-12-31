@@ -35,5 +35,4 @@ chrome-remote-debug chrome_port="9223" socat_port="9222":
 
     wait
 
-# 会社用の設定があったら読み込む。
 import? "conf.d/work.just"
