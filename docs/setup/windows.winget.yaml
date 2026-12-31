@@ -14,13 +14,6 @@ resources:
   metadata:
     winget:
       securityContext: elevated
-- type: Microsoft.WinGet/Package
-  name: Canonical.Ubuntu
-  dependsOn:
-  - Microsoft.WSL
-  properties:
-    id: Canonical.Ubuntu
-    source: winget
 # Windows 11 標準の圧縮機能はパスワード付きアーカイブを扱えない。
 - type: Microsoft.WinGet/Package
   name: 7zip.7zip
@@ -41,11 +34,6 @@ resources:
   name: Audacity.Audacity
   properties:
     id: Audacity.Audacity
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: Casey.Just
-  properties:
-    id: Casey.Just
     source: winget
 - type: Microsoft.WinGet/Package
   name: DEVCOM.Lua
@@ -184,11 +172,6 @@ resources:
     id: RaspberryPiFoundation.RaspberryPiImager
     source: winget
 - type: Microsoft.WinGet/Package
-  name: Starship.Starship
-  properties:
-    id: Starship.Starship
-    source: winget
-- type: Microsoft.WinGet/Package
   name: Tailscale.Tailscale
   properties:
     id: Tailscale.Tailscale
@@ -213,12 +196,6 @@ resources:
   properties:
     id: Xiph.FLAC
     source: winget
-# Windows ネイティブ対応は 0.44.0 以降。
-- type: Microsoft.WinGet/Package
-  name: Zellij.Zellij
-  properties:
-    id: Zellij.Zellij
-    source: winget
 - type: Microsoft.WinGet/Package
   name: dorssel.usbipd-win
   properties:
@@ -239,11 +216,6 @@ resources:
   name: sharkdp.bat
   properties:
     id: sharkdp.bat
-    source: winget
-- type: Microsoft.WinGet/Package
-  name: twpayne.chezmoi
-  properties:
-    id: twpayne.chezmoi
     source: winget
 # Microsoft.Windows/OptionalFeatureList は Microsoft Store 版の DSC では動かないのでスクリプトで書く。
 # 適用後に再起動が要る。
@@ -364,22 +336,6 @@ resources:
     valueName: SystemUsesLightTheme
     valueData:
       DWord: 0
-# ユーザー環境変数。Microsoft.Windows/EnvironmentVariable は DSC 3.2.3 に無いのでレジストリで書く。
-# レジストリへの書き込みは実行中のプロセスへ通知されないので、反映にはサインインし直す。
-- type: Microsoft.Windows/Registry
-  name: XDG_CONFIG_HOME
-  properties:
-    keyPath: HKCU\Environment
-    valueName: XDG_CONFIG_HOME
-    valueData:
-      ExpandString: '%USERPROFILE%\.config'
-- type: Microsoft.Windows/Registry
-  name: ZELLIJ_CONFIG_DIR
-  properties:
-    keyPath: HKCU\Environment
-    valueName: ZELLIJ_CONFIG_DIR
-    valueData:
-      ExpandString: '%USERPROFILE%\.config\zellij'
 - type: Microsoft.Windows/Service
   name: ssh-agent
   properties:
