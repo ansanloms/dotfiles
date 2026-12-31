@@ -7,65 +7,41 @@ Windows 端末を CLI で整え、Windows 側に dotfiles を適用する手順�
 - セットアップは原則 CLI で完結させる。GUI 操作が避けられない手順は、その理由とともに記録する。
 - 開発作業は WSL 上で行う。Windows 側に入れる開発系ツールは、Windows 側で必要な用途に限定する。
 
-## 開発者向け設定
+## ポリシーの確認
 
-開発者モードと Sudo for Windows を有効化する前に、ポリシーで制御されていないことを確認する。「指定されたレジストリ キーまたは値が見つかりませんでした」と出ればポリシー未構成。
+次節の適用で開発者モードと Sudo for Windows が有効化される。その前に、ポリシーで制御されていないことを確認する。「指定されたレジストリ キーまたは値が見つかりませんでした」と出ればポリシー未構成。
 
 ```powershell
 reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Appx /v AllowDevelopmentWithoutDevLicense
 reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Sudo /v EnableSudo
 ```
 
-Sudo for Windows をインラインモード (`normal`) で有効化する (管理者ターミナルで実行)。以降の手順の `sudo` はこれを使う。
+## アプリと設定の適用 (winget configure)
+
+昇格していないシェルから次を実行すると、アプリの導入、WSL 本体と仮想マシン プラットフォームの有効化、開発者モード、Sudo for Windows、エクスプローラーやタスクバーの設定、ssh-agent サービスの設定が適用される。適用される内容は [windows/winget.yaml](../../windows/winget.yaml) にある。
 
 ```powershell
-sudo config --enable normal
+winget configure -f https://raw.githubusercontent.com/ansanloms/dotfiles/main/windows/winget.yaml
 ```
 
-開発者モードを有効化する。シンボリックリンクを管理者権限なしで作成できるようになる。
+> [!WARNING]
+>
+> - この configuration は、管理者の昇格を確認なしで通す設定 (`UacAdminConsentPrompt`) を含む。
+> - Windows 側にはリポジトリを clone しないので URL を渡す。URL が指す `main` の内容が、昇格つきでそのまま適用される。
+
+仮想マシン プラットフォームを有効化するため、適用後に再起動する。
 
 ```powershell
-sudo reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f
+Restart-Computer
 ```
 
-## アプリの導入 (winget)
-
-| パッケージ ID               | 用途                                                                                               |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
-| AmanThanvi.noctty           | ターミナル (Ghostty のターミナルコアを使う Windows ネイティブ実装。旧名 winghostty)。              |
-| nathancorvussolis.corvusskk | 日本語入力 (SKK 方式の IME)。インストーラはマシンスコープ。                                        |
-| Git.Git                     | Git for Windows                                                                                    |
-| Neovim.Neovim               | エディタ (Neovim 安定版)                                                                           |
-| Microsoft.PowerShell        | PowerShell 7 (pwsh)。dotfiles の PowerShell プロファイルはこちらの場所に置く。                     |
-| Microsoft.PowerToys         | Windows ユーティリティ集。winget の既定はユーザースコープ (`%LOCALAPPDATA%\Microsoft\PowerToys`)。 |
-| Microsoft.Coreutils         | Windows ネイティブの UNIX 系コマンド群 (uutils/coreutils ベース。findutils と grep を同梱)。       |
-| 7zip.7zip                   | 圧縮・展開。Windows 11 標準の圧縮機能はパスワード付きアーカイブを扱えない。                        |
-| Microsoft.VisualStudioCode  | VS Code。開発は WSL で行うため、WSL 拡張機能 `ms-vscode-remote.remote-wsl` も導入する。            |
-| Microsoft.WSL               | WSL 本体 (Store 版)。管理者権限が要る。                                                            |
-
-```powershell
-winget install --id AmanThanvi.noctty -e
-winget install --id nathancorvussolis.corvusskk -e
-winget install --id Git.Git -e --source winget
-winget install --id Neovim.Neovim -e
-winget install --id Microsoft.PowerShell -e
-winget install --id Microsoft.PowerToys -e --source winget
-winget install --id Microsoft.Coreutils -e
-winget install --id 7zip.7zip -e --source winget
-winget install --id Microsoft.VisualStudioCode -e
-sudo winget install --id Microsoft.WSL -e
-```
+VS Code には WSL 拡張機能 `ms-vscode-remote.remote-wsl` も導入する。
 
 仕上げに `winget upgrade` で対象一覧を確認してから `winget upgrade --all` で導入済みパッケージを更新する。
 
+`windows/winget.yaml` を変えた後は同じコマンドを実行し直して適用する。`just upgrade` では適用されない。
+
 ## WSL
-
-WSL 本体 (上記の `Microsoft.WSL`) を入れた後、仮想マシン プラットフォームを有効化する。再起動が要る。
-
-```powershell
-sudo wsl --install --no-distribution
-Restart-Computer
-```
 
 再起動後に状態を確認する。
 
@@ -79,15 +55,6 @@ wsl --list --online
 ## OpenSSH Authentication Agent
 
 SSH の秘密鍵は Windows 側の ssh-agent サービス (OpenSSH Authentication Agent) に持たせ、WSL からは [wsl2-ssh-agent](https://github.com/mame/wsl2-ssh-agent) で橋渡しして使う ([wsl-archlinux.md](wsl-archlinux.md))。WSL 内の ssh-agent は鍵をメモリにしか持たず、WSL インスタンスは最後の端末を閉じると停止するため、WSL 側に agent を置くと端末を閉じるごとに鍵が消える。Windows 側のサービスに持たせれば WSL の停止や再起動の影響を受けない。
-
-サービスの構成変更には管理者権限が要る。
-
-```powershell
-sudo sc.exe config ssh-agent start= auto
-sudo sc.exe start ssh-agent
-```
-
-`Get-Service ssh-agent` で `Status` が `Running`、`StartType` が `Automatic` になっていることを確認する。
 
 鍵をサービスに登録する。
 
