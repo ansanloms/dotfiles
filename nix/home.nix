@@ -1,5 +1,4 @@
 {
-  pkgs,
   user,
   homeDirectory,
   ...
@@ -7,6 +6,7 @@
 {
   imports = [
     ./files.nix
+    ./packages.nix
     ./shell.nix
   ];
 
@@ -14,7 +14,6 @@
     username = user;
     inherit homeDirectory;
     stateVersion = "26.11";
-    packages = import ./packages.nix pkgs;
   };
   programs.home-manager.enable = true;
 }
