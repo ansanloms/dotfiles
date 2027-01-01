@@ -185,6 +185,14 @@ vim.lsp.config("kotlin_lsp", {
   end,
 })
 
+-- nixd: 整形は efm の nixfmt に任せる (両方が有効だと 2 回整形される) ため、サーバ側の整形機能は無効にする。
+vim.lsp.config("nixd", {
+  on_attach = function(client)
+    client.server_capabilities.documentFormattingProvider = false
+    client.server_capabilities.documentRangeFormattingProvider = false
+  end,
+})
+
 vim.lsp.enable({
   "vtsls",
   "vue_ls",
@@ -198,6 +206,7 @@ vim.lsp.enable({
   "rust_analyzer",
   "quint",
   "kotlin_lsp",
+  "nixd",
 })
 
 -- eslint・jsonls・yamlls は nvim-lspconfig の cmd が関数で、実行ファイルが無いと起動のたびにエラーが出る。
