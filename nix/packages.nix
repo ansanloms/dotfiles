@@ -81,6 +81,7 @@ with pkgs;
   efm-langserver
   kotlin-lsp
   lua-language-server
+  nixd
   phpactor
   tombi
   vscode-langservers-extracted
