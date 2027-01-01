@@ -63,11 +63,14 @@
             "system-image-36-google_apis-x86_64"
           ];
       };
+
+      # 端末ごとのモジュール。会社用の設定等、このリポジトリに置かないものをここから読み込む。
+      localModule = /. + "${builtins.getEnv "HOME"}/.config/home-manager/work.nix";
     in
     {
       homeConfigurations.${builtins.getEnv "USER"} = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        modules = [ ./nix/home.nix ];
+        modules = [ ./nix/home.nix ] ++ pkgs.lib.optional (builtins.pathExists localModule) localModule;
         extraSpecialArgs = {
           user = builtins.getEnv "USER";
           homeDirectory = builtins.getEnv "HOME";
