@@ -5,4 +5,4 @@
 - out-of-scope: <この回に範囲外 (既存) と判定した id>
 - resolved: <この回の突合で解消を確認した id>
 - design-change: <採用 (設計変更・承認待ち) にした id>
-- verified: <implementer が報告した検証コマンドと結果。例: deno check mod.ts 成功>
+- verified: <implementer が報告した検証コマンドと結果。例: bun test 成功>

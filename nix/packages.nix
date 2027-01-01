@@ -47,7 +47,6 @@ with pkgs;
 
   # 言語ランタイム / toolchain
   bun
-  deno
   gcc
   go
   (gradle_9.override { java = jdk17; })
