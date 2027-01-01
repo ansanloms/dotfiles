@@ -111,7 +111,6 @@ with pkgs;
   claude-code
   agent-statusline
   codex
-  discord-cli
 
   # Agent Skills
   (agent-skill "skills-ansanloms" "adr")

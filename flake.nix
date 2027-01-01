@@ -12,12 +12,6 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # タグで固定する。新しいタグが出ると、Dependabot が url のタグと lock を上げる PR を出す。
-    discord-cli = {
-      url = "github:ansanloms/discord-cli/0.0.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Agent Skills の取得元。名前が skills- で始まる input を、nix/overlays.nix の overlay が集めて skills-ansanloms の nix/agent-skills.nix に渡す。
     # repo を足すときは、ここに 1 行足して `nix flake lock` を実行する。
     skills-ansanloms = {

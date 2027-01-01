@@ -7,8 +7,6 @@ in
   # codex はソースビルドの derivation で、ビルド済みの出力は cache.numtide.com から取得する (nix.conf と CI の extra-substituters)。
   (final: prev: { inherit (inputs.llm-agents.packages.${system}) claude-code codex; })
 
-  (final: prev: { discord-cli = inputs.discord-cli.packages.${system}.default; })
-
   # nix/pkgs/ のディレクトリ名が、そのまま attribute 名になる。
   (
     final: prev:
