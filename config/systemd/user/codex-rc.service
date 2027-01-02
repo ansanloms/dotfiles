@@ -1,0 +1,15 @@
+[Unit]
+Description=Codex Remote Control
+
+[Service]
+Type=exec
+WorkingDirectory=%h/dev
+# 手動での無効化を尊重するため、初回だけ手元で codex app-server daemon enable-remote-control を実行する。
+# 既存のデーモンを再利用し、updater だけが残った場合も復旧できるよう定期的に起動を試みる。
+# unit 外で起動したデーモンを止めるには、unit 停止後に codex app-server daemon stop を実行する。
+ExecStart=/bin/sh -lc 'while :; do codex app-server daemon start >/dev/null; sleep 30; done'
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
